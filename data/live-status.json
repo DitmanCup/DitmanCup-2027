@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-11-28T16:51:26.969Z",
+  "updatedAt": "2026-11-28T17:42:06.216Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "scZoT6FdVjo",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 0,
+      "viewers": 28,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "wcVA0ZQYs18",
-      "title": "Absen Yang Lagi di OYO | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 261,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
