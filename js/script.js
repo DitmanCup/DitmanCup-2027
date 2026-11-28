@@ -5758,4 +5758,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
   });
+  // Link directo a una pestaña: ?tab=saves (lo usa la dirección corta /savefiles/)
+  const wanted = new URLSearchParams(location.search).get('tab');
+  const direct = Array.from(document.querySelectorAll('.tab-btn[data-tab]')).find(b => b.dataset.tab === wanted && !b.hidden);
+  if (direct) { direct.click(); window.scrollTo(0, 0); }
 });
