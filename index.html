@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261107a">
+<link rel="stylesheet" href="css/style.css?v=20261128a">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -79,6 +79,13 @@
         <div class="nav-sub">
           <button class="tab-btn" data-tab="predictions" data-i18n="nav.predictions">Predictions</button>
           <button class="tab-btn" data-tab="wager" data-i18n="nav.wager" hidden>Merchant's Wager</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="tab-btn nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.tools">Tools</span> <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-sub">
+          <button class="tab-btn" data-tab="saves" data-i18n="nav.saves">Saves</button>
+          <a class="tab-btn nav-link" href="calc/" target="_blank" rel="noopener" data-i18n="nav.calc">Time calculator</a>
         </div>
       </div>
       <button class="tab-btn tab-donate" data-tab="donaciones" data-i18n="nav.donaciones">Donations</button>
@@ -352,6 +359,50 @@
     </div>
   </section>
 
+  <section id="saves" class="tab-panel" tabindex="-1">
+    <h2 data-i18n="saves.title">RE4 saves</h2>
+    <p class="section-note" data-i18n="saves.intro">Use any Resident Evil 4 save (Steam, HD version) on your account. Everything happens in your browser: no files are uploaded.</p>
+
+    <div class="saves-wrap">
+      <div class="saves-box">
+        <h3 class="don-sub" data-i18n="saves.s1.title">1. Your own save (only once)</h3>
+        <div id="saves-setup">
+          <p data-i18n="saves.s1.body">Pick a savegame00.sav created by your game (a new game is enough). The page remembers your account in this browser.</p>
+          <button type="button" class="donate-btn" id="saves-own-btn" data-i18n="saves.s1.btn">Choose my save</button>
+          <input type="file" id="saves-own" accept=".sav" hidden>
+        </div>
+        <div id="saves-profile" hidden>
+          <p><span data-i18n="saves.account">Your account</span>: <code id="saves-id"></code><br><small>SteamID64: <code id="saves-id64"></code></small></p>
+          <p><a id="saves-link" href="#" target="_blank" rel="noopener" data-i18n="saves.profile">View Steam profile</a></p>
+          <button type="button" class="saves-small" id="saves-forget" data-i18n="saves.forget">Forget my account</button>
+        </div>
+      </div>
+
+      <div class="saves-box">
+        <h3 class="don-sub" data-i18n="saves.s2.title">2. The save you want to use</h3>
+        <p data-i18n="saves.s2.body">Pick someone else’s save or a practice save. You download a copy adapted to your account.</p>
+        <button type="button" class="donate-btn" id="saves-pick" disabled data-i18n="saves.s2.btn">Choose save</button>
+        <input type="file" id="saves-target" accept=".sav" hidden>
+        <p class="saves-source" id="saves-source"></p>
+        <button type="button" class="donate-btn" id="saves-download" hidden data-i18n="saves.download">Download savegame00.sav</button>
+      </div>
+    </div>
+
+    <p class="saves-msg" id="saves-msg" role="status" hidden></p>
+
+    <div class="saves-box saves-help">
+      <h3 class="don-sub" data-i18n="saves.where">Where the file goes</h3>
+      <p><code id="saves-path">C:\Program Files (x86)\Steam\userdata\<span id="saves-path-id">&lt;ID&gt;</span>\254700\remote\</code></p>
+      <button type="button" class="saves-small" id="saves-copy" data-i18n="saves.copy">Copy path</button>
+      <ul>
+        <li data-i18n="saves.tip.backup">Back up your saves before replacing anything: if the game cannot load a save, it may delete it.</li>
+        <li data-i18n="saves.tip.cloud">Close the game before replacing. If the old save comes back, turn off Steam Cloud for RE4.</li>
+        <li data-i18n="saves.tip.nosave">If the game says there is no save, let it create one, close it and replace it again with the downloaded one.</li>
+      </ul>
+    </div>
+    <p class="saves-credit"><a href="https://github.com/NathanJRollins/re4-save-reattribution-utility" target="_blank" rel="noopener" data-i18n="saves.credit">Method based on re4-save-reattribution-utility by NathanJRollins.</a></p>
+  </section>
+
   <section id="organizadores" class="tab-panel" tabindex="-1">
     <h2 data-i18n="org.title">Organizers &amp; staff</h2>
 
@@ -480,6 +531,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261126a"></script>
+<script src="js/script.js?v=20261128a"></script>
+<script src="js/saves.js?v=20261128a"></script>
 </body>
 </html>
