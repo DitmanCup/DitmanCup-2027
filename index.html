@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261128c">
+<link rel="stylesheet" href="css/style.css?v=20261128d">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -361,43 +361,44 @@
 
   <section id="saves" class="tab-panel" tabindex="-1">
     <h2 data-i18n="saves.title">RE4 saves</h2>
-    <p class="section-note" data-i18n="saves.intro">Use any Resident Evil 4 save (Steam, HD version) on your account. Everything happens in your browser: no files are uploaded.</p>
+    <p class="section-note" data-i18n="saves.intro">Use any Resident Evil 4 save (Steam, HD version) on your account. Everything happens in your browser: your files are not uploaded anywhere.</p>
 
-    <details class="saves-box saves-lib" id="saves-lib">
-      <summary data-i18n="saves.lib.title">People’s saves</summary>
-      <p data-i18n="saves.lib.hint">Every download is already adapted to your account (do step 1 once).</p>
-      <div id="saves-lib-list"></div>
-      <p class="saves-msg" id="saves-lib-msg" role="status" hidden></p>
-    </details>
-
-    <div class="saves-wrap">
-      <div class="saves-box">
-        <h3 class="don-sub" data-i18n="saves.s1.title">1. Your own save (only once)</h3>
-        <div id="saves-setup">
-          <p data-i18n="saves.s1.body">Pick a savegame00.sav created by your game (a new game is enough). The page remembers your account in this browser.</p>
-          <button type="button" class="donate-btn" id="saves-own-btn" data-i18n="saves.s1.btn">Choose my save</button>
-          <input type="file" id="saves-own" accept=".sav" hidden>
-        </div>
-        <div id="saves-profile" hidden>
-          <p><span data-i18n="saves.account">Your account</span>: <code id="saves-id"></code><br><small>SteamID64: <code id="saves-id64"></code></small></p>
-          <p><a id="saves-link" href="#" target="_blank" rel="noopener" data-i18n="saves.profile">View Steam profile</a></p>
-          <button type="button" class="saves-small" id="saves-forget" data-i18n="saves.forget">Forget my account</button>
-        </div>
-      </div>
-
-      <div class="saves-box">
-        <h3 class="don-sub" data-i18n="saves.s2.title">2. The save you want to use</h3>
-        <p data-i18n="saves.s2.body">Pick someone else’s save or a practice save. You download a copy adapted to your account.</p>
-        <button type="button" class="donate-btn" id="saves-pick" disabled data-i18n="saves.s2.btn">Choose save</button>
-        <input type="file" id="saves-target" accept=".sav" hidden>
-        <p class="saves-source" id="saves-source"></p>
-        <button type="button" class="donate-btn" id="saves-download" hidden data-i18n="saves.download">Download savegame00.sav</button>
-      </div>
+    <div class="saves-box saves-step">
+      <h3 class="don-sub" data-i18n="saves.s1.title">1. The save you want to use</h3>
+      <p data-i18n="saves.s1.body">Pick a shared one with "Use this", or upload a custom file or someone else’s save.</p>
+      <details class="saves-lib" id="saves-lib">
+        <summary data-i18n="saves.lib.title">People’s saves</summary>
+        <div id="saves-lib-list"></div>
+      </details>
+      <button type="button" class="donate-btn" id="saves-pick" data-i18n="saves.s1.btn">Upload another save</button>
+      <input type="file" id="saves-target" accept=".sav" hidden>
+      <p class="saves-chosen" id="saves-chosen" hidden><span data-i18n="saves.chosen">Selected</span>: <b id="saves-chosen-name"></b></p>
+      <p class="saves-msg bad" id="saves-msg1" role="status" hidden></p>
     </div>
 
-    <p class="saves-msg" id="saves-msg" role="status" hidden></p>
+    <div class="saves-box saves-step">
+      <h3 class="don-sub" data-i18n="saves.s2.title">2. Your own save</h3>
+      <div id="saves-setup">
+        <p data-i18n="saves.s2.body">Upload a savegame00.sav created by your game (a new game is enough). The page remembers your account in this browser.</p>
+        <button type="button" class="donate-btn" id="saves-own-btn" data-i18n="saves.s2.btn">Upload my save</button>
+        <input type="file" id="saves-own" accept=".sav" hidden>
+      </div>
+      <div id="saves-profile" hidden>
+        <p><span data-i18n="saves.account">Your account</span>: <code id="saves-id"></code><br><small>SteamID64: <code id="saves-id64"></code></small></p>
+        <p><a id="saves-link" href="#" target="_blank" rel="noopener" data-i18n="saves.profile">View Steam profile</a></p>
+        <button type="button" class="saves-small" id="saves-forget" data-i18n="saves.forget">Forget my account</button>
+      </div>
+      <p class="saves-msg bad" id="saves-msg2" role="status" hidden></p>
+    </div>
 
-    <div class="saves-box saves-help">
+    <div class="saves-box saves-step">
+      <h3 class="don-sub" data-i18n="saves.s3.title">3. Download</h3>
+      <p id="saves-state" role="status" data-i18n="saves.s3.wait">Complete steps 1 and 2 to generate your file.</p>
+      <a class="donate-btn off" id="saves-download" download="savegame00.sav" aria-disabled="true" data-i18n="saves.download">Download savegame00.sav</a>
+      <p class="saves-note" data-i18n="saves.s3.rename">If your browser saves it as "savegame00 (1).sav", rename it to savegame00.sav.</p>
+    </div>
+
+    <div class="saves-box saves-step saves-help">
       <h3 class="don-sub" data-i18n="saves.where">Where the file goes</h3>
       <p><code id="saves-path">C:\Program Files (x86)\Steam\userdata\<span id="saves-path-id">&lt;ID&gt;</span>\254700\remote\</code></p>
       <button type="button" class="saves-small" id="saves-copy" data-i18n="saves.copy">Copy path</button>
@@ -538,7 +539,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261128c"></script>
-<script src="js/saves.js?v=20261128c"></script>
+<script src="js/script.js?v=20261128d"></script>
+<script src="js/saves.js?v=20261128d"></script>
 </body>
 </html>
