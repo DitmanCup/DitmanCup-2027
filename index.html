@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261128a">
+<link rel="stylesheet" href="css/style.css?v=20261128c">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -75,17 +75,17 @@
         </div>
       </div>
       <div class="nav-group">
-        <button class="tab-btn nav-drop-btn tab-play" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.jugar">Play</span> <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
-        <div class="nav-sub">
-          <button class="tab-btn" data-tab="predictions" data-i18n="nav.predictions">Predictions</button>
-          <button class="tab-btn" data-tab="wager" data-i18n="nav.wager" hidden>Merchant's Wager</button>
-        </div>
-      </div>
-      <div class="nav-group">
         <button class="tab-btn nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.tools">Tools</span> <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
         <div class="nav-sub">
           <button class="tab-btn" data-tab="saves" data-i18n="nav.saves">Saves</button>
           <a class="tab-btn nav-link" href="calc/" target="_blank" rel="noopener" data-i18n="nav.calc">Time calculator</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="tab-btn nav-drop-btn tab-play" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.jugar">Play</span> <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-sub">
+          <button class="tab-btn" data-tab="predictions" data-i18n="nav.predictions">Predictions</button>
+          <button class="tab-btn" data-tab="wager" data-i18n="nav.wager" hidden>Merchant's Wager</button>
         </div>
       </div>
       <button class="tab-btn tab-donate" data-tab="donaciones" data-i18n="nav.donaciones">Donations</button>
@@ -363,6 +363,13 @@
     <h2 data-i18n="saves.title">RE4 saves</h2>
     <p class="section-note" data-i18n="saves.intro">Use any Resident Evil 4 save (Steam, HD version) on your account. Everything happens in your browser: no files are uploaded.</p>
 
+    <details class="saves-box saves-lib" id="saves-lib">
+      <summary data-i18n="saves.lib.title">People’s saves</summary>
+      <p data-i18n="saves.lib.hint">Every download is already adapted to your account (do step 1 once).</p>
+      <div id="saves-lib-list"></div>
+      <p class="saves-msg" id="saves-lib-msg" role="status" hidden></p>
+    </details>
+
     <div class="saves-wrap">
       <div class="saves-box">
         <h3 class="don-sub" data-i18n="saves.s1.title">1. Your own save (only once)</h3>
@@ -531,7 +538,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261128a"></script>
-<script src="js/saves.js?v=20261128a"></script>
+<script src="js/script.js?v=20261128c"></script>
+<script src="js/saves.js?v=20261128c"></script>
 </body>
 </html>

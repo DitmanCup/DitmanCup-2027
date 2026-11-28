@@ -2177,5 +2177,32 @@ html[lang="ja"] #fact-runners::after { content: '人'; font-size: .5em; margin-l
 .saves-msg[hidden] { display: none; }
 .saves-msg.bad { border-color: var(--accent-bright); background: rgba(181, 39, 28, .18); }
 .saves-help { margin-top: 1rem; }
-.saves-help ul { text-align: left; margin: 1rem auto 0; max-width: 62ch; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.saves-help ul { text-align: left; margin: 1.2rem auto 0; width: 100%; max-width: 54rem; padding-left: 1.3rem; display: grid; gap: .55rem; }
 .saves-credit { text-align: center; font-size: .85rem; margin-top: .8rem; }
+/* Saves: toda la seccion con la letra legible de los nombres de runners, y botones grandes */
+.saves-box, .saves-box .don-sub, .saves-box .donate-btn, .saves-box .saves-small, .saves-box small, .saves-msg, .saves-credit { font-family: var(--font-grunge); letter-spacing: normal; text-transform: none; }
+.saves-box .don-sub { font-size: 1.5rem; color: var(--text); }
+.saves-box .donate-btn { font-size: 1.3rem; }
+.saves-box .saves-small { font-size: 1.2rem; padding: .55rem 1.4rem; color: var(--text); }
+.saves-box small { font-size: 1rem; }
+.saves-box a, .saves-box #saves-profile p { font-size: 1.15rem; }
+.saves-msg { font-size: 1.2rem; }
+.saves-credit { font-size: 1rem; }
+
+/* Saves: biblioteca desplegable */
+.saves-lib { margin-top: 1.2rem; padding: 0; text-align: left; }
+.saves-lib summary, .saves-person summary { cursor: pointer; font-family: var(--font-grunge); color: var(--text); }
+.saves-lib > summary { font-size: 1.6rem; padding: .9rem 1.3rem; }
+.saves-lib > summary:hover, .saves-person > summary:hover { color: #fff; }
+.saves-lib > p { margin: 0 1.3rem 1rem; }
+.saves-person { margin: 0 1.3rem 1.2rem; border: 1px solid var(--frame); }
+.saves-person > summary { font-size: 1.4rem; padding: .7rem 1rem; }
+.saves-person ul { list-style: none; margin: 0; padding: 0; }
+.saves-box .saves-person li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; border-top: 1px solid var(--border); color: var(--text); }
+.saves-person li span { flex: 1; min-width: 0; }
+@media (max-width: 480px) {
+  .saves-lib > p { margin: 0 .8rem .8rem; }
+  .saves-person { margin: 0 .4rem .8rem; }
+  .saves-box .saves-person li { gap: .6rem; padding: .5rem .6rem; font-size: 1rem; }
+  .saves-box .saves-person li .saves-small { font-size: .95rem; padding: .4rem .65rem; }
+}
