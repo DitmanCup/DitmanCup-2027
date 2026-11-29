@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:45:58.984Z",
+  "updatedAt": "2026-11-29T03:59:44.257Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -46,11 +46,8 @@
       "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
     },
     "JokerUY": {
-      "live": true,
-      "videoId": "64o_YerBhhg",
-      "title": "NEW GLITCH RE4OG No merchant NORMAL SPEEDRUN | CHAT ON TWITCH",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
       "live": false,
