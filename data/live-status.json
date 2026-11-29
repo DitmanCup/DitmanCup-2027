@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:28:29.967Z",
+  "updatedAt": "2026-11-29T15:58:53.218Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "zFbfQWDzD4o",
       "title": "Senin is Easy | Resident Evil 4Speedrun Indonesia",
-      "viewers": 175,
+      "viewers": 178,
       "embed": true
     },
     "nyr9468": {
@@ -53,11 +53,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "hLT5_y_4Jc8",
-      "title": "speedrun re4 og",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     }
   },
   "kick": {
