@@ -1,21 +1,27 @@
 {
-  "updatedAt": "2026-11-29T12:46:28.548Z",
+  "updatedAt": "2026-11-29T12:56:37.321Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "zFbfQWDzD4o",
+      "title": "Senin is Easy | Resident Evil 5 Indonesia",
+      "viewers": 79,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "joqy21MubZg",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 1 || Day 4",
+      "viewers": 0,
+      "embed": true
     },
     "NETJU": {
       "live": false,
