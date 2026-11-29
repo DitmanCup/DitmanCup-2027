@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-11-29T18:11:06.475Z",
+  "updatedAt": "2026-11-29T18:21:16.321Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "EQ9LkESI3uQ",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 35,
+      "viewers": 34,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "zFbfQWDzD4o",
-      "title": "Senin is Easy | Resident Evil 4Speedrun Indonesia",
-      "viewers": 144,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
@@ -51,7 +48,7 @@
       "live": true,
       "videoId": "_ZI1U-mwWEI",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 57,
+      "viewers": 68,
       "embed": true
     },
     "JokerUY": {
