@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T03:59:44.257Z",
+  "updatedAt": "2026-11-29T09:44:03.124Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,8 +50,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "1YMAw0TMdUw",
+      "title": "speedrun re4 og",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
