@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-11-30T04:19:07.217Z",
+  "updatedAt": "2026-11-30T08:42:22.760Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "a07QY55C020",
+      "title": "[12] Nyari Biji Donnie Yen | Phantom Blade Zero Indonesia",
+      "viewers": 18,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
