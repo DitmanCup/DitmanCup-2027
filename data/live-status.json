@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-11-30T11:44:46.284Z",
+  "updatedAt": "2026-11-30T12:35:19.290Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "XlHCAqR2oyw",
+      "title": "Apa Kabar Pembully Kalian? | Resident Evil 5 Indonesia",
+      "viewers": 71,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
