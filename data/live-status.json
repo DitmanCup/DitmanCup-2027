@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-11-30T17:29:20.476Z",
+  "updatedAt": "2026-11-30T17:59:44.600Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "uIhuHlgEoXI",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 6,
+      "viewers": 24,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "XlHCAqR2oyw",
-      "title": "Apa Kabar Pembully Kalian? | Resident Evil 5 Indonesia",
-      "viewers": 148,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
@@ -51,7 +48,7 @@
       "live": true,
       "videoId": "2_816OAkQVg",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 35,
+      "viewers": 81,
       "embed": true
     },
     "JokerUY": {
