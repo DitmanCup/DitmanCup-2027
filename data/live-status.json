@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T20:21:30.737Z",
+  "updatedAt": "2026-11-30T21:52:44.730Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,12 +45,15 @@
       "live": true,
       "videoId": "2_816OAkQVg",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 101,
+      "viewers": 93,
       "embed": true
     },
     "JokerUY": {
-      "live": false,
-      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
+      "live": true,
+      "videoId": "wIehTPxq_Zw",
+      "title": "NEW GLITCH RE4OG No merchant NORMAL SPEEDRUN | CHAT ON TWITCH",
+      "viewers": 6,
+      "embed": true
     },
     "ryllmen": {
       "live": false,
