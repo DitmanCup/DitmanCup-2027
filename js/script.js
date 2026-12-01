@@ -64,6 +64,9 @@ const RUNNER_FLAGS = {
 
   nobu_22: 'PE',
   matiuss: 'EC',
+  savitrue: 'RU',
+  vechman: 'AR',
+  aqbil: 'ID',
 
   youcri: 'JP',
   doradori_dolph: 'JP',
