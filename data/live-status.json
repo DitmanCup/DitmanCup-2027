@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-01T04:18:05.803Z",
+  "updatedAt": "2026-12-01T09:01:13.219Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "Dqa6sUT9DhU",
+      "title": "[Final] Pedang Kayu, Senjata Terkuat | Phantom Blade Zero Indonesia",
+      "viewers": 20,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
