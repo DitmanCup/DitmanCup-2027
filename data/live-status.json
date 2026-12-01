@@ -1,15 +1,18 @@
 {
-  "updatedAt": "2026-12-01T12:44:00.801Z",
+  "updatedAt": "2026-12-01T16:16:54.075Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "IXQO_GaSsPo",
+      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
+      "viewers": 7,
+      "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "Erj9COH6RgA",
       "title": "Kapan Tamat Ni Game | Resident Evil 5",
-      "viewers": 31,
+      "viewers": 194,
       "embed": true
     },
     "nyr9468": {
