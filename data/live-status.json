@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-01T11:02:54.828Z",
+  "updatedAt": "2026-12-01T12:44:00.801Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "Erj9COH6RgA",
+      "title": "Kapan Tamat Ni Game | Resident Evil 5",
+      "viewers": 31,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
