@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-02T10:40:16.308Z",
+  "updatedAt": "2026-12-02T12:31:22.172Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "GPt4oqzaXKQ",
+      "title": "Nah Lho Rabu Dah Kelar | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 19,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
