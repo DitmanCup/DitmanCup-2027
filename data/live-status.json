@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T13:21:56.289Z",
+  "updatedAt": "2026-12-02T14:12:47.747Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "GPt4oqzaXKQ",
       "title": "Nah Lho Rabu Dah Kelar | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 243,
+      "viewers": 300,
       "embed": true
     },
     "nyr9468": {
@@ -17,8 +17,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "qzcrST0vkCc",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 1 || Day 6",
+      "viewers": 2,
+      "embed": true
     },
     "NETJU": {
       "live": false,
