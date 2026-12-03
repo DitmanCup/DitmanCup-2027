@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T22:59:34.729Z",
+  "updatedAt": "2026-12-03T03:33:18.796Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -46,11 +46,8 @@
       "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
     },
     "JokerUY": {
-      "live": true,
-      "videoId": "Hc_nhEzIOVo",
-      "title": "NEW GLITCH RE4OG NEW GAME+ EASY SPEEDRUN | CHAT ON TWITCH",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
       "live": false,
