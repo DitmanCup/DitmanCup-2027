@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-04T11:06:33.693Z",
+  "updatedAt": "2026-12-04T12:17:39.909Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "IpGiFD82JiA",
+      "title": "Kasih Semangat Untuk Fans EMYU | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 44,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
