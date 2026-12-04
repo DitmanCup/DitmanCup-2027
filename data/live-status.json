@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-04T15:50:02.240Z",
+  "updatedAt": "2026-12-04T16:00:10.154Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "t3Tu9f6KNr8",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 2,
+      "viewers": 7,
       "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "IpGiFD82JiA",
       "title": "Kasih Semangat Untuk Fans EMYU | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 282,
+      "viewers": 304,
       "embed": true
     },
     "nyr9468": {
@@ -56,11 +56,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "Fl7EVrB7bJ0",
-      "title": "speedrun resident evil 4 og",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
