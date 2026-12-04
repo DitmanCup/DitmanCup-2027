@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:17:39.909Z",
+  "updatedAt": "2026-12-04T13:58:45.321Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "IpGiFD82JiA",
       "title": "Kasih Semangat Untuk Fans EMYU | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 44,
+      "viewers": 174,
       "embed": true
     },
     "nyr9468": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "Fl7EVrB7bJ0",
+      "title": "speedrun resident evil 4 og",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
