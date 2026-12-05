@@ -2,38 +2,38 @@
   "_ayuda": "Configuracion del overlay race. Cada runner tiene 'channel' (canal de Twitch) y 'crops': que parte de su stream se muestra en cada hueco. Los recortes son fracciones del cuadro completo (0 a 1): x e y = esquina superior izquierda, w y h = ancho y alto. 'pov' es la pantalla del juego; 'timer', 'kills' y 'money' son los numeros de su LiveSplit. Como cada runner tiene su LiveSplit en un lugar distinto, hay que definirlos una vez por runner con race-calibrate.html. 'volume' (0 a 100) es el volumen inicial del POV de ese runner (por defecto 0 = silencio); se cambia en vivo desde race-volume.html.",
   "runners": [
     {
-      "channel": "itzcirooo",
+      "channel": "raziecr",
       "audio": false,
       "crops": {
         "pov": {
           "x": 0,
           "y": 0,
-          "w": 0.75,
-          "h": 0.75
+          "w": 1,
+          "h": 1
         },
         "timer": {
-          "x": 0.82,
-          "y": 0.312,
-          "w": 0.18,
-          "h": 0.052
+          "x": 0.01,
+          "y": 0.222,
+          "w": 0.15,
+          "h": 0.048
         }
       }
     },
     {
-      "channel": "alantecnologiaymas",
+      "channel": "vechman",
       "audio": false,
       "crops": {
         "pov": {
           "x": 0,
           "y": 0,
-          "w": 0.75,
-          "h": 0.75
+          "w": 1,
+          "h": 1
         },
         "timer": {
-          "x": 0.825,
-          "y": 0.29,
-          "w": 0.165,
-          "h": 0.054
+          "x": 0.848,
+          "y": 0.325,
+          "w": 0.152,
+          "h": 0.048
         }
       }
     }
