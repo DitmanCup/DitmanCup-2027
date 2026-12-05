@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T01:17:10.886Z",
+  "updatedAt": "2026-12-05T03:18:41.101Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -14,11 +14,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "dY4tTDnUrcs",
-      "title": "Lari Bang Lari! Speedrun Santai Resident Evil 4 UHD",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
