@@ -2182,6 +2182,9 @@ html[lang="ja"] #fact-runners::after { content: '人'; font-size: .5em; margin-l
 .saves-help ul { text-align: left; margin: 1.2rem auto 0; width: 100%; max-width: 54rem; padding-left: 1.3rem; display: grid; gap: .55rem; }
 .saves-credit { text-align: center; font-family: var(--font-grunge); font-size: 1rem; margin-top: .8rem; }
 /* biblioteca desplegable */
+.saves-featured { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; max-width: 40rem; margin: 1rem auto .8rem; padding: .9rem 1rem; border: 2px solid var(--accent-bright); background: rgba(181, 39, 28, .18); text-align: left; }
+.saves-featured b { flex: 1 0 auto; color: #fff; font-size: 1.45rem; font-weight: normal; }
+@media (max-width: 480px) { .saves-featured { justify-content: center; text-align: center; padding: .8rem .6rem; } .saves-featured b { flex-basis: 100%; font-size: 1.25rem; } }
 .saves-lib { text-align: left; max-width: 40rem; margin: .8rem auto 1rem; border: 1px solid var(--frame); }
 .saves-lib summary { cursor: pointer; color: var(--text); font-size: 1.35rem; padding: .7rem 1rem; }
 .saves-lib summary:hover { color: #fff; }

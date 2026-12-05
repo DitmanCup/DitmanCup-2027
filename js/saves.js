@@ -134,10 +134,10 @@
   };
   $('saves-forget').onclick = function () { account = null; store(null); render(); };
 
-  function useShared(person, item, button) {
+  function useShared(path, label, button) {
     var mine = ++request;
-    fetch(person.folder + item[0] + '.sav').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
-      if (mine === request) choose(buf, person.title + ' · ' + item[1], button);
+    fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+      if (mine === request) choose(buf, label, button);
     }).catch(function () { message('saves-msg1', 'saves.lib.fail'); });
   }
   function buildLibrary() {
@@ -152,7 +152,7 @@
         btn.type = 'button'; btn.className = 'saves-small saves-use';
         btn.setAttribute('aria-label', person.title + ' · ' + item[1]);
         setText(btn, 'saves.lib.get');
-        btn.onclick = function () { useShared(person, item, btn); };
+        btn.onclick = function () { useShared(person.folder + item[0] + '.sav', person.title + ' · ' + item[1], btn); };
         li.appendChild(name); li.appendChild(btn); list.appendChild(li);
       });
       box.appendChild(list); host.appendChild(box);
@@ -168,6 +168,9 @@
     try { navigator.clipboard.writeText($('saves-path').textContent).then(function () { done('saves.copied'); }, function () { done('saves.copyFail'); }); }
     catch (e) { done('saves.copyFail'); }
   };
+
+  // El save del torneo va destacado arriba de la biblioteca
+  $('saves-tournament').onclick = function () { useShared('saves/tournament.sav', 'Tournament Savefile', this); };
 
   account = load();
   buildLibrary();
