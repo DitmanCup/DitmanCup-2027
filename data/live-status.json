@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T16:07:55.109Z",
+  "updatedAt": "2026-12-05T17:08:52.671Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -42,8 +42,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "_iWd_qH2sio",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 8,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
