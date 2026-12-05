@@ -6,7 +6,7 @@
     {
       "id": 222380,
       "title": "Ditman Cup 2027",
-      "startAt": "2027-01-17T18:15:00Z",
+      "startAt": "2027-01-15T17:00:00Z",
       "status": "ready",
       "raised": 520.0,
       "donorCount": 7,
@@ -771,5 +771,5 @@
       "count": 1
     }
   ],
-  "updatedAt": "2026-11-13T05:12:45Z"
+  "updatedAt": "2026-12-05T19:00:13Z"
 }
