@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T07:31:52.351Z",
+  "updatedAt": "2026-12-05T13:05:37.513Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -26,8 +26,11 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "I2tZ5m1AtfI",
+      "title": "IRC VS BG GORI",
+      "viewers": 0,
+      "embed": true
     },
     "Zudinnn": {
       "live": false,
