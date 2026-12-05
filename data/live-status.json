@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:16:33.440Z",
+  "updatedAt": "2026-12-05T16:07:55.109Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -14,11 +14,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "WuWQzDzL2Mw",
-      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 2/Lower 1 || Day 8",
-      "viewers": 8,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
@@ -53,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "N5zTseNJPlQ",
-      "title": "tour irc race vs alvin",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
