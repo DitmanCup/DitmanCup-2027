@@ -1,9 +1,12 @@
 {
-  "updatedAt": "2026-12-05T13:05:37.513Z",
+  "updatedAt": "2026-12-05T13:15:46.637Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "eBBs9FaA-3U",
+      "title": "IRC | Winner Bracket | Round of 8 | vs Champ",
+      "viewers": 12,
+      "embed": true
     },
     "Bang Gori": {
       "live": false,
@@ -14,8 +17,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "WuWQzDzL2Mw",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 2/Lower 1 || Day 8",
+      "viewers": 3,
+      "embed": true
     },
     "NETJU": {
       "live": false,
