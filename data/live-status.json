@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T13:43:15.149Z",
+  "updatedAt": "2026-12-06T15:24:24.050Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "w0bIwDv42LA",
       "title": "Luapkan Semua Sebelum Senin | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 202,
+      "viewers": 269,
       "embed": true
     },
     "nyr9468": {
@@ -17,11 +17,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "fRqOIHPNZ6w",
-      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 2/Lower 1 || Day 9",
-      "viewers": 3,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
