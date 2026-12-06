@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-06T11:11:34.965Z",
+  "updatedAt": "2026-12-06T12:42:27.437Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "w0bIwDv42LA",
+      "title": "Luapkan Semua Sebelum Senin | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 0,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
