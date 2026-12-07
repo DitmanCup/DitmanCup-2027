@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:23:36.735Z",
+  "updatedAt": "2026-12-07T16:43:52.459Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "6DIuxrHVfr8",
       "title": "Mana Horrornya? | Pacify Indonesia",
-      "viewers": 4,
+      "viewers": 50,
       "embed": true
     },
     "nyr9468": {
@@ -29,11 +29,8 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": true,
-      "videoId": "wK2su1Na-BY",
-      "title": "WELCOME BG",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
       "live": false,
