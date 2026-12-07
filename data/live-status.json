@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T07:26:42.349Z",
+  "updatedAt": "2026-12-07T09:18:12.269Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "bgRrESfLPCs",
       "title": "[1] Pedang Kayu Hellwalker | Phantom Blade Zero Indonesia",
-      "viewers": 22,
+      "viewers": 41,
       "embed": true
     },
     "nyr9468": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "tpZr3-PCaAY",
+      "title": "practice no merchant",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
