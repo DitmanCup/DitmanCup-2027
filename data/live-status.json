@@ -1,16 +1,13 @@
 {
-  "updatedAt": "2026-12-07T16:03:20.394Z",
+  "updatedAt": "2026-12-07T16:13:28.382Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "M-36N3f5Co8",
-      "title": "Lega, Senin Selesai ; Rekor Baru | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 237,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
@@ -32,7 +29,7 @@
       "live": true,
       "videoId": "wK2su1Na-BY",
       "title": "WELCOME BG",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "Zudinnn": {
