@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-07T04:14:41.315Z",
+  "updatedAt": "2026-12-07T07:26:42.349Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "bgRrESfLPCs",
+      "title": "[1] Pedang Kayu Hellwalker | Phantom Blade Zero Indonesia",
+      "viewers": 22,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
