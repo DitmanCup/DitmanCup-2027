@@ -1,15 +1,18 @@
 {
-  "updatedAt": "2026-12-08T12:58:02.251Z",
+  "updatedAt": "2026-12-08T14:29:20.682Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "tZd1Z8b2GqY",
+      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
+      "viewers": 2,
+      "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "vmhfXoPrPHE",
       "title": "Reality Check with Gori | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 116,
+      "viewers": 323,
       "embed": true
     },
     "nyr9468": {
