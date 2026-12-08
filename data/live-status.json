@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-08T10:16:21.607Z",
+  "updatedAt": "2026-12-08T12:58:02.251Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "vmhfXoPrPHE",
+      "title": "Reality Check with Gori | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 116,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
