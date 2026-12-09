@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T12:35:10.309Z",
+  "updatedAt": "2026-12-09T13:15:43.696Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "VxtE4Rm0sqI",
       "title": "Tercapaikah Resolusi 2026? | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 70,
+      "viewers": 207,
       "embed": true
     },
     "nyr9468": {
@@ -17,8 +17,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "8y9LbIxwyrA",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 2/Lower 1 || Day 11",
+      "viewers": 0,
+      "embed": true
     },
     "NETJU": {
       "live": false,
