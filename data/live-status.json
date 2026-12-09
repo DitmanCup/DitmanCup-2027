@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:57:02.237Z",
+  "updatedAt": "2026-12-09T15:17:17.656Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "VxtE4Rm0sqI",
       "title": "Tercapaikah Resolusi 2026? | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 344,
+      "viewers": 339,
       "embed": true
     },
     "nyr9468": {
@@ -29,11 +29,8 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": true,
-      "videoId": "UYy9DKpM0cY",
-      "title": "WELCOME BG",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
       "live": false,
