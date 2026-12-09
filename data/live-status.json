@@ -1,16 +1,13 @@
 {
-  "updatedAt": "2026-12-09T15:17:17.656Z",
+  "updatedAt": "2026-12-09T17:08:42.732Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "VxtE4Rm0sqI",
-      "title": "Tercapaikah Resolusi 2026? | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 339,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
@@ -45,8 +42,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "6JizMzJyOBQ",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 3,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
