@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:57:47.456Z",
+  "updatedAt": "2026-12-09T03:59:20.059Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "_LA6roKYq7U",
-      "title": "practice no merchant",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
