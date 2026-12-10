@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T13:33:01.185Z",
+  "updatedAt": "2026-12-10T15:14:23.477Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "StCLLiub-KA",
       "title": "Let's Go, Bang Hotman | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 232,
+      "viewers": 321,
       "embed": true
     },
     "nyr9468": {
@@ -20,7 +20,7 @@
       "live": true,
       "videoId": "NqAjZhy-Zjw",
       "title": "TURNAMENT Resident Evil 4 IRC NG PRO lower 2 || Day 12",
-      "viewers": 0,
+      "viewers": 4,
       "embed": true
     },
     "NETJU": {
@@ -32,11 +32,8 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": true,
-      "videoId": "Y8cDryf6x0E",
-      "title": "WELCOME BG",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
       "live": false,
