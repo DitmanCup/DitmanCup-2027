@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T19:48:12.245Z",
+  "updatedAt": "2026-12-10T22:09:53.384Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,7 +45,7 @@
       "live": true,
       "videoId": "FqgVzPaSxcw",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 103,
+      "viewers": 83,
       "embed": true
     },
     "JokerUY": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "PNwkgoBrrnI",
+      "title": "speedrun no merchant",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
