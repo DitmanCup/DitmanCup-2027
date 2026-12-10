@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-10T04:16:43.525Z",
+  "updatedAt": "2026-12-10T08:29:18.738Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "EO3Jpq4leVs",
+      "title": "[4] Pendekar Pedang Kayu | Phantom Blade Zero Indonesia",
+      "viewers": 19,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
