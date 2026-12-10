@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:29:18.738Z",
+  "updatedAt": "2026-12-10T09:50:03.646Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "EO3Jpq4leVs",
       "title": "[4] Pendekar Pedang Kayu | Phantom Blade Zero Indonesia",
-      "viewers": 19,
+      "viewers": 37,
       "embed": true
     },
     "nyr9468": {
@@ -29,8 +29,11 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "Akzl5jBMcOU",
+      "title": "WELCOME BG",
+      "viewers": 0,
+      "embed": true
     },
     "Zudinnn": {
       "live": false,
