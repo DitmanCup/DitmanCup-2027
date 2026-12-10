@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T12:42:19.025Z",
+  "updatedAt": "2026-12-10T13:22:51.411Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "StCLLiub-KA",
       "title": "Let's Go, Bang Hotman | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 52,
+      "viewers": 241,
       "embed": true
     },
     "nyr9468": {
@@ -29,8 +29,11 @@
       "why": "canon:/channel/UCcVZmiHYsc3zVP5kdi7zQlw"
     },
     "Mrchampppt": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "Y8cDryf6x0E",
+      "title": "WELCOME BG",
+      "viewers": 0,
+      "embed": true
     },
     "Zudinnn": {
       "live": false,
