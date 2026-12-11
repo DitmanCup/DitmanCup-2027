@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-12-11T17:13:08.812Z",
+  "updatedAt": "2026-12-11T17:53:40.479Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "SRa_XrXo_eg",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 26,
+      "viewers": 30,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "ccviMLlVxSo",
-      "title": "GTA 6 GOTY? Ya Memang Pantas | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 143,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
