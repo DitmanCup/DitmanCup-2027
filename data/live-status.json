@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:39:39.658Z",
+  "updatedAt": "2026-12-11T14:10:38.422Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "ccviMLlVxSo",
       "title": "GTA 6 GOTY? Ya Memang Pantas | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 40,
+      "viewers": 224,
       "embed": true
     },
     "nyr9468": {
@@ -37,8 +37,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "VAL": {
-      "live": false,
-      "why": "canon:/channel/UCEN17doQWDBt5gl4xDkc9fQ"
+      "live": true,
+      "videoId": "pTrJQFhQ1ow",
+      "title": "day 1 jadi yutuber | speedrun resident evil  4",
+      "viewers": 2,
+      "embed": true
     },
     "HannNrY": {
       "live": false,
