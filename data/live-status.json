@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T23:07:49.872Z",
+  "updatedAt": "2026-12-11T23:17:58.464Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -34,8 +34,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "VAL": {
-      "live": false,
-      "why": "canon:/channel/UCEN17doQWDBt5gl4xDkc9fQ"
+      "live": true,
+      "videoId": "W6BsrwFaXc0",
+      "title": "MORNING PERSON",
+      "viewers": 0,
+      "embed": true
     },
     "HannNrY": {
       "live": false,
