@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T17:53:40.479Z",
+  "updatedAt": "2026-12-11T18:34:11.934Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "SRa_XrXo_eg",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 30,
+      "viewers": 41,
       "embed": true
     },
     "Bang Gori": {
@@ -45,8 +45,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "4SyrYhzx6ZE",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 20,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
