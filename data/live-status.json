@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-11T10:38:30.104Z",
+  "updatedAt": "2026-12-11T12:39:39.658Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "ccviMLlVxSo",
+      "title": "GTA 6 GOTY? Ya Memang Pantas | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 40,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
