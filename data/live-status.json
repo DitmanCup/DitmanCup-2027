@@ -1,9 +1,12 @@
 {
-  "updatedAt": "2026-12-12T13:47:11.004Z",
+  "updatedAt": "2026-12-12T14:07:28.112Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "1sKQlZkwMQ8",
+      "title": "IRC | Winner Bracket | Semifinal | vs Val",
+      "viewers": 0,
+      "embed": true
     },
     "Bang Gori": {
       "live": false,
