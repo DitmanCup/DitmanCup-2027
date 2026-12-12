@@ -459,6 +459,9 @@ const I18N = {
 
     'link.discord': 'Discord',
     'link.rules': 'Documento',
+    'join.title': '¿Querés participar?',
+    'join.body': 'Completá este formulario para anotarte. Después jugás las clasificatorias para intentar clasificar al torneo.',
+    'join.btn': 'Completar el formulario',
     'link.youtube': 'YouTube',
     'link.twitch': 'Twitch',
 
@@ -890,6 +893,9 @@ const I18N = {
 
     'link.discord': 'Discord',
     'link.rules': 'Document',
+    'join.title': 'Willing to participate?',
+    'join.body': 'Fill out this form to sign up. Then play the qualifiers to try to make it into the tournament.',
+    'join.btn': 'Fill out the form',
     'link.youtube': 'YouTube',
     'link.twitch': 'Twitch',
 
@@ -1320,6 +1326,9 @@ const I18N = {
 
     'link.discord': 'Discord',
     'link.rules': 'Dokumen',
+    'join.title': 'Ingin ikut berpartisipasi?',
+    'join.body': 'Isi formulir ini untuk mendaftar. Setelah itu, mainkan babak kualifikasi untuk mencoba lolos ke turnamen.',
+    'join.btn': 'Isi formulir',
     'link.youtube': 'YouTube',
     'link.twitch': 'Twitch',
 
@@ -1752,6 +1761,9 @@ const I18N = {
 
     'link.discord': 'Discord',
     'link.rules': 'ドキュメント',
+    'join.title': '参加したいですか？',
+    'join.body': 'このフォームに記入して参加登録してください。その後、予選をプレイして大会出場を目指しましょう。',
+    'join.btn': 'フォームに記入する',
     'link.youtube': 'YouTube',
     'link.twitch': 'Twitch',
 
@@ -2176,6 +2188,9 @@ const I18N = {
     'org.role.artDesignWeb': 'Arte e design, Designer web',
     'link.discord': 'Discord',
     'link.rules': 'Documento',
+    'join.title': 'Quer participar?',
+    'join.body': 'Preencha este formulário para se inscrever. Depois, jogue as classificatórias para tentar entrar no torneio.',
+    'join.btn': 'Preencher o formulário',
     'link.youtube': 'YouTube',
     'link.twitch': 'Twitch',
     'champions.title': 'História',
