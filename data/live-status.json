@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T00:49:02.447Z",
+  "updatedAt": "2026-12-12T01:39:37.045Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "CSHT408ltEU",
-      "title": "speedrun no merchant",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
