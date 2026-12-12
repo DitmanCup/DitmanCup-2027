@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T14:07:28.112Z",
+  "updatedAt": "2026-12-12T14:17:37.065Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "1sKQlZkwMQ8",
       "title": "IRC | Winner Bracket | Semifinal | vs Val",
-      "viewers": 0,
+      "viewers": 4,
       "embed": true
     },
     "Bang Gori": {
@@ -17,8 +17,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "oQpOS59hlZ0",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Round 3 || Day 12",
+      "viewers": 3,
+      "embed": true
     },
     "NETJU": {
       "live": false,
