@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "total": 3088.0,
+  "total": 3098.0,
   "donorCount": 38,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "title": "Ditman Cup 2027",
       "startAt": "2027-01-15T17:00:00Z",
       "status": "ready",
-      "raised": 520.0,
-      "donorCount": 7,
+      "raised": 530.0,
+      "donorCount": 8,
       "donors": [
         {
           "name": "KillaTrayy_",
@@ -74,6 +74,17 @@
             {
               "date": "2026-11-01T17:14:31Z",
               "amount": 20.0
+            }
+          ]
+        },
+        {
+          "name": "DitmanCup",
+          "total": 10.0,
+          "count": 1,
+          "donations": [
+            {
+              "date": "2026-12-13T20:29:52Z",
+              "amount": 10.0
             }
           ]
         },
@@ -731,6 +742,11 @@
       "count": 1
     },
     {
+      "name": "DitmanCup",
+      "total": 16.0,
+      "count": 3
+    },
+    {
       "name": "ImSniperKiller",
       "total": 10.0,
       "count": 1
@@ -751,11 +767,6 @@
       "count": 1
     },
     {
-      "name": "DitmanCup",
-      "total": 6.0,
-      "count": 2
-    },
-    {
       "name": "MateoUsh27",
       "total": 5.0,
       "count": 1
@@ -771,5 +782,5 @@
       "count": 1
     }
   ],
-  "updatedAt": "2026-12-05T19:00:13Z"
+  "updatedAt": "2026-12-13T20:33:13Z"
 }
