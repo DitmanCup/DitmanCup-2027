@@ -29,7 +29,7 @@ const content = [
   '## Donators',
   ...cur.donors.map(d => `### - ${esc(d.name)}: ${money(d.total)}`),
   '',
-  'Thank you to everyone who has donated so far! Every dollar goes to the runners.',
+  'Thank you to everyone who has donated so far!',
   '',
   `**[Donate to the prize pool](${DONATE_URL})**`,
   '',
