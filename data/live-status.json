@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-13T08:30:07.561Z",
+  "updatedAt": "2026-12-13T12:52:43.450Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "-xRZ4gLasH4",
+      "title": "Sampe Juga 37 | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 74,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
