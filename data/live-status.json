@@ -1,15 +1,18 @@
 {
-  "updatedAt": "2026-12-13T12:52:43.450Z",
+  "updatedAt": "2026-12-13T15:34:52.119Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "L7OcskbcZaU",
+      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
+      "viewers": 0,
+      "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "-xRZ4gLasH4",
       "title": "Sampe Juga 37 | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 74,
+      "viewers": 323,
       "embed": true
     },
     "nyr9468": {
