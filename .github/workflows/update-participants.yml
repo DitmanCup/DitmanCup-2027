@@ -1,0 +1,35 @@
+name: Actualizar participantes en Discord
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Edita el embed "CURRENT REGISTERED PARTICIPANTS" (por pais, sin nombres). Sin el secreto no hace nada.
+      - name: Actualizar embed de participantes
+        env:
+          PARTICIPANTS_CSV_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vT3DMojtGEvg-ZEWjDq3kSlexbstgSNXgH7tz4Q6LTrud2DkFP_piQBYu1eQU3QmgKbMtycgu5a1KDj/pub?gid=1172972231&single=true&output=csv
+          DISCORD_PARTICIPANTS_WEBHOOK: ${{ secrets.DISCORD_PARTICIPANTS_WEBHOOK }}
+        run: node scripts/notify-participants.js
+      - name: Commit si cambio algo
+        run: |
+          if [ -n "$(git status --porcelain data/participants-message.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/participants-message.json
+            git commit -m "Actualizar participantes en Discord"
+            git pull --rebase
+            git push
+          fi
