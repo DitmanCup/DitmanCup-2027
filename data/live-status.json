@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T22:40:00.547Z",
+  "updatedAt": "2026-12-14T04:23:44.514Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -46,11 +46,8 @@
       "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
     },
     "JokerUY": {
-      "live": true,
-      "videoId": "7PpBEQwJqoE",
-      "title": "RE4 SPEEDRUN WORLD CUP PRACTICE",
-      "viewers": 5,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
       "live": false,
