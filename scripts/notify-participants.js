@@ -39,6 +39,15 @@ const COUNTRIES = [
   ['KR', 'South Korea', 'south korea', 'korea', 'corea del sur'], ['CN', 'China', 'china'], ['TW', 'Taiwan', 'taiwan'],
   ['AU', 'Australia', 'australia'], ['NZ', 'New Zealand', 'new zealand', 'nueva zelanda'], ['IL', 'Israel', 'israel'],
   ['SA', 'Saudi Arabia', 'saudi arabia', 'arabia saudita'], ['AE', 'United Arab Emirates', 'uae', 'united arab emirates'],
+  ['JO', 'Jordan', 'jordan', 'jordania'], ['LB', 'Lebanon', 'lebanon', 'libano', 'líbano'], ['IQ', 'Iraq', 'iraq', 'irak'], ['IR', 'Iran', 'iran', 'irán'],
+  ['KW', 'Kuwait', 'kuwait'], ['QA', 'Qatar', 'qatar', 'catar'], ['BH', 'Bahrain', 'bahrain'], ['OM', 'Oman', 'oman'], ['SY', 'Syria', 'syria', 'siria'],
+  ['LY', 'Libya', 'libya', 'libia'], ['SD', 'Sudan', 'sudan'], ['KE', 'Kenya', 'kenya'], ['GH', 'Ghana', 'ghana'], ['ET', 'Ethiopia', 'ethiopia'],
+  ['LK', 'Sri Lanka', 'sri lanka'], ['NP', 'Nepal', 'nepal'], ['MN', 'Mongolia', 'mongolia'], ['HK', 'Hong Kong', 'hong kong'],
+  ['KZ', 'Kazakhstan', 'kazakhstan', 'kazajistan'], ['BY', 'Belarus', 'belarus', 'bielorrusia'], ['GE', 'Georgia', 'georgia'], ['AM', 'Armenia', 'armenia'],
+  ['AZ', 'Azerbaijan', 'azerbaijan'], ['RS', 'Serbia', 'serbia'], ['HR', 'Croatia', 'croatia', 'croacia'], ['BG', 'Bulgaria', 'bulgaria'],
+  ['SK', 'Slovakia', 'slovakia', 'eslovaquia'], ['SI', 'Slovenia', 'slovenia', 'eslovenia'], ['LT', 'Lithuania', 'lithuania', 'lituania'],
+  ['LV', 'Latvia', 'latvia', 'letonia'], ['EE', 'Estonia', 'estonia'], ['IS', 'Iceland', 'iceland', 'islandia'], ['LU', 'Luxembourg', 'luxembourg', 'luxemburgo'],
+  ['PR', 'Puerto Rico', 'puerto rico'], ['JM', 'Jamaica', 'jamaica'], ['TT', 'Trinidad and Tobago', 'trinidad and tobago', 'trinidad'], ['HT', 'Haiti', 'haiti'],
 ].map(([code, name, ...alias]) => ({ code, name, alias }));
 
 const strip = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9. ]/g, ' ').replace(/\s+/g, ' ').trim();
