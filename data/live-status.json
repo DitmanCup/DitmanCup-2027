@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:55:57.843Z",
+  "updatedAt": "2026-12-14T08:46:30.254Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "FKrWXceASPQ",
       "title": "[6] Pendekar Pedang Kayu | Phantom Blade Zero Indonesia",
-      "viewers": 14,
+      "viewers": 40,
       "embed": true
     },
     "nyr9468": {
@@ -53,11 +53,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "jM-tOE7gUpk",
-      "title": "Speedrun No Merchant",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
