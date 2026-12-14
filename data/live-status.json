@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:38:44.053Z",
+  "updatedAt": "2026-12-14T16:21:40.527Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "uweU_uwZ2jQ",
       "title": "Belum Ada Judul | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 30,
+      "viewers": 332,
       "embed": true
     },
     "nyr9468": {
@@ -45,8 +45,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "xLcTVMnRlME",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 16,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
