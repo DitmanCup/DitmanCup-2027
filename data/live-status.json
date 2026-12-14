@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-14T10:17:24.952Z",
+  "updatedAt": "2026-12-14T12:38:44.053Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "uweU_uwZ2jQ",
+      "title": "Belum Ada Judul | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 30,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
