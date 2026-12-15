@@ -1,15 +1,18 @@
 {
-  "updatedAt": "2026-12-15T16:38:59.078Z",
+  "updatedAt": "2026-12-15T16:59:13.985Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "RvBuOM1PCTg",
+      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
+      "viewers": 0,
+      "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "cAJ9cMDw9TE",
       "title": "Selamat Malam, Homo Sapiens | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 275,
+      "viewers": 226,
       "embed": true
     },
     "nyr9468": {
