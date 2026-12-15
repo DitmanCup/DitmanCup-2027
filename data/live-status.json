@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-15T10:34:44.383Z",
+  "updatedAt": "2026-12-15T12:46:24.618Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "cAJ9cMDw9TE",
+      "title": "Selamat Malam, Homo Sapiens | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 47,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
