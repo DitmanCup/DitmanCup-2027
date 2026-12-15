@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:46:24.618Z",
+  "updatedAt": "2026-12-15T13:26:51.614Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "cAJ9cMDw9TE",
       "title": "Selamat Malam, Homo Sapiens | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 47,
+      "viewers": 265,
       "embed": true
     },
     "nyr9468": {
@@ -17,8 +17,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "93kgn_cJP-8",
+      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Lower 1 || Day 13",
+      "viewers": 5,
+      "embed": true
     },
     "NETJU": {
       "live": false,
