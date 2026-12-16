@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-12-16T16:05:37.092Z",
+  "updatedAt": "2026-12-16T17:26:58.342Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "fcQadUA2Fvw",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 4,
+      "viewers": 27,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "B9My411APtI",
-      "title": "Untuk Apa Rekor, Kalo Tidak Makan | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 263,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
