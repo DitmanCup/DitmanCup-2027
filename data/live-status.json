@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T19:38:30.079Z",
+  "updatedAt": "2026-12-16T22:10:06.279Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,7 +45,7 @@
       "live": true,
       "videoId": "y6v5mxR44rU",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 122,
+      "viewers": 101,
       "embed": true
     },
     "JokerUY": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "NYv0tW7cm8E",
+      "title": "SPEEDRUN NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
