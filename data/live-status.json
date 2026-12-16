@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-16T08:00:09.897Z",
+  "updatedAt": "2026-12-16T08:20:22.919Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "zQfdEo-1wuw",
+      "title": "[Podcast] Speedrunner to Speedrunner | Gori x Gamerystation",
+      "viewers": 69,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
