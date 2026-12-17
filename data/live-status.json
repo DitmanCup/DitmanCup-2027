@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-17T05:45:42.423Z",
+  "updatedAt": "2026-12-17T08:27:21.844Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "jKZo7-yBBhI",
+      "title": "[1] First Walkthrough | Stella Blade Indonesia",
+      "viewers": 34,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
