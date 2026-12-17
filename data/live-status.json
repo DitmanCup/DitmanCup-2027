@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T08:27:21.844Z",
+  "updatedAt": "2026-12-17T08:47:35.127Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "jKZo7-yBBhI",
       "title": "[1] First Walkthrough | Stella Blade Indonesia",
-      "viewers": 34,
+      "viewers": 47,
       "embed": true
     },
     "nyr9468": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "fJsgjdNPccg",
+      "title": "SPEEDRUN NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
