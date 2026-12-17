@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-17T10:59:22.149Z",
+  "updatedAt": "2026-12-17T13:40:55.437Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "NLWohCi7wbE",
+      "title": "Towewew Lanjut Besok | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 28,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
