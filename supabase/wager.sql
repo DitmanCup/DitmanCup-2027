@@ -382,6 +382,10 @@ insert into public.shop_items (id, kind, name, description, price, icon, sort) v
   ('twitch-vip',   'twitch_vip',   'VIP en Twitch',  'VIP en el canal de Twitch.',               30000, '', 50)
 on conflict (id) do nothing;
 
+-- Precios nuevos (la simulacion de 42 dias mostro que 15.000 / 30.000 eran muy baratos). Solo se cambian si siguen en el valor viejo.
+update public.shop_items set price = 30000 where id = 'discord-role' and price = 15000;
+update public.shop_items set price = 80000 where id = 'twitch-vip'   and price = 30000;
+
 -- Por ahora la tienda tiene solo el rol de Discord y el VIP de Twitch: los badges quedan ocultos (se pueden reactivar con active = true).
 update public.shop_items set active = false where kind = 'badge';
 
@@ -403,7 +407,7 @@ alter table public.wager_markets add column if not exists title  text;      -- m
 alter table public.wager_markets add column if not exists parent text;      -- partida a la que pertenece (automaticas)
 alter table public.wager_markets add column if not exists line   numeric;   -- umbral en segundos (diff: 120, time: tiempo del ganador)
 do $$ begin
-  alter table public.wager_markets add constraint wager_markets_kind_chk check (kind in ('match', 'prop'));
+  alter table public.wager_markets add constraint wager_markets_kind_chk2 check (kind in ('match', 'prop', 'tour'));
 exception when duplicate_object then null; end $$;
 
 -- ADMIN: crear o actualizar una estadistica. No se toca si ya tiene apuestas o ya se cerro.

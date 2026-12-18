@@ -614,6 +614,8 @@ const I18N = {
     'wg.err.already_bet': 'Ya apostaste en esa partida.',
     'wg.err.min_bet': 'La apuesta mínima es {n} PTAS.',
     'wg.err.max_bet': 'La apuesta máxima es {n} PTAS.',
+    'wg.board.streak': 'Rachas activas',
+    'wg.board.days': '{n} días',
     'wg.tour.tag': 'Torneo',
     'wg.streak': 'Racha: {n} días seguidos',
     'wg.err.bad_choices': 'Revisá las opciones: al menos 2 líneas, cada una como "nombre, cuota" con cuota de 1.01 a 15.',
@@ -1100,6 +1102,8 @@ const I18N = {
     'wg.err.already_bet': 'You already bet on that match.',
     'wg.err.min_bet': 'The minimum bet is {n} PTAS.',
     'wg.err.max_bet': 'The maximum bet is {n} PTAS.',
+    'wg.board.streak': 'Active streaks',
+    'wg.board.days': '{n} days',
     'wg.tour.tag': 'Tournament',
     'wg.streak': 'Streak: {n} days in a row',
     'wg.err.bad_choices': 'Check the options: at least 2 lines, each as "name, odds" with odds from 1.01 to 15.',
@@ -1676,6 +1680,8 @@ const I18N = {
     'wg.err.already_bet': 'Kamu sudah bertaruh di pertandingan itu.',
     'wg.err.min_bet': 'Taruhan minimal {n} PTAS.',
     'wg.err.max_bet': 'Taruhan maksimal {n} PTAS.',
+    'wg.board.streak': 'Rangkaian aktif',
+    'wg.board.days': '{n} hari',
     'wg.tour.tag': 'Turnamen',
     'wg.streak': 'Beruntun: {n} hari berturut-turut',
     'wg.err.bad_choices': 'Periksa opsinya: minimal 2 baris, masing-masing berformat "nama, odds" dengan odds 1.01 sampai 15.',
@@ -2163,6 +2169,8 @@ const I18N = {
     'wg.err.already_bet': 'その試合にはすでにベットしています。',
     'wg.err.min_bet': '最低ベットは{n} PTASです。',
     'wg.err.max_bet': '最大ベットは{n} PTASです。',
+    'wg.board.streak': '現在の連続ログイン',
+    'wg.board.days': '{n}日',
     'wg.tour.tag': '大会',
     'wg.streak': '連続ログイン：{n}日',
     'wg.err.bad_choices': '選択肢を確認してください：2行以上、各行は「名前, オッズ」で、オッズは1.01〜15です。',
@@ -2549,6 +2557,8 @@ const I18N = {
     'wg.err.already_bet': 'Você já apostou nessa partida.',
     'wg.err.min_bet': 'A aposta mínima é {n} PTAS.',
     'wg.err.max_bet': 'A aposta máxima é {n} PTAS.',
+    'wg.board.streak': 'Sequências ativas',
+    'wg.board.days': '{n} dias',
     'wg.tour.tag': 'Torneio',
     'wg.streak': 'Sequência: {n} dias seguidos',
     'wg.err.bad_choices': 'Confira as opções: pelo menos 2 linhas, cada uma como "nome, cota" com cota de 1.01 a 15.',
@@ -5864,6 +5874,13 @@ async function wgLoadBoard() {
     const prof = {}; (ps || []).forEach(p => { prof[p.user_id] = p; });
     wg.board = (ws || []).map(w => ({ id: w.user_id, bal: w.balance, name: (prof[w.user_id] || {}).name || 'Player', avatar: (prof[w.user_id] || {}).avatar }));
     wg.boardErr = false;
+    try {   // rachas activas (solo cuentan las que siguen vivas: cobraron hoy o ayer)
+      const { data: sr, error: se } = await sb.from('wallets').select('user_id,streak,last_daily').gte('last_daily', wgYesterday()).gt('streak', 1).order('streak', { ascending: false }).limit(10);
+      if (se) throw se;
+      const need = (sr || []).map(r => r.user_id).filter(id => !prof[id]);
+      if (need.length) { const { data: p2 } = await sb.from('profiles').select('user_id,name,avatar').in('user_id', need); (p2 || []).forEach(p => { prof[p.user_id] = p; }); }
+      wg.streakBoard = (sr || []).map(r => ({ id: r.user_id, n: r.streak, name: (prof[r.user_id] || {}).name || 'Player' }));
+    } catch (e2) { wg.streakBoard = []; }
   } catch (e) {
     console.error('Merchant\'s Wager: no se pudo cargar el ranking:', e);
     wg.boardErr = true;
@@ -6048,7 +6065,8 @@ function renderWager() {
     else body = `<table class="pred-board"><thead><tr><th>#</th><th>${esc(t('pred.board.player'))}</th><th>PTAS</th></tr></thead><tbody>${
       wg.board.map((u, i) => `<tr${user && u.id === user.id ? ' class="is-me"' : ''}><td>${i + 1}</td>
         <td><span class="pred-player">${u.avatar && /^https:\/\//.test(u.avatar) ? `<img src="${esc(u.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(u.name)}${wgBadgeHtml(u.id)}</span></td>
-        <td class="pred-total">${wgFmt(u.bal)}</td></tr>`).join('')}</tbody></table>`;
+        <td class="pred-total">${wgFmt(u.bal)}</td></tr>`).join('')}</tbody></table>`
+      + (wg.streakBoard && wg.streakBoard.length ? `<h4 class="wg-h">${esc(t('wg.board.streak'))}</h4><table class="pred-board"><tbody>${wg.streakBoard.map((u, i) => `<tr${user && u.id === user.id ? ' class="is-me"' : ''}><td>${i + 1}</td><td>${esc(u.name)}</td><td class="pred-total">${esc(t('wg.board.days', { n: u.n }))}</td></tr>`).join('')}</tbody></table>` : '');
   } else if (wg.sub === 'rules') {
     const rl = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null) && (i < 10 || cfg.streak_pct != null) && (i !== 11 || cfg.streak_pct > 0));
     body = `<ol class="pred-rules">${rl.map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet, w: wgFmt(cfg.welcome_bonus), p: wgFmt(cfg.pred_ptas), s: cfg.streak_pct, x: cfg.streak_pct * cfg.streak_max }))}</li>`).join('')}</ol>`;

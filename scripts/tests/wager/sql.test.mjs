@@ -178,3 +178,9 @@ ok(JSON.stringify(days) === JSON.stringify([1000, 1100, 1200, 1300, 1400, 1500, 
 await db.exec(`update public.wallets set last_daily = last_daily - 3 where user_id = '${U2}';`);   // salteo dias
 { const b0 = await bal(U2); await claim(); ok(await bal(U2) - b0 === 1000, 'racha: si salteas un dia vuelve a 1000'); }
 await db.exec(`update public.wager_config set daily_enabled = false;`);
+// precios de la tienda
+{ const p = Object.fromEntries((await db.query(`select id, price from public.shop_items where id in ('discord-role','twitch-vip')`)).rows.map(r => [r.id, Number(r.price)]));
+  ok(p['discord-role'] === 30000 && p['twitch-vip'] === 80000, 'precios nuevos de la tienda: rol 30000, VIP 80000');
+  await db.exec(`update public.shop_items set price = 45000 where id = 'discord-role';`);
+  await db.exec(fs.readFileSync(R + 'wager.sql', 'utf8'));
+  ok(Number((await db.query(`select price from public.shop_items where id='discord-role'`)).rows[0].price) === 45000, 'correr el SQL de nuevo no pisa un precio cambiado a mano'); }
