@@ -360,6 +360,8 @@ const I18N = {
     'intro.d2': 'Top 8 directo + 24 en 3 grupos',
     'intro.d3': 'Doble eliminacion hasta la final',
     'intro.d4': 'Proba el formato vos mismo',
+    'intro.t5': 'Jugar',
+    'intro.d5': 'Pronosticá partidas y apostá PTAS',
 
     'sorteo.title': 'Calendario',
     'sorteo.r1.l': 'Que se sortea',
@@ -844,6 +846,8 @@ const I18N = {
     'intro.d2': 'Top 8 direct + 24 in 3 groups',
     'intro.d3': 'Double elimination to the final',
     'intro.d4': 'Play through the format yourself',
+    'intro.t5': 'Play',
+    'intro.d5': 'Predict matches and bet PTAS',
 
     'sorteo.title': 'Schedule',
     'sorteo.r1.l': 'What is drawn',
@@ -1327,6 +1331,8 @@ const I18N = {
     'intro.d2': 'Top 8 langsung + 24 di 3 grup',
     'intro.d3': 'Double elimination sampai final',
     'intro.d4': 'Coba mainkan formatnya sendiri',
+    'intro.t5': 'Main',
+    'intro.d5': 'Prediksi pertandingan dan taruhkan PTAS',
 
     'sorteo.title': 'Jadwal',
     'sorteo.r1.l': 'Apa yang diundi',
@@ -1812,6 +1818,8 @@ const I18N = {
     'intro.d2': '予選上位8人はベスト16へ直行。残る24人は3グループに分かれます。',
     'intro.d3': 'ダブルエリミネーション方式で決勝へ',
     'intro.d4': '大会形式をシミュレーションで体験しよう',
+    'intro.t5': '遊ぶ',
+    'intro.d5': '試合を予想してPTASを賭けよう',
 
     'sorteo.title': 'スケジュール',
     'sorteo.r1.l': '抽選する内容',
@@ -2296,6 +2304,8 @@ const I18N = {
     'intro.d2': 'Top 8 direto + 24 em 3 grupos',
     'intro.d3': 'Dupla eliminação até a final',
     'intro.d4': 'Teste o formato você mesmo',
+    'intro.t5': 'Jogar',
+    'intro.d5': 'Preveja partidas e aposte PTAS',
     'sorteo.title': 'Calendário',
     'sorteo.r1.l': 'O que é sorteado',
     'sorteo.r1.t': 'Não os grupos: os confrontos. Seu grupo sai do ranking das classificatórias e o sorteio define contra quem você joga dentro dele.',
