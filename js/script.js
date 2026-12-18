@@ -612,6 +612,19 @@ const I18N = {
     'wg.err.already_bet': 'Ya apostaste en esa partida.',
     'wg.err.min_bet': 'La apuesta mínima es {n} PTAS.',
     'wg.err.max_bet': 'La apuesta máxima es {n} PTAS.',
+    'wg.tour.tag': 'Torneo',
+    'wg.streak': 'Racha: {n} días seguidos',
+    'wg.err.bad_choices': 'Revisá las opciones: al menos 2 líneas, cada una como "nombre, cuota" con cuota de 1.01 a 15.',
+    'wg.admin.tkTitle': 'Crear apuesta de torneo (varias opciones)',
+    'wg.admin.tkLines': 'Una opción por línea: nombre, cuota',
+    'wg.admin.tkPreChamp': 'Cargar: campeón por runner',
+    'wg.admin.tkPreBracket': 'Cargar: campeón por tramo de clasificatoria',
+    'wg.admin.tkPreSplit': 'Cargar: split más difícil',
+    'wg.admin.tkCreate': 'Crear apuesta de torneo',
+    'wg.admin.tkClose': 'Cerrar con este ganador',
+    'wg.admin.tkPrefilled': 'Cargado. Revisá los nombres y las cuotas antes de crear.',
+    'wg.rules.10': 'También hay apuestas de torneo, con varias opciones (quién gana la Ditman Cup, qué split da más problemas y más). Cierran antes de empezar, tienen cuota fija y elegís una sola opción.',
+    'wg.rules.11': 'Si cobrás el bono todos los días seguidos, crece un {s} % por día, hasta un {x} % más. Si salteás un día, vuelve a empezar.',
     'wg.yes': 'Sí',
     'wg.no': 'No',
     'wg.stat.tag': 'Estadística',
@@ -1083,6 +1096,19 @@ const I18N = {
     'wg.err.already_bet': 'You already bet on that match.',
     'wg.err.min_bet': 'The minimum bet is {n} PTAS.',
     'wg.err.max_bet': 'The maximum bet is {n} PTAS.',
+    'wg.tour.tag': 'Tournament',
+    'wg.streak': 'Streak: {n} days in a row',
+    'wg.err.bad_choices': 'Check the options: at least 2 lines, each as "name, odds" with odds from 1.01 to 15.',
+    'wg.admin.tkTitle': 'Create tournament bet (many options)',
+    'wg.admin.tkLines': 'One option per line: name, odds',
+    'wg.admin.tkPreChamp': 'Fill in: champion by runner',
+    'wg.admin.tkPreBracket': 'Fill in: champion by qualifier bracket',
+    'wg.admin.tkPreSplit': 'Fill in: hardest split',
+    'wg.admin.tkCreate': 'Create tournament bet',
+    'wg.admin.tkClose': 'Close with this winner',
+    'wg.admin.tkPrefilled': 'Filled in. Check the names and odds before creating.',
+    'wg.rules.10': 'There are also tournament bets with several options (who wins the Ditman Cup, which split gives the most trouble and more). They close before the start, have fixed odds and you pick one option.',
+    'wg.rules.11': 'If you claim the bonus every day in a row it grows {s}% per day, up to {x}% more. If you skip a day, it starts over.',
     'wg.yes': 'Yes',
     'wg.no': 'No',
     'wg.stat.tag': 'Stat',
@@ -1644,6 +1670,19 @@ const I18N = {
     'wg.err.already_bet': 'Kamu sudah bertaruh di pertandingan itu.',
     'wg.err.min_bet': 'Taruhan minimal {n} PTAS.',
     'wg.err.max_bet': 'Taruhan maksimal {n} PTAS.',
+    'wg.tour.tag': 'Turnamen',
+    'wg.streak': 'Beruntun: {n} hari berturut-turut',
+    'wg.err.bad_choices': 'Periksa opsinya: minimal 2 baris, masing-masing berformat "nama, odds" dengan odds 1.01 sampai 15.',
+    'wg.admin.tkTitle': 'Buat taruhan turnamen (banyak opsi)',
+    'wg.admin.tkLines': 'Satu opsi per baris: nama, odds',
+    'wg.admin.tkPreChamp': 'Isi: juara per runner',
+    'wg.admin.tkPreBracket': 'Isi: juara per kelompok kualifikasi',
+    'wg.admin.tkPreSplit': 'Isi: split tersulit',
+    'wg.admin.tkCreate': 'Buat taruhan turnamen',
+    'wg.admin.tkClose': 'Tutup dengan pemenang ini',
+    'wg.admin.tkPrefilled': 'Sudah terisi. Periksa nama dan odds sebelum membuat.',
+    'wg.rules.10': 'Ada juga taruhan turnamen dengan beberapa opsi (siapa juara Ditman Cup, split mana yang paling menyulitkan, dan lainnya). Ditutup sebelum dimulai, odds-nya tetap, dan kamu memilih satu opsi.',
+    'wg.rules.11': 'Kalau kamu mengambil bonus setiap hari berturut-turut, bonusnya naik {s}% per hari, sampai {x}% lebih banyak. Kalau melewatkan satu hari, mulai dari awal lagi.',
     'wg.yes': 'Ya',
     'wg.no': 'Tidak',
     'wg.stat.tag': 'Statistik',
@@ -2116,6 +2155,19 @@ const I18N = {
     'wg.err.already_bet': 'その試合にはすでにベットしています。',
     'wg.err.min_bet': '最低ベットは{n} PTASです。',
     'wg.err.max_bet': '最大ベットは{n} PTASです。',
+    'wg.tour.tag': '大会',
+    'wg.streak': '連続ログイン：{n}日',
+    'wg.err.bad_choices': '選択肢を確認してください：2行以上、各行は「名前, オッズ」で、オッズは1.01〜15です。',
+    'wg.admin.tkTitle': '大会ベットを作成（複数の選択肢）',
+    'wg.admin.tkLines': '1行に1つ：名前, オッズ',
+    'wg.admin.tkPreChamp': '入力：ランナー別の優勝',
+    'wg.admin.tkPreBracket': '入力：予選ブラケット別の優勝',
+    'wg.admin.tkPreSplit': '入力：一番難しいスプリット',
+    'wg.admin.tkCreate': '大会ベットを作成',
+    'wg.admin.tkClose': 'この勝者で締め切る',
+    'wg.admin.tkPrefilled': '入力しました。作成する前に名前とオッズを確認してください。',
+    'wg.rules.10': '複数の選択肢がある大会ベットもあります（Ditman Cupの優勝者、一番苦戦するスプリットなど）。開始前に締め切られ、オッズは固定で、選べるのは1つです。',
+    'wg.rules.11': 'ボーナスを毎日続けて受け取ると、1日ごとに{s}％ずつ増え、最大{x}％増えます。1日休むと最初からやり直しです。',
     'wg.yes': 'はい',
     'wg.no': 'いいえ',
     'wg.stat.tag': 'スタッツ',
@@ -2487,6 +2539,19 @@ const I18N = {
     'wg.err.already_bet': 'Você já apostou nessa partida.',
     'wg.err.min_bet': 'A aposta mínima é {n} PTAS.',
     'wg.err.max_bet': 'A aposta máxima é {n} PTAS.',
+    'wg.tour.tag': 'Torneio',
+    'wg.streak': 'Sequência: {n} dias seguidos',
+    'wg.err.bad_choices': 'Confira as opções: pelo menos 2 linhas, cada uma como "nome, cota" com cota de 1.01 a 15.',
+    'wg.admin.tkTitle': 'Criar aposta de torneio (várias opções)',
+    'wg.admin.tkLines': 'Uma opção por linha: nome, cota',
+    'wg.admin.tkPreChamp': 'Preencher: campeão por runner',
+    'wg.admin.tkPreBracket': 'Preencher: campeão por faixa da classificatória',
+    'wg.admin.tkPreSplit': 'Preencher: split mais difícil',
+    'wg.admin.tkCreate': 'Criar aposta de torneio',
+    'wg.admin.tkClose': 'Encerrar com este vencedor',
+    'wg.admin.tkPrefilled': 'Preenchido. Confira os nomes e as cotas antes de criar.',
+    'wg.rules.10': 'Também há apostas de torneio com várias opções (quem vence a Ditman Cup, qual split dá mais problema e mais). Fecham antes de começar, têm cota fixa e você escolhe uma só opção.',
+    'wg.rules.11': 'Se você coletar o bônus todos os dias seguidos, ele cresce {s}% por dia, até {x}% a mais. Se pular um dia, recomeça.',
     'wg.yes': 'Sim',
     'wg.no': 'Não',
     'wg.stat.tag': 'Estatística',
@@ -5456,10 +5521,10 @@ function initPredictions() {
 // PTAS son una moneda de juego: no se compran ni se canjean por dinero.
 const WG_K = 40;                              // pendiente de la curva: p(gana el mas rapido) = 1 / (1 + e^(-K * d))
 const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 15;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague demasiado (con la apuesta maxima, hasta 150.000)
-const WG_ERRORS = ['has_bets', 'bad_odds', 'bad_market', 'max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
+const WG_ERRORS = ['bad_choices', 'has_bets', 'bad_odds', 'bad_market', 'max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
 const wg = { ok: false, cfg: null, wallet: null, markets: [], bets: {}, shop: [], buys: [], badges: {}, pending: [], names: {},
   board: null, boardErr: false, sub: 'bets', sel: {}, busy: false, err: '', msg: '', syncAt: 0, syncing: false,
-  predPaid: new Set(), mk: { title: '', a: '', b: '', oa: '2', ob: '2', end: '' }, players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
+  predPaid: new Set(), mk: { title: '', a: '', b: '', oa: '2', ob: '2', end: '' }, tk: { title: '', lines: '', end: '' }, players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
 const wgAdmin = () => !!(predState.user && predState.user.id === TT_ADMIN_ID);
 const wgFmt = n => Number(n || 0).toLocaleString(LOCALES[currentLang] || 'en-US');
 const wgToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' }).format(new Date());   // mismo dia que usa la base
@@ -5486,6 +5551,17 @@ function wgOdds(tA, tB) {
   const cl = p => Math.round(Math.min(WG_ODDS_MAX, Math.max(WG_ODDS_MIN, 1 / p)) * 100) / 100;
   const f = cl(pFast), s = cl(1 - pFast);
   return tA <= tB ? { a: f, b: s } : { a: s, b: f };
+}
+
+// Bono de hoy con la racha (el servidor hace la misma cuenta): cada dia seguido suma streak_pct % del bono, hasta streak_max dias de aumento
+function wgYesterday() {
+  const d = new Date(wgToday() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+function wgDailyNext() {
+  const c = wg.cfg, w = wg.wallet || {};
+  const ns = w.last_daily === wgYesterday() ? (w.streak || 0) + 1 : 1;
+  return c.daily + Math.floor(c.daily * (c.streak_pct || 0) / 100 * (Math.min(ns, (c.streak_max || 0) + 1) - 1));
 }
 
 // ---- Estadisticas por partida (automaticas) ----
@@ -5535,7 +5611,10 @@ function wgPropWinner(mk, m) {
 }
 const wgIsProp = mk => mk.kind === 'prop';
 const wgPropTitle = mk => mk.stat ? t('wg.stat.' + mk.stat, { m: mk.title, l: fmtRaceTime(Number(mk.line)) }) : mk.title;
-const wgSideName = (mk, k) => wgIsProp(mk) && mk.stat ? t(k === 'a' ? 'wg.yes' : 'wg.no') : (k === 'a' ? mk.a : mk.b);
+const wgIsTour = mk => mk.kind === 'tour';
+const wgChoice = (mk, k) => (mk.choices || []).find(c => c.id === k);
+const wgOddsOf = (mk, k) => wgIsTour(mk) ? Number((wgChoice(mk, k) || {}).odds || 0) : Number(k === 'a' ? mk.odds_a : mk.odds_b);
+const wgSideName = (mk, k) => wgIsTour(mk) ? ((wgChoice(mk, k) || {}).label || k) : wgIsProp(mk) && mk.stat ? t(k === 'a' ? 'wg.yes' : 'wg.no') : (k === 'a' ? mk.a : mk.b);
 
 async function wgLoad(skipSync) {
   const sb = predState.sb, u = predState.user;
@@ -5547,7 +5626,7 @@ async function wgLoad(skipSync) {
       sb.from('wager_markets').select('*').order('start_at'),
       sb.from('shop_items').select('*').order('sort'),
       sb.from('shop_purchases').select('id,user_id,item_id,fulfilled,created_at'),   // la base deja: las propias, los badges de todos y (admin) todas
-      u ? sb.from('wallets').select('balance,last_daily').eq('user_id', u.id).maybeSingle() : none,
+      u ? sb.from('wallets').select('*').eq('user_id', u.id).maybeSingle() : none,
       u ? sb.from('wager_bets').select('*').eq('user_id', u.id) : none,
       wgAdmin() ? sb.from('wager_pred_paid').select('match_id') : none,
     ]);
@@ -5783,14 +5862,14 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
   const bet = wg.bets[mk.match_id], sel = wg.sel[mk.match_id] || {};
   const start = new Date(mk.start_at);
   const closed = mk.winner != null || start <= new Date();
-  const user = predState.user, prop = wgIsProp(mk);
+  const user = predState.user, tour = wgIsTour(mk), prop = wgIsProp(mk) || tour;
   const side = (k, name) => {
     const cls = ['pred-side', 'wg-side'];
     if (bet ? bet.pick === k : sel.pick === k) cls.push('is-picked');
     if (mk.winner === k) cls.push('is-winner');
     return `<button type="button" class="${cls.join(' ')}" data-wg="pick" data-side="${k}"${closed || bet || !user || wg.busy ? ' disabled' : ''}>
-      <span class="pred-name">${prop ? esc(name) : nameWithFlag(name)}</span>
-      <span class="wg-odds">${esc(t('wg.odds', { n: Number(k === 'a' ? mk.odds_a : mk.odds_b).toFixed(2) }))}</span>
+      <span class="pred-name">${prop && !tour ? esc(name) : nameWithFlag(name)}</span>
+      <span class="wg-odds">${esc(t('wg.odds', { n: wgOddsOf(mk, k).toFixed(2) }))}</span>
     </button>`;
   };
   let foot;
@@ -5806,7 +5885,7 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
   } else {
     const min = (wg.cfg && wg.cfg.min_bet) || 10, max = (wg.cfg && wg.cfg.max_bet) || 0;
     const stake = sel.stake || '';
-    const win = sel.pick && stake ? Math.floor(stake * Number(sel.pick === 'a' ? mk.odds_a : mk.odds_b)) : 0;
+    const win = sel.pick && stake ? Math.floor(stake * wgOddsOf(mk, sel.pick)) : 0;
     foot = `<div class="wg-bet">
         <input class="wg-stake" type="number" inputmode="numeric" min="${min}"${max ? ` max="${max}"` : ''} step="1" placeholder="${esc(t('wg.stake'))}" value="${stake}"${wg.busy ? ' disabled' : ''}>
         <button type="button" class="wg-preset" data-wg="preset" data-v="${min}">${min}</button>
@@ -5818,23 +5897,76 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
       <button type="button" class="pred-btn wg-go" data-wg="bet"${wg.busy ? ' disabled' : ''}>${esc(t('wg.bet'))}</button>`;
   }
   return `<article class="pred-match wg-match${closed ? ' is-locked' : ''}" data-id="${esc(mk.match_id)}">
-    <div class="pred-when">${prop ? esc(t('wg.stat.tag')) + ' · ' : ''}${esc(fmtDay.format(start))} · ${esc(fmtTime.format(start))}</div>
+    <div class="pred-when">${prop ? esc(t(tour ? 'wg.tour.tag' : 'wg.stat.tag')) + ' · ' : ''}${esc(fmtDay.format(start))} · ${esc(fmtTime.format(start))}</div>
     ${prop ? `<p class="wg-q">${esc(wgPropTitle(mk))}</p>` : ''}
-    <div class="pred-pair${prop ? ' wg-pair-prop' : ''}">${side('a', wgSideName(mk, 'a'))}${prop ? '' : `<span class="pred-vs">${esc(t('sched.vs'))}</span>`}${side('b', wgSideName(mk, 'b'))}</div>
+    ${tour ? `<div class="wg-choices">${(mk.choices || []).map(c => side(c.id, c.label)).join('')}</div>`
+      : `<div class="pred-pair${prop ? ' wg-pair-prop' : ''}">${side('a', wgSideName(mk, 'a'))}${prop ? '' : `<span class="pred-vs">${esc(t('sched.vs'))}</span>`}${side('b', wgSideName(mk, 'b'))}</div>`}
     <div class="pred-foot wg-foot">${foot}</div>
   </article>`;
+}
+
+// ADMIN: tabla de campeon por runner (peso = e^(-60 * atraso relativo al mejor)), con el tiempo de clasificatoria si ya estan todos, y si no el PB
+const WG_TOUR_K = 60, WG_TOUR_EDGE = 0.9;
+function wgChampionTable() {
+  const rows = SIM_RUNNER_NAMES.map((n, i) => ({ name: n, q: wgQualTime(n), pb: parseRaceTime(SIM_RUNNER_PBS[i]) })).filter(r => r.pb > 0);
+  const useQ = rows.every(r => r.q > 0);
+  rows.forEach(r => { r.t = useQ ? r.q : r.pb; });
+  const best = Math.min(...rows.map(r => r.t));
+  rows.forEach(r => { r.w = Math.exp(-WG_TOUR_K * (r.t - best) / best); });
+  const sum = rows.reduce((a, r) => a + r.w, 0);
+  rows.forEach(r => { r.p = r.w / sum; });
+  return rows.sort((a, b) => a.t - b.t);
+}
+const wgTourOdds = p => Math.round(Math.min(WG_ODDS_MAX, Math.max(WG_ODDS_MIN, WG_TOUR_EDGE / p)) * 100) / 100;
+function wgTourPreset(kind) {
+  if (kind === 'champ') {
+    return { title: 'Who wins the Ditman Cup 2027?', lines: wgChampionTable().map(r => r.name + ', ' + wgTourOdds(r.p).toFixed(2)).join('\n') };
+  }
+  if (kind === 'bracket') {
+    const rows = wgChampionTable(), names = ['Top 8 qualifiers', 'Qualifiers 9 to 16', 'Qualifiers 17 to 24', 'Qualifiers 25 to 32'];
+    return { title: 'Where does the champion come from?', lines: names.map((n, i) => n + ', ' + wgTourOdds(rows.slice(i * 8, i * 8 + 8).reduce((a, r) => a + r.p, 0)).toFixed(2)).join('\n') };
+  }
+  return { title: 'Which split causes the most problems in the tournament?', lines: ['Breakimal', 'Kickard', 'Waterhall', 'Del Lago', 'Cabin'].map(n => n + ', 4.50').join('\n') };
+}
+// "Nombre, 3.5" por linea -> opciones; null si alguna linea no se entiende
+function wgParseChoices(text) {
+  const out = [];
+  for (const raw of String(text || '').split(/\r?\n/)) {
+    const ln = raw.trim();
+    if (!ln) continue;
+    const m = ln.match(/^(.*?)\s*[,;\t]\s*([0-9]+(?:[.,][0-9]+)?)\s*$/);
+    if (!m || !m[1].trim()) return null;
+    out.push({ id: 'c' + (out.length + 1), label: m[1].trim(), odds: Math.round(parseFloat(m[2].replace(',', '.')) * 100) / 100 });
+  }
+  return out;
+}
+function wgTourForm() {
+  const f = wg.tk, ph = k => esc(t('wg.admin.' + k));
+  return `<div class="wg-grant wg-mk">
+      <input type="text" id="wg-tt" class="wg-in" maxlength="160" placeholder="${ph('mkQuestion')}" aria-label="${ph('mkQuestion')}" value="${esc(f.title)}">
+      <textarea id="wg-tl" class="wg-in wg-ta" rows="8" placeholder="${ph('tkLines')}" aria-label="${ph('tkLines')}">${esc(f.lines)}</textarea>
+      <div class="wg-adminrow">
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="tkpre" data-pre="champ">${ph('tkPreChamp')}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="tkpre" data-pre="bracket">${ph('tkPreBracket')}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="tkpre" data-pre="split">${ph('tkPreSplit')}</button></div>
+      <div class="wg-adminrow"><label class="pred-user" for="wg-tend">${ph('mkEnd')}</label><input type="datetime-local" id="wg-tend" class="wg-in" value="${esc(f.end)}">
+        <button type="button" class="pred-btn" data-wg="tkcreate"${wg.busy ? ' disabled' : ''}>${ph('tkCreate')}</button></div>
+    </div>`;
 }
 
 // ADMIN: formulario para crear apuestas manuales y lista de las abiertas (para cerrarlas o anularlas)
 function wgManualForm() {
   const f = wg.mk, ph = k => esc(t('wg.admin.' + k));
-  const open = wg.markets.filter(m => wgIsProp(m) && !m.stat && m.winner == null);
+  const open = wg.markets.filter(m => ((wgIsProp(m) && !m.stat) || wgIsTour(m)) && m.winner == null);
   const opt = (id, k, v, extra) => `<input type="text" id="${id}" class="wg-in" maxlength="60" placeholder="${ph(k)}" aria-label="${ph(k)}" value="${esc(v)}"${extra || ''}>`;
   const odd = (id, k, v) => `<input type="number" id="${id}" class="wg-in wg-in-odds" min="1.01" max="15" step="0.01" placeholder="${ph(k)}" aria-label="${ph(k)}" value="${esc(v)}">`;
   const list = open.length ? open.map(m => `<div class="wg-mkrow" data-id="${esc(m.match_id)}">
-      <span class="pred-user">${esc(m.title)} (${esc(m.a)} ${Number(m.odds_a).toFixed(2)} / ${esc(m.b)} ${Number(m.odds_b).toFixed(2)})</span>
-      <span class="wg-mkbtns"><button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="a">${esc(t('wg.admin.mkWin', { n: m.a }))}</button>
-        <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="b">${esc(t('wg.admin.mkWin', { n: m.b }))}</button>
+      <span class="pred-user">${esc(m.title)}${wgIsTour(m) ? ' (' + m.choices.length + ')' : ` (${esc(m.a)} ${Number(m.odds_a).toFixed(2)} / ${esc(m.b)} ${Number(m.odds_b).toFixed(2)})`}</span>
+      <span class="wg-mkbtns">${wgIsTour(m)
+        ? `<select class="wg-in wg-win-sel" aria-label="${ph('tkClose')}">${m.choices.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select>
+          <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="sel">${ph('tkClose')}</button>`
+        : `<button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="a">${esc(t('wg.admin.mkWin', { n: m.a }))}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="b">${esc(t('wg.admin.mkWin', { n: m.b }))}</button>`}
         <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="void">${ph('mkVoid')}</button>
         <button type="button" class="pred-btn pred-btn-alt" data-wg="mkdel">${ph('mkDelete')}</button></span></div>`).join('')
     : `<p class="loading-msg">${ph('mkNone')}</p>`;
@@ -5845,6 +5977,7 @@ function wgManualForm() {
       <div class="wg-adminrow"><label class="pred-user" for="wg-mend">${ph('mkEnd')}</label><input type="datetime-local" id="wg-mend" class="wg-in" value="${esc(f.end)}">
         <button type="button" class="pred-btn" data-wg="mkcreate"${wg.busy ? ' disabled' : ''}>${ph('mkCreate')}</button></div>
     </div>
+    <h4 class="wg-h">${esc(t('wg.admin.tkTitle'))}</h4>${wgTourForm()}
     <h4 class="wg-h">${ph('mkOpen')}</h4>${list}`;
 }
 
@@ -5861,7 +5994,7 @@ function renderWager() {
   const claimed = user && wg.wallet && wg.wallet.last_daily === wgToday();
   const bar = user
     ? `<div class="wg-wallet"><span class="wg-bal">${wgFmt(wg.wallet.balance)}</span><span class="wg-cur">PTAS</span></div>
-       <button type="button" class="pred-btn wg-daily" data-wg="daily"${claimed || wg.busy || !cfg.active || !cfg.daily_enabled ? ' disabled' : ''}>${esc(!cfg.daily_enabled ? t('wg.dailySoon') : claimed ? t('wg.dailyDone') : t('wg.daily', { n: wgFmt(cfg.daily) }))}</button>
+       <button type="button" class="pred-btn wg-daily" data-wg="daily"${claimed || wg.busy || !cfg.active || !cfg.daily_enabled ? ' disabled' : ''}>${esc(!cfg.daily_enabled ? t('wg.dailySoon') : claimed ? t('wg.dailyDone') : t('wg.daily', { n: wgFmt(wgDailyNext()) }))}</button>${cfg.daily_enabled && wg.wallet.streak > 0 && (claimed || wg.wallet.last_daily === wgYesterday()) ? `<span class="pred-user wg-streak">${esc(t('wg.streak', { n: wg.wallet.streak }))}</span>` : ''}
        <span class="pred-user">${esc(t('pred.hello', { name: predState.name || '' }))}${wgBadgeHtml(user.id)}</span>
        <button type="button" class="pred-btn pred-btn-alt" data-wg="logout">${esc(t('pred.logout'))}</button>`
     : `<span class="pred-user">${esc(t('wg.needLogin'))}</span>
@@ -5904,8 +6037,8 @@ function renderWager() {
         <td><span class="pred-player">${u.avatar && /^https:\/\//.test(u.avatar) ? `<img src="${esc(u.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(u.name)}${wgBadgeHtml(u.id)}</span></td>
         <td class="pred-total">${wgFmt(u.bal)}</td></tr>`).join('')}</tbody></table>`;
   } else if (wg.sub === 'rules') {
-    const rl = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null));
-    body = `<ol class="pred-rules">${rl.map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet, w: wgFmt(cfg.welcome_bonus), p: wgFmt(cfg.pred_ptas) }))}</li>`).join('')}</ol>`;
+    const rl = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null) && (i < 10 || cfg.streak_pct != null) && (i !== 11 || cfg.streak_pct > 0));
+    body = `<ol class="pred-rules">${rl.map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet, w: wgFmt(cfg.welcome_bonus), p: wgFmt(cfg.pred_ptas), s: cfg.streak_pct, x: cfg.streak_pct * cfg.streak_max }))}</li>`).join('')}</ol>`;
   } else {
     body = `<div class="wg-admin"><p class="pred-user">${esc(cfg.active ? t('wg.admin.on') : t('wg.admin.off'))}</p>
       <div class="wg-adminrow"><button type="button" class="pred-btn" data-wg="sync"${wg.syncing ? ' disabled' : ''}>${esc(t('wg.admin.sync'))}</button>
@@ -5963,13 +6096,25 @@ function initWager() {
         if (!ok) return;
         wg.mk = { title: '', a: '', b: '', oa: '2', ob: '2', end: '' }; wg.msg = t('wg.admin.mkCreated'); renderWager();
       });
+    } else if (a === 'tkpre') {
+      Object.assign(wg.tk, wgTourPreset(b.dataset.pre)); wg.err = ''; wg.msg = t('wg.admin.tkPrefilled'); renderWager();
+    } else if (a === 'tkcreate') {
+      const f = wg.tk, end = f.end ? new Date(f.end) : null, title = f.title.trim(), ch = wgParseChoices(f.lines);
+      if (!title || !end || isNaN(end) || end <= new Date()) { wg.err = 'bad_market'; wg.msg = ''; renderWager(); return; }
+      if (!ch || ch.length < 2 || ch.length > 40 || new Set(ch.map(c => c.label.toLowerCase())).size !== ch.length) { wg.err = 'bad_choices'; wg.msg = ''; renderWager(); return; }
+      if (ch.some(c => !(c.odds >= 1.01 && c.odds <= 15))) { wg.err = 'bad_odds'; wg.msg = ''; renderWager(); return; }
+      const id = 'tour:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      wgRpc('wager_admin_upsert_tour', { p_id: id, p_title: title, p_choices: ch, p_start: end.toISOString() }).then(ok => {
+        if (!ok) return;
+        wg.tk = { title: '', lines: '', end: '' }; wg.msg = t('wg.admin.mkCreated'); renderWager();
+      });
     } else if (a === 'mkset' || a === 'mkdel') {
       const row = b.closest('.wg-mkrow'), mk = row && wg.markets.find(m => m.match_id === row.dataset.id);
       if (!mk) return;
       if (a === 'mkdel') {
         if (confirm(t('wg.admin.mkDelConfirm', { q: mk.title }))) wgRpc('wager_admin_delete_market', { p_id: mk.match_id }).then(ok => { if (ok) { wg.msg = t('wg.admin.mkDeleted'); renderWager(); } });
       } else {
-        const w = b.dataset.w, label = w === 'void' ? t('wg.admin.mkVoid') : (w === 'a' ? mk.a : mk.b);
+        const w = b.dataset.w === 'sel' ? row.querySelector('.wg-win-sel').value : b.dataset.w, label = w === 'void' ? t('wg.admin.mkVoid') : wgSideName(mk, w);
         if (confirm(t('wg.admin.mkSetConfirm', { q: mk.title, w: label }))) wgRpc('wager_admin_settle', { p_match: mk.match_id, p_winner: w }).then(ok => { if (ok) { wg.msg = t('wg.admin.mkSettled'); renderWager(); } });
       }
     }
@@ -6021,6 +6166,8 @@ function initWager() {
     }
     const mkf = { 'wg-mt': 'title', 'wg-ma': 'a', 'wg-mb': 'b', 'wg-moa': 'oa', 'wg-mob': 'ob', 'wg-mend': 'end' }[e.target.id];
     if (mkf) { wg.mk[mkf] = e.target.value; return; }
+    const tkf = { 'wg-tt': 'title', 'wg-tl': 'lines', 'wg-tend': 'end' }[e.target.id];
+    if (tkf) { wg.tk[tkf] = e.target.value; return; }
     if (e.target.id === 'wg-gamt') { wg.grantAmt = e.target.value; return; }
     if (e.target.id === 'wg-gnote') { wg.grantNote = e.target.value; return; }
     const inp = e.target.closest('.wg-stake');
@@ -6144,7 +6291,7 @@ function wgUpdateWin(card) {
   const mk = wg.markets.find(m => m.match_id === card.dataset.id), s = wg.sel[card.dataset.id] || {};
   const el = card.querySelector('.wg-win');
   if (!mk || !el) return;
-  const win = s.pick && s.stake ? Math.floor(s.stake * Number(s.pick === 'a' ? mk.odds_a : mk.odds_b)) : 0;
+  const win = s.pick && s.stake ? Math.floor(s.stake * wgOddsOf(mk, s.pick)) : 0;
   el.textContent = win ? t('wg.win', { n: wgFmt(win) }) : t('wg.pickFirst');
 }
 

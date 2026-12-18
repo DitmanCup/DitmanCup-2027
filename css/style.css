@@ -1983,6 +1983,10 @@ body[data-tab="simulations"] main { max-width: min(1880px, 100%); }
 .wg-in:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .wg-in-amt { width: 8.5rem; }
 .wg-in-odds { width: 6.5rem; }
+.wg-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; }
+.wg-ta { width: 100%; box-sizing: border-box; min-height: 9rem; resize: vertical; line-height: 1.4; }
+.wg-win-sel { max-width: 14rem; }
+.wg-streak { opacity: .85; }
 .wg-q { margin: .1rem 0 .7rem; font-family: var(--font-title); font-size: 1.4rem; line-height: 1.25; letter-spacing: .01em; color: var(--text); }
 .wg-pair-prop { grid-template-columns: 1fr 1fr; }
 .wg-mk { gap: .8rem; }

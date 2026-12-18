@@ -116,6 +116,8 @@ declare
   cfg public.wager_config;
   today date := (now() at time zone 'America/Montevideo')::date;
   w public.wallets;
+  new_streak int;
+  bonus int;
 begin
   if auth.uid() is null then raise exception 'login'; end if;
   select * into cfg from public.wager_config where id = 1;
@@ -124,7 +126,9 @@ begin
   insert into public.wallets (user_id) values (auth.uid()) on conflict do nothing;
   select * into w from public.wallets where user_id = auth.uid() for update;
   if w.last_daily = today then raise exception 'already_claimed'; end if;
-  update public.wallets set balance = balance + cfg.daily, last_daily = today, updated_at = now()
+  new_streak := case when w.last_daily = today - 1 then w.streak + 1 else 1 end;   -- dias seguidos (si salteas uno, vuelve a 1)
+  bonus := cfg.daily + floor(cfg.daily * cfg.streak_pct / 100.0 * (least(new_streak, cfg.streak_max + 1) - 1))::int;
+  update public.wallets set balance = balance + bonus, last_daily = today, streak = new_streak, updated_at = now()
     where user_id = auth.uid() returning * into w;
   return w.balance;
 end $$;
@@ -136,13 +140,20 @@ declare
   cfg public.wager_config;
   mk  public.wager_markets;
   w   public.wallets;
+  pick_odds numeric;
 begin
   if auth.uid() is null then raise exception 'login'; end if;
   select * into cfg from public.wager_config where id = 1;
   if not cfg.active then raise exception 'inactive'; end if;
-  if p_pick not in ('a', 'b') then raise exception 'bad_pick'; end if;
   select * into mk from public.wager_markets where match_id = p_match;
   if not found then raise exception 'no_market'; end if;
+  if mk.kind = 'tour' then   -- apuesta de torneo: la opcion es el id de una de las "choices"
+    select (c ->> 'odds')::numeric into pick_odds from jsonb_array_elements(mk.choices) c where c ->> 'id' = p_pick;
+    if pick_odds is null then raise exception 'bad_pick'; end if;
+  else
+    if p_pick not in ('a', 'b') then raise exception 'bad_pick'; end if;
+    pick_odds := case when p_pick = 'a' then mk.odds_a else mk.odds_b end;
+  end if;
   if mk.winner is not null or mk.start_at <= now() then raise exception 'closed'; end if;
   if p_stake is null or p_stake < cfg.min_bet then raise exception 'min_bet'; end if;
   if p_stake > cfg.max_bet then raise exception 'max_bet'; end if;
@@ -151,7 +162,7 @@ begin
   if w.balance < p_stake then raise exception 'funds'; end if;
   begin
     insert into public.wager_bets (user_id, match_id, pick, stake, odds)
-      values (auth.uid(), p_match, p_pick, p_stake, case when p_pick = 'a' then mk.odds_a else mk.odds_b end);
+      values (auth.uid(), p_match, p_pick, p_stake, pick_odds);
   exception when unique_violation then raise exception 'already_bet';
   end;
   update public.wallets set balance = balance - p_stake, updated_at = now() where user_id = auth.uid() returning * into w;
@@ -199,10 +210,18 @@ end $$;
 -- ADMIN: cerrar una partida ('a', 'b' o 'void') y pagar. Devuelve cuantas apuestas se liquidaron.
 create or replace function public.wager_admin_settle(p_match text, p_winner text) returns int
 language plpgsql security definer set search_path = public as $$
-declare n int;
+declare n int; mk public.wager_markets;
 begin
   if not public.wager_is_admin() then raise exception 'admin'; end if;
-  if p_winner not in ('a', 'b', 'void') then raise exception 'bad_winner'; end if;
+  select * into mk from public.wager_markets where match_id = p_match;
+  if not found then return 0; end if;
+  if p_winner is null then raise exception 'bad_winner'; end if;
+  if p_winner <> 'void' then
+    if mk.kind = 'tour' then
+      if not exists (select 1 from jsonb_array_elements(mk.choices) c where c ->> 'id' = p_winner) then raise exception 'bad_winner'; end if;
+    elsif p_winner not in ('a', 'b') then raise exception 'bad_winner';
+    end if;
+  end if;
   update public.wager_markets set winner = p_winner, settled_at = now() where match_id = p_match and winner is null;
   if not found then return 0; end if;
   update public.wager_bets set
@@ -230,6 +249,10 @@ end $$;
 -- Predicciones: cada punto del juego de predicciones paga pred_ptas PTAS (los puntos los calcula la pagina, el servidor paga una sola vez por persona y partida).
 -- Apuesta maxima por partida (en PTAS). Se cambia con: update public.wager_config set max_bet = 5000;
 alter table public.wager_config add column if not exists max_bet int not null default 10000 check (max_bet >= 1);
+-- Racha del bono diario: cada dia seguido suma streak_pct % del bono, hasta streak_max dias de aumento (10 % y 5 dias = hasta +50 %).
+alter table public.wager_config add column if not exists streak_pct int not null default 10 check (streak_pct between 0 and 100);
+alter table public.wager_config add column if not exists streak_max int not null default 5  check (streak_max between 0 and 30);
+alter table public.wallets      add column if not exists streak int not null default 0;
 alter table public.wager_config add column if not exists welcome_enabled boolean not null default true;
 alter table public.wager_config add column if not exists welcome_bonus   int not null default 5000 check (welcome_bonus >= 0);
 alter table public.wager_config add column if not exists pred_ptas       int not null default 100  check (pred_ptas >= 0);
@@ -418,3 +441,53 @@ revoke all on function public.wager_admin_upsert_prop(text, text, text, numeric,
   public.wager_admin_delete_market(text) from public, anon;
 grant execute on function public.wager_admin_upsert_prop(text, text, text, numeric, text, text, text, numeric, numeric, timestamptz),
   public.wager_admin_delete_market(text) to authenticated;
+
+-- ============================================================================
+-- Apuestas de torneo (kind = 'tour'): una pregunta con varias opciones (campeon, que split da mas problemas, etc.).
+-- Las opciones van en "choices": [{"id": "c1", "label": "Nombre", "odds": 3.5}, ...]. Cuota fija, igual que el resto.
+-- ============================================================================
+alter table public.wager_markets add column if not exists choices jsonb;
+alter table public.wager_markets drop constraint if exists wager_markets_winner_check;   -- antes solo 'a' / 'b' / 'void'
+alter table public.wager_bets    drop constraint if exists wager_bets_pick_check;        -- antes solo 'a' / 'b'
+alter table public.wager_markets drop constraint if exists wager_markets_kind_chk;
+do $$ begin
+  alter table public.wager_markets add constraint wager_markets_kind_chk2 check (kind in ('match', 'prop', 'tour'));
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.wager_markets add constraint wager_markets_winner_len check (winner is null or char_length(winner) between 1 and 40);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.wager_bets add constraint wager_bets_pick_len check (char_length(pick) between 1 and 40);
+exception when duplicate_object then null; end $$;
+
+create or replace function public.wager_admin_upsert_tour(p_id text, p_title text, p_choices jsonb, p_start timestamptz)
+returns void language plpgsql security definer set search_path = public as $$
+declare c jsonb; n int := 0; ids text[] := '{}'; labels text[] := '{}'; o numeric; first_a jsonb; first_b jsonb;
+begin
+  if not public.wager_is_admin() then raise exception 'admin'; end if;
+  if coalesce(char_length(p_id), 0) not between 1 and 200 or p_start is null then raise exception 'bad_market'; end if;
+  if coalesce(char_length(btrim(p_title)), 0) not between 1 and 160 then raise exception 'bad_market'; end if;
+  if p_choices is null or jsonb_typeof(p_choices) <> 'array' then raise exception 'bad_choices'; end if;
+  for c in select * from jsonb_array_elements(p_choices) loop
+    n := n + 1;
+    if jsonb_typeof(c) <> 'object' or jsonb_typeof(c -> 'odds') <> 'number' then raise exception 'bad_choices'; end if;
+    o := (c ->> 'odds')::numeric;
+    if o < 1.01 or o > 15 then raise exception 'bad_odds'; end if;
+    if coalesce(char_length(c ->> 'id'), 0) not between 1 and 40 or coalesce(char_length(btrim(c ->> 'label')), 0) not between 1 and 60 then raise exception 'bad_choices'; end if;
+    if (c ->> 'id') = any(ids) or lower(btrim(c ->> 'label')) = any(labels) or (c ->> 'id') = 'void' then raise exception 'bad_choices'; end if;
+    ids := ids || (c ->> 'id'); labels := labels || lower(btrim(c ->> 'label'));
+    if n = 1 then first_a := c; elsif n = 2 then first_b := c; end if;
+  end loop;
+  if n < 2 or n > 40 then raise exception 'bad_choices'; end if;
+  insert into public.wager_markets (match_id, kind, title, choices, a, b, odds_a, odds_b, start_at)
+    values (p_id, 'tour', btrim(p_title), p_choices, btrim(first_a ->> 'label'), btrim(first_b ->> 'label'),
+            (first_a ->> 'odds')::numeric, (first_b ->> 'odds')::numeric, p_start)
+  on conflict (match_id) do update
+    set title = excluded.title, choices = excluded.choices, a = excluded.a, b = excluded.b,
+        odds_a = excluded.odds_a, odds_b = excluded.odds_b, start_at = excluded.start_at
+    where public.wager_markets.kind = 'tour' and public.wager_markets.winner is null
+      and not exists (select 1 from public.wager_bets bt where bt.match_id = public.wager_markets.match_id);
+end $$;
+
+revoke all on function public.wager_admin_upsert_tour(text, text, jsonb, timestamptz) from public, anon;
+grant execute on function public.wager_admin_upsert_tour(text, text, jsonb, timestamptz) to authenticated;
