@@ -5519,6 +5519,7 @@ function initPredictions() {
 // funciones de la base validan saldo, horario y cuota. La cuota de cada partida la publica el admin (JokerUY)
 // al abrir la pagina, calculada con los tiempos de clasificatoria; tambien es quien liquida con el resultado de la hoja.
 // PTAS son una moneda de juego: no se compran ni se canjean por dinero.
+const WG_MATCH_EDGE = 0.95;                  // las cuotas de partido pagan un 5 % menos que la cuota justa: cubre el error del modelo y saca PTAS de circulacion
 const WG_K = 40;                              // pendiente de la curva: p(gana el mas rapido) = 1 / (1 + e^(-K * d))
 const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 15;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague demasiado (con la apuesta maxima, hasta 150.000)
 const WG_ERRORS = ['bad_choices', 'has_bets', 'bad_odds', 'bad_market', 'max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
@@ -5548,7 +5549,7 @@ function wgOdds(tA, tB) {
   if (!(tA > 0 && tB > 0)) return null;
   const fast = Math.min(tA, tB), d = (Math.max(tA, tB) - fast) / fast;
   const pFast = 1 / (1 + Math.exp(-WG_K * d));
-  const cl = p => Math.round(Math.min(WG_ODDS_MAX, Math.max(WG_ODDS_MIN, 1 / p)) * 100) / 100;
+  const cl = p => Math.round(Math.min(WG_ODDS_MAX, Math.max(WG_ODDS_MIN, WG_MATCH_EDGE / p)) * 100) / 100;
   const f = cl(pFast), s = cl(1 - pFast);
   return tA <= tB ? { a: f, b: s } : { a: s, b: f };
 }
@@ -5568,8 +5569,9 @@ function wgDailyNext() {
 // Son preguntas de dos opciones (Si = 'a', No = 'b'). La probabilidad sale de los tiempos de clasificatoria y de los PB, con una dispersion
 // normal de WG_RACE_SD segundos por runner de una carrera a otra; la cuota paga un 5 % menos que la justa porque la probabilidad es una estimacion.
 const WG_CLOSE_SECS = 120;    // "diferencia final menor a 2 minutos": el mismo corte que la regla del torneo
-const WG_RACE_SD = 90;        // dispersion (segundos) del tiempo de un runner de una carrera a otra
+const WG_RACE_SD = 150;       // dispersion (segundos) del tiempo de un runner de una carrera a otra; es la que implica la curva de las cuotas de partido (WG_K = 40)
 const WG_PROP_EDGE = 0.95;
+const WG_RACE_SLOW = 1.02;    // una carrera promedia un 2 % mas lenta que la mejor marca de clasificatoria del runner
 function wgNormCdf(z) {       // funcion de distribucion normal (aproximacion de Abramowitz y Stegun, error < 1e-7)
   const x = Math.abs(z) / Math.SQRT2, tt = 1 / (1 + 0.3275911 * x);
   const erf = 1 - (((((1.061405429 * tt - 1.453152027) * tt) + 1.421413741) * tt - 0.284496736) * tt + 0.254829592) * tt * Math.exp(-x * x);
@@ -5590,14 +5592,15 @@ function wgPropSpecs(m) {
   const qa = wgQualTime(m.a), qb = wgQualTime(m.b);
   if (!(qa > 0 && qb > 0)) return [];
   const S = WG_RACE_SD, out = [];
-  const sd = S * Math.SQRT2, mu = qa - qb;
+  const ma = qa * WG_RACE_SLOW, mb = qb * WG_RACE_SLOW;   // tiempo medio esperado en la carrera de cada uno
+  const sd = S * Math.SQRT2, mu = ma - mb;
   out.push({ stat: 'diff', line: WG_CLOSE_SECS, p: wgNormCdf((WG_CLOSE_SECS - mu) / sd) - wgNormCdf((-WG_CLOSE_SECS - mu) / sd) });
-  const T = Math.round(Math.min(qa, qb) / 60) * 60;
-  out.push({ stat: 'time', line: T, p: 1 - (1 - wgNormCdf((T - qa) / S)) * (1 - wgNormCdf((T - qb) / S)) });
+  const T = Math.round(Math.min(ma, mb) / 60) * 60;
+  out.push({ stat: 'time', line: T, p: 1 - (1 - wgNormCdf((T - ma) / S)) * (1 - wgNormCdf((T - mb) / S)) });
   const pa = wgPb(m.a), pb = wgPb(m.b);
-  if (pa || pb) {
-    const one = (q, pbv) => pbv ? Math.min(0.35, Math.max(0.04, 0.35 - 4 * (q / pbv - 1))) : 0;
-    out.push({ stat: 'pb', line: null, p: 1 - (1 - one(qa, pa)) * (1 - one(qb, pb)) });
+  if (pa || pb) {   // PB: gana si el tiempo de la carrera queda por debajo de su PB
+    const one = (mean, pbv) => pbv ? wgNormCdf((pbv - mean) / S) : 0;
+    out.push({ stat: 'pb', line: null, p: 1 - (1 - one(ma, pa)) * (1 - one(mb, pb)) });
   }
   return out.map(x => Object.assign(x, { id: m.id + '#' + x.stat, odds: wgPropOdds(x.p), title: m.a + ' vs ' + m.b }));
 }
