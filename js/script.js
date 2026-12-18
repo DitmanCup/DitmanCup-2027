@@ -611,6 +611,7 @@ const I18N = {
     'wg.err.closed': 'Esa partida ya está cerrada.',
     'wg.err.already_bet': 'Ya apostaste en esa partida.',
     'wg.err.min_bet': 'La apuesta mínima es {n} PTAS.',
+    'wg.err.max_bet': 'La apuesta máxima es {n} PTAS.',
     'wg.err.inactive': 'Todavía no está activo.',
     'wg.err.already_claimed': 'Ya cobraste hoy: volvé mañana.',
     'wg.err.already_owned': 'Ya lo tenés.',
@@ -1053,6 +1054,7 @@ const I18N = {
     'wg.err.closed': 'That match is already closed.',
     'wg.err.already_bet': 'You already bet on that match.',
     'wg.err.min_bet': 'The minimum bet is {n} PTAS.',
+    'wg.err.max_bet': 'The maximum bet is {n} PTAS.',
     'wg.err.inactive': 'Not active yet.',
     'wg.err.already_claimed': 'Already claimed today: come back tomorrow.',
     'wg.err.already_owned': 'You already own it.',
@@ -1585,6 +1587,7 @@ const I18N = {
     'wg.err.closed': 'Pertandingan itu sudah ditutup.',
     'wg.err.already_bet': 'Kamu sudah bertaruh di pertandingan itu.',
     'wg.err.min_bet': 'Taruhan minimal {n} PTAS.',
+    'wg.err.max_bet': 'Taruhan maksimal {n} PTAS.',
     'wg.err.inactive': 'Belum aktif.',
     'wg.err.already_claimed': 'Sudah diklaim hari ini: kembali besok.',
     'wg.err.already_owned': 'Kamu sudah memilikinya.',
@@ -2028,6 +2031,7 @@ const I18N = {
     'wg.err.closed': 'その試合はすでに締め切られています。',
     'wg.err.already_bet': 'その試合にはすでにベットしています。',
     'wg.err.min_bet': '最低ベットは{n} PTASです。',
+    'wg.err.max_bet': '最大ベットは{n} PTASです。',
     'wg.err.inactive': 'まだ有効ではありません。',
     'wg.err.already_claimed': '今日はすでに受け取り済みです。また明日。',
     'wg.err.already_owned': 'すでに持っています。',
@@ -2370,6 +2374,7 @@ const I18N = {
     'wg.err.closed': 'Essa partida já está encerrada.',
     'wg.err.already_bet': 'Você já apostou nessa partida.',
     'wg.err.min_bet': 'A aposta mínima é {n} PTAS.',
+    'wg.err.max_bet': 'A aposta máxima é {n} PTAS.',
     'wg.err.inactive': 'Ainda não está ativo.',
     'wg.err.already_claimed': 'Você já recebeu hoje: volte amanhã.',
     'wg.err.already_owned': 'Você já tem isso.',
@@ -5310,8 +5315,8 @@ function initPredictions() {
 // al abrir la pagina, calculada con los tiempos de clasificatoria; tambien es quien liquida con el resultado de la hoja.
 // PTAS son una moneda de juego: no se compran ni se canjean por dinero.
 const WG_K = 40;                              // pendiente de la curva: p(gana el mas rapido) = 1 / (1 + e^(-K * d))
-const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 30;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague mil veces
-const WG_ERRORS = ['admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
+const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 15;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague demasiado (con la apuesta maxima, hasta 150.000)
+const WG_ERRORS = ['max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
 const wg = { ok: false, cfg: null, wallet: null, markets: [], bets: {}, shop: [], buys: [], badges: {}, pending: [], names: {},
   board: null, boardErr: false, sub: 'bets', sel: {}, busy: false, err: '', msg: '', syncAt: 0, syncing: false,
   predPaid: new Set(), players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
@@ -5587,11 +5592,11 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
   } else if (!user) {
     foot = `<span class="pred-closed">${esc(t('wg.needLogin'))}</span>`;
   } else {
-    const min = (wg.cfg && wg.cfg.min_bet) || 10;
+    const min = (wg.cfg && wg.cfg.min_bet) || 10, max = (wg.cfg && wg.cfg.max_bet) || 0;
     const stake = sel.stake || '';
     const win = sel.pick && stake ? Math.floor(stake * Number(sel.pick === 'a' ? mk.odds_a : mk.odds_b)) : 0;
     foot = `<div class="wg-bet">
-        <input class="wg-stake" type="number" inputmode="numeric" min="${min}" step="1" placeholder="${esc(t('wg.stake'))}" value="${stake}"${wg.busy ? ' disabled' : ''}>
+        <input class="wg-stake" type="number" inputmode="numeric" min="${min}"${max ? ` max="${max}"` : ''} step="1" placeholder="${esc(t('wg.stake'))}" value="${stake}"${wg.busy ? ' disabled' : ''}>
         <button type="button" class="wg-preset" data-wg="preset" data-v="${min}">${min}</button>
         <button type="button" class="wg-preset" data-wg="preset" data-v="100">100</button>
         <button type="button" class="wg-preset" data-wg="preset" data-v="500">500</button>
@@ -5688,7 +5693,7 @@ function renderWager() {
       </div>`) + `</div>`;
   }
 
-  const err = wg.err ? `<p class="live-tterr">${esc(t('wg.err.' + wg.err, { n: cfg.min_bet }))}</p>` : '';
+  const err = wg.err ? `<p class="live-tterr">${esc(t('wg.err.' + wg.err, { n: wgFmt(wg.err === 'max_bet' ? cfg.max_bet : cfg.min_bet) }))}</p>` : '';
   const msg = wg.msg ? `<p class="live-ttnote">${esc(wg.msg)}</p>` : '';
   const off = !cfg.active ? `<p class="live-tterr">${esc(t('wg.inactive'))}</p>` : '';
   root.innerHTML = `${off}<div class="pred-bar wg-bar">${bar}</div>${err}${msg}
@@ -5736,7 +5741,7 @@ function initWager() {
       wgUpdateWin(card);
     } else if (a === 'preset' && card) {
       const inp = card.querySelector('.wg-stake');
-      inp.value = b.dataset.v === 'all' ? wg.wallet.balance : b.dataset.v;
+      inp.value = b.dataset.v === 'all' ? Math.min(wg.wallet.balance, (wg.cfg && wg.cfg.max_bet) || Infinity) : b.dataset.v;
       inp.dispatchEvent(new Event('input', { bubbles: true }));
     } else if (a === 'bet' && card) {
       const id = card.dataset.id, s = wg.sel[id] || {};

@@ -145,6 +145,7 @@ begin
   if not found then raise exception 'no_market'; end if;
   if mk.winner is not null or mk.start_at <= now() then raise exception 'closed'; end if;
   if p_stake is null or p_stake < cfg.min_bet then raise exception 'min_bet'; end if;
+  if p_stake > cfg.max_bet then raise exception 'max_bet'; end if;
   insert into public.wallets (user_id) values (auth.uid()) on conflict do nothing;
   select * into w from public.wallets where user_id = auth.uid() for update;
   if w.balance < p_stake then raise exception 'funds'; end if;
@@ -227,6 +228,8 @@ end $$;
 -- Bienvenida: cada cuenta nueva recibe welcome_bonus PTAS una sola vez (al crearse su perfil). Las cuentas que ya existian
 -- las recibe el bloque del final de esta seccion, que se puede repetir sin problema (cada cuenta cobra una sola vez).
 -- Predicciones: cada punto del juego de predicciones paga pred_ptas PTAS (los puntos los calcula la pagina, el servidor paga una sola vez por persona y partida).
+-- Apuesta maxima por partida (en PTAS). Se cambia con: update public.wager_config set max_bet = 5000;
+alter table public.wager_config add column if not exists max_bet int not null default 10000 check (max_bet >= 1);
 alter table public.wager_config add column if not exists welcome_enabled boolean not null default true;
 alter table public.wager_config add column if not exists welcome_bonus   int not null default 5000 check (welcome_bonus >= 0);
 alter table public.wager_config add column if not exists pred_ptas       int not null default 100  check (pred_ptas >= 0);
