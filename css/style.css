@@ -1982,6 +1982,15 @@ body[data-tab="simulations"] main { max-width: min(1880px, 100%); }
 .wg-in { font-family: var(--font-safe); font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .5rem .7rem; min-width: 0; }
 .wg-in:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .wg-in-amt { width: 8.5rem; }
+.wg-in-odds { width: 6.5rem; }
+.wg-q { margin: .1rem 0 .7rem; font-family: var(--font-title); font-size: 1.4rem; line-height: 1.25; letter-spacing: .01em; color: var(--text); }
+.wg-pair-prop { grid-template-columns: 1fr 1fr; }
+.wg-mk { gap: .8rem; }
+.wg-optrow { flex-wrap: nowrap; }
+.wg-optrow > .wg-in:first-child { flex: 1; }
+.wg-mk > .wg-in { width: 100%; box-sizing: border-box; }
+.wg-mkrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.wg-mkbtns { display: flex; flex-wrap: wrap; gap: .4rem; }
 .wg-grant-list { max-height: 15rem; overflow: auto; border: 1px solid var(--border); background: var(--surface); border-radius: 4px; padding: .3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .1rem .6rem; }
 .wg-grant-row { display: flex; align-items: center; gap: .5rem; padding: .3rem .4rem; cursor: pointer; border-radius: 3px; font-family: var(--font-safe); font-size: .92rem; }
 .wg-grant-row:hover { background: var(--surface-alt); }

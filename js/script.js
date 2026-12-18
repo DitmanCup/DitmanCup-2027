@@ -612,6 +612,34 @@ const I18N = {
     'wg.err.already_bet': 'Ya apostaste en esa partida.',
     'wg.err.min_bet': 'La apuesta mínima es {n} PTAS.',
     'wg.err.max_bet': 'La apuesta máxima es {n} PTAS.',
+    'wg.yes': 'Sí',
+    'wg.no': 'No',
+    'wg.stat.tag': 'Estadística',
+    'wg.stat.pb': '¿Alguien logra un PB en {m}?',
+    'wg.stat.diff': '¿La diferencia final en {m} es menor a {l}?',
+    'wg.stat.time': '¿El ganador de {m} termina por debajo de {l}?',
+    'wg.err.bad_odds': 'La cuota tiene que estar entre 1.01 y 15.',
+    'wg.err.bad_market': 'Revisá los datos de la apuesta: pregunta, las dos opciones (distintas) y el cierre.',
+    'wg.err.has_bets': 'Esa apuesta ya tiene jugadas, no se puede borrar. Anulala y se devuelve lo apostado.',
+    'wg.admin.mkTitle': 'Crear apuesta manual',
+    'wg.admin.mkQuestion': 'Pregunta',
+    'wg.admin.mkA': 'Opción A',
+    'wg.admin.mkB': 'Opción B',
+    'wg.admin.mkOddsA': 'Cuota A',
+    'wg.admin.mkOddsB': 'Cuota B',
+    'wg.admin.mkEnd': 'Cierra el',
+    'wg.admin.mkCreate': 'Crear apuesta',
+    'wg.admin.mkCreated': 'Apuesta creada.',
+    'wg.admin.mkSettled': 'Apuesta cerrada y pagada.',
+    'wg.admin.mkDeleted': 'Apuesta borrada.',
+    'wg.admin.mkOpen': 'Apuestas manuales abiertas',
+    'wg.admin.mkNone': 'No hay apuestas manuales abiertas.',
+    'wg.admin.mkWin': 'Gana {n}',
+    'wg.admin.mkVoid': 'Anular',
+    'wg.admin.mkDelete': 'Borrar',
+    'wg.admin.mkSetConfirm': '¿Cerrar "{q}" con este resultado: {w}?',
+    'wg.admin.mkDelConfirm': '¿Borrar la apuesta "{q}"?',
+    'wg.rules.9': 'Además de quién gana, hay apuestas de estadísticas: si alguien logra un PB, si la diferencia final es menor a 2 minutos o si el ganador baja de cierto tiempo. Tienen cuota fija como las demás y también podés apostar una vez por pregunta.',
     'wg.err.inactive': 'Todavía no está activo.',
     'wg.err.already_claimed': 'Ya cobraste hoy: volvé mañana.',
     'wg.err.already_owned': 'Ya lo tenés.',
@@ -1055,6 +1083,34 @@ const I18N = {
     'wg.err.already_bet': 'You already bet on that match.',
     'wg.err.min_bet': 'The minimum bet is {n} PTAS.',
     'wg.err.max_bet': 'The maximum bet is {n} PTAS.',
+    'wg.yes': 'Yes',
+    'wg.no': 'No',
+    'wg.stat.tag': 'Stat',
+    'wg.stat.pb': 'Does anyone set a new PB in {m}?',
+    'wg.stat.diff': 'Is the final gap in {m} under {l}?',
+    'wg.stat.time': 'Does the winner of {m} finish under {l}?',
+    'wg.err.bad_odds': 'The odds must be between 1.01 and 15.',
+    'wg.err.bad_market': 'Check the bet details: the question, two different options and the closing time.',
+    'wg.err.has_bets': 'That bet already has wagers, so it cannot be deleted. Void it to refund the stakes.',
+    'wg.admin.mkTitle': 'Create manual bet',
+    'wg.admin.mkQuestion': 'Question',
+    'wg.admin.mkA': 'Option A',
+    'wg.admin.mkB': 'Option B',
+    'wg.admin.mkOddsA': 'Odds A',
+    'wg.admin.mkOddsB': 'Odds B',
+    'wg.admin.mkEnd': 'Closes on',
+    'wg.admin.mkCreate': 'Create bet',
+    'wg.admin.mkCreated': 'Bet created.',
+    'wg.admin.mkSettled': 'Bet closed and paid.',
+    'wg.admin.mkDeleted': 'Bet deleted.',
+    'wg.admin.mkOpen': 'Open manual bets',
+    'wg.admin.mkNone': 'There are no open manual bets.',
+    'wg.admin.mkWin': '{n} wins',
+    'wg.admin.mkVoid': 'Void',
+    'wg.admin.mkDelete': 'Delete',
+    'wg.admin.mkSetConfirm': 'Close "{q}" with this result: {w}?',
+    'wg.admin.mkDelConfirm': 'Delete the bet "{q}"?',
+    'wg.rules.9': 'Besides who wins, there are stat bets: whether anyone sets a PB, whether the final gap is under 2 minutes, or whether the winner finishes under a given time. They have fixed odds like the rest, and you can bet once per question.',
     'wg.err.inactive': 'Not active yet.',
     'wg.err.already_claimed': 'Already claimed today: come back tomorrow.',
     'wg.err.already_owned': 'You already own it.',
@@ -1588,6 +1644,34 @@ const I18N = {
     'wg.err.already_bet': 'Kamu sudah bertaruh di pertandingan itu.',
     'wg.err.min_bet': 'Taruhan minimal {n} PTAS.',
     'wg.err.max_bet': 'Taruhan maksimal {n} PTAS.',
+    'wg.yes': 'Ya',
+    'wg.no': 'Tidak',
+    'wg.stat.tag': 'Statistik',
+    'wg.stat.pb': 'Apakah ada yang mencetak PB baru di {m}?',
+    'wg.stat.diff': 'Apakah selisih akhir di {m} kurang dari {l}?',
+    'wg.stat.time': 'Apakah pemenang {m} finis di bawah {l}?',
+    'wg.err.bad_odds': 'Odds harus antara 1.01 dan 15.',
+    'wg.err.bad_market': 'Periksa data taruhan: pertanyaan, dua opsi yang berbeda, dan waktu penutupan.',
+    'wg.err.has_bets': 'Taruhan ini sudah ada yang memasang, jadi tidak bisa dihapus. Batalkan agar taruhan dikembalikan.',
+    'wg.admin.mkTitle': 'Buat taruhan manual',
+    'wg.admin.mkQuestion': 'Pertanyaan',
+    'wg.admin.mkA': 'Opsi A',
+    'wg.admin.mkB': 'Opsi B',
+    'wg.admin.mkOddsA': 'Odds A',
+    'wg.admin.mkOddsB': 'Odds B',
+    'wg.admin.mkEnd': 'Ditutup pada',
+    'wg.admin.mkCreate': 'Buat taruhan',
+    'wg.admin.mkCreated': 'Taruhan dibuat.',
+    'wg.admin.mkSettled': 'Taruhan ditutup dan dibayar.',
+    'wg.admin.mkDeleted': 'Taruhan dihapus.',
+    'wg.admin.mkOpen': 'Taruhan manual yang terbuka',
+    'wg.admin.mkNone': 'Tidak ada taruhan manual yang terbuka.',
+    'wg.admin.mkWin': '{n} menang',
+    'wg.admin.mkVoid': 'Batalkan',
+    'wg.admin.mkDelete': 'Hapus',
+    'wg.admin.mkSetConfirm': 'Tutup "{q}" dengan hasil: {w}?',
+    'wg.admin.mkDelConfirm': 'Hapus taruhan "{q}"?',
+    'wg.rules.9': 'Selain siapa yang menang, ada taruhan statistik: apakah ada yang mencetak PB, apakah selisih akhir kurang dari 2 menit, atau apakah pemenang finis di bawah waktu tertentu. Odds-nya tetap seperti yang lain, dan kamu bisa bertaruh sekali per pertanyaan.',
     'wg.err.inactive': 'Belum aktif.',
     'wg.err.already_claimed': 'Sudah diklaim hari ini: kembali besok.',
     'wg.err.already_owned': 'Kamu sudah memilikinya.',
@@ -2032,6 +2116,34 @@ const I18N = {
     'wg.err.already_bet': 'その試合にはすでにベットしています。',
     'wg.err.min_bet': '最低ベットは{n} PTASです。',
     'wg.err.max_bet': '最大ベットは{n} PTASです。',
+    'wg.yes': 'はい',
+    'wg.no': 'いいえ',
+    'wg.stat.tag': 'スタッツ',
+    'wg.stat.pb': '{m}で誰かが自己ベスト（PB）を更新する？',
+    'wg.stat.diff': '{m}の最終タイム差は{l}未満？',
+    'wg.stat.time': '{m}の勝者は{l}より速くゴールする？',
+    'wg.err.bad_odds': 'オッズは1.01〜15の間で指定してください。',
+    'wg.err.bad_market': 'ベットの内容（質問、異なる2つの選択肢、締め切り）を確認してください。',
+    'wg.err.has_bets': 'このベットにはすでに賭けがあるため削除できません。無効にすると賭け金が返金されます。',
+    'wg.admin.mkTitle': '手動ベットを作成',
+    'wg.admin.mkQuestion': '質問',
+    'wg.admin.mkA': '選択肢A',
+    'wg.admin.mkB': '選択肢B',
+    'wg.admin.mkOddsA': 'オッズA',
+    'wg.admin.mkOddsB': 'オッズB',
+    'wg.admin.mkEnd': '締め切り',
+    'wg.admin.mkCreate': 'ベットを作成',
+    'wg.admin.mkCreated': 'ベットを作成しました。',
+    'wg.admin.mkSettled': 'ベットを締め切り、払い戻しました。',
+    'wg.admin.mkDeleted': 'ベットを削除しました。',
+    'wg.admin.mkOpen': '受付中の手動ベット',
+    'wg.admin.mkNone': '受付中の手動ベットはありません。',
+    'wg.admin.mkWin': '{n}の勝ち',
+    'wg.admin.mkVoid': '無効にする',
+    'wg.admin.mkDelete': '削除',
+    'wg.admin.mkSetConfirm': '「{q}」を次の結果で締め切りますか？ {w}',
+    'wg.admin.mkDelConfirm': 'ベット「{q}」を削除しますか？',
+    'wg.rules.9': '勝者当てのほかに、スタッツのベットがあります。誰かがPBを出すか、最終タイム差が2分未満か、勝者が特定のタイムより速いか、などです。オッズは他と同じく固定で、1つの質問につき1回賭けられます。',
     'wg.err.inactive': 'まだ有効ではありません。',
     'wg.err.already_claimed': '今日はすでに受け取り済みです。また明日。',
     'wg.err.already_owned': 'すでに持っています。',
@@ -2375,6 +2487,34 @@ const I18N = {
     'wg.err.already_bet': 'Você já apostou nessa partida.',
     'wg.err.min_bet': 'A aposta mínima é {n} PTAS.',
     'wg.err.max_bet': 'A aposta máxima é {n} PTAS.',
+    'wg.yes': 'Sim',
+    'wg.no': 'Não',
+    'wg.stat.tag': 'Estatística',
+    'wg.stat.pb': 'Alguém faz um novo PB em {m}?',
+    'wg.stat.diff': 'A diferença final em {m} é menor que {l}?',
+    'wg.stat.time': 'O vencedor de {m} termina abaixo de {l}?',
+    'wg.err.bad_odds': 'A cota precisa estar entre 1.01 e 15.',
+    'wg.err.bad_market': 'Confira os dados da aposta: pergunta, duas opções diferentes e o horário de fechamento.',
+    'wg.err.has_bets': 'Essa aposta já tem jogadas, então não pode ser apagada. Anule para devolver o valor apostado.',
+    'wg.admin.mkTitle': 'Criar aposta manual',
+    'wg.admin.mkQuestion': 'Pergunta',
+    'wg.admin.mkA': 'Opção A',
+    'wg.admin.mkB': 'Opção B',
+    'wg.admin.mkOddsA': 'Cota A',
+    'wg.admin.mkOddsB': 'Cota B',
+    'wg.admin.mkEnd': 'Fecha em',
+    'wg.admin.mkCreate': 'Criar aposta',
+    'wg.admin.mkCreated': 'Aposta criada.',
+    'wg.admin.mkSettled': 'Aposta encerrada e paga.',
+    'wg.admin.mkDeleted': 'Aposta apagada.',
+    'wg.admin.mkOpen': 'Apostas manuais abertas',
+    'wg.admin.mkNone': 'Não há apostas manuais abertas.',
+    'wg.admin.mkWin': '{n} vence',
+    'wg.admin.mkVoid': 'Anular',
+    'wg.admin.mkDelete': 'Apagar',
+    'wg.admin.mkSetConfirm': 'Encerrar "{q}" com este resultado: {w}?',
+    'wg.admin.mkDelConfirm': 'Apagar a aposta "{q}"?',
+    'wg.rules.9': 'Além de quem vence, há apostas de estatísticas: se alguém faz um PB, se a diferença final é menor que 2 minutos ou se o vencedor termina abaixo de certo tempo. Elas têm cota fixa como as outras, e você pode apostar uma vez por pergunta.',
     'wg.err.inactive': 'Ainda não está ativo.',
     'wg.err.already_claimed': 'Você já recebeu hoje: volte amanhã.',
     'wg.err.already_owned': 'Você já tem isso.',
@@ -5316,10 +5456,10 @@ function initPredictions() {
 // PTAS son una moneda de juego: no se compran ni se canjean por dinero.
 const WG_K = 40;                              // pendiente de la curva: p(gana el mas rapido) = 1 / (1 + e^(-K * d))
 const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 15;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague demasiado (con la apuesta maxima, hasta 150.000)
-const WG_ERRORS = ['max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
+const WG_ERRORS = ['has_bets', 'bad_odds', 'bad_market', 'max_bet', 'admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
 const wg = { ok: false, cfg: null, wallet: null, markets: [], bets: {}, shop: [], buys: [], badges: {}, pending: [], names: {},
   board: null, boardErr: false, sub: 'bets', sel: {}, busy: false, err: '', msg: '', syncAt: 0, syncing: false,
-  predPaid: new Set(), players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
+  predPaid: new Set(), mk: { title: '', a: '', b: '', oa: '2', ob: '2', end: '' }, players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
 const wgAdmin = () => !!(predState.user && predState.user.id === TT_ADMIN_ID);
 const wgFmt = n => Number(n || 0).toLocaleString(LOCALES[currentLang] || 'en-US');
 const wgToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' }).format(new Date());   // mismo dia que usa la base
@@ -5347,6 +5487,55 @@ function wgOdds(tA, tB) {
   const f = cl(pFast), s = cl(1 - pFast);
   return tA <= tB ? { a: f, b: s } : { a: s, b: f };
 }
+
+// ---- Estadisticas por partida (automaticas) ----
+// Son preguntas de dos opciones (Si = 'a', No = 'b'). La probabilidad sale de los tiempos de clasificatoria y de los PB, con una dispersion
+// normal de WG_RACE_SD segundos por runner de una carrera a otra; la cuota paga un 5 % menos que la justa porque la probabilidad es una estimacion.
+const WG_CLOSE_SECS = 120;    // "diferencia final menor a 2 minutos": el mismo corte que la regla del torneo
+const WG_RACE_SD = 90;        // dispersion (segundos) del tiempo de un runner de una carrera a otra
+const WG_PROP_EDGE = 0.95;
+function wgNormCdf(z) {       // funcion de distribucion normal (aproximacion de Abramowitz y Stegun, error < 1e-7)
+  const x = Math.abs(z) / Math.SQRT2, tt = 1 / (1 + 0.3275911 * x);
+  const erf = 1 - (((((1.061405429 * tt - 1.453152027) * tt) + 1.421413741) * tt - 0.284496736) * tt + 0.254829592) * tt * Math.exp(-x * x);
+  return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+}
+// PB (segundos) de un runner del plantel; null si no esta en la lista
+function wgPb(name) {
+  const i = SIM_RUNNER_NAMES.findIndex(n => n.toLowerCase() === String(name || '').trim().toLowerCase());
+  return i < 0 ? null : parseRaceTime(SIM_RUNNER_PBS[i]);
+}
+function wgPropOdds(p) {
+  p = Math.min(0.97, Math.max(0.03, p));
+  const cl = x => Math.round(Math.min(WG_ODDS_MAX, Math.max(WG_ODDS_MIN, WG_PROP_EDGE / x)) * 100) / 100;
+  return { a: cl(p), b: cl(1 - p) };
+}
+// Estadisticas publicables para una partida (necesita los tiempos de clasificatoria de los dos)
+function wgPropSpecs(m) {
+  const qa = wgQualTime(m.a), qb = wgQualTime(m.b);
+  if (!(qa > 0 && qb > 0)) return [];
+  const S = WG_RACE_SD, out = [];
+  const sd = S * Math.SQRT2, mu = qa - qb;
+  out.push({ stat: 'diff', line: WG_CLOSE_SECS, p: wgNormCdf((WG_CLOSE_SECS - mu) / sd) - wgNormCdf((-WG_CLOSE_SECS - mu) / sd) });
+  const T = Math.round(Math.min(qa, qb) / 60) * 60;
+  out.push({ stat: 'time', line: T, p: 1 - (1 - wgNormCdf((T - qa) / S)) * (1 - wgNormCdf((T - qb) / S)) });
+  const pa = wgPb(m.a), pb = wgPb(m.b);
+  if (pa || pb) {
+    const one = (q, pbv) => pbv ? Math.min(0.35, Math.max(0.04, 0.35 - 4 * (q / pbv - 1))) : 0;
+    out.push({ stat: 'pb', line: null, p: 1 - (1 - one(qa, pa)) * (1 - one(qb, pb)) });
+  }
+  return out.map(x => Object.assign(x, { id: m.id + '#' + x.stat, odds: wgPropOdds(x.p), title: m.a + ' vs ' + m.b }));
+}
+// Resultado ('a' = Si, 'b' = No) de una estadistica automatica cuando la partida ya tiene tiempos
+function wgPropWinner(mk, m) {
+  const { tA, tB } = m;
+  if (mk.stat === 'diff') return Math.abs(tA - tB) < Number(mk.line) ? 'a' : 'b';
+  if (mk.stat === 'time') return Math.min(tA, tB) < Number(mk.line) ? 'a' : 'b';
+  if (mk.stat === 'pb') { const pa = wgPb(m.a), pb = wgPb(m.b); return (pa && tA < pa) || (pb && tB < pb) ? 'a' : 'b'; }
+  return null;
+}
+const wgIsProp = mk => mk.kind === 'prop';
+const wgPropTitle = mk => mk.stat ? t('wg.stat.' + mk.stat, { m: mk.title, l: fmtRaceTime(Number(mk.line)) }) : mk.title;
+const wgSideName = (mk, k) => wgIsProp(mk) && mk.stat ? t(k === 'a' ? 'wg.yes' : 'wg.no') : (k === 'a' ? mk.a : mk.b);
 
 async function wgLoad(skipSync) {
   const sb = predState.sb, u = predState.user;
@@ -5489,7 +5678,8 @@ async function wgAdminSync(manual) {
   let up = 0, st = 0, pp = 0;
   try {
     const byId = new Map(wg.markets.map(m => [m.match_id, m]));
-    for (const m of predMatches()) {
+    const allMatches = predMatches(), matchById = new Map(allMatches.map(m => [m.id, m]));
+    for (const m of allMatches) {
       const mk = byId.get(m.id);
       if (mk && mk.winner == null && predHasResult(m)) {
         const { error } = await sb.rpc('wager_admin_settle', { p_match: m.id, p_winner: m.tA < m.tB ? 'a' : 'b' });
@@ -5503,6 +5693,28 @@ async function wgAdminSync(manual) {
           up++;
         }
       }
+      if (!predLocked(m) && m.when) {   // estadisticas de la partida: publicar o actualizar cuotas
+        for (const sp of wgPropSpecs(m)) {
+          const pk = byId.get(sp.id);
+          if (pk && pk.winner != null) continue;
+          if (!pk || pk.odds_a !== sp.odds.a || pk.odds_b !== sp.odds.b || Number(pk.line) !== Number(sp.line || 0) && sp.line != null || pk.title !== sp.title || new Date(pk.start_at).getTime() !== m.when.getTime()) {
+            const { error } = await sb.rpc('wager_admin_upsert_prop', { p_id: sp.id, p_title: sp.title, p_stat: sp.stat, p_line: sp.line, p_parent: m.id,
+              p_a: 'Yes', p_b: 'No', p_odds_a: sp.odds.a, p_odds_b: sp.odds.b, p_start: m.when.toISOString() });
+            if (error) throw error;
+            up++;
+          }
+        }
+      }
+    }
+    for (const mk of wg.markets) {   // estadisticas automaticas cuya partida ya termino
+      if (!wgIsProp(mk) || !mk.stat || mk.winner != null) continue;
+      const m = matchById.get(mk.parent);
+      if (!m || !predHasResult(m)) continue;
+      const w = wgPropWinner(mk, m);
+      if (!w) continue;
+      const { error } = await sb.rpc('wager_admin_settle', { p_match: mk.match_id, p_winner: w });
+      if (error) throw error;
+      st++;
     }
     // Bono de predicciones: se paga una vez por partida terminada (el servidor no deja pagar dos veces).
     // Los puntos salen de scorePrediction, la misma cuenta del ranking, y solo cuentan los pronosticos guardados antes de que empiece.
@@ -5571,19 +5783,19 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
   const bet = wg.bets[mk.match_id], sel = wg.sel[mk.match_id] || {};
   const start = new Date(mk.start_at);
   const closed = mk.winner != null || start <= new Date();
-  const user = predState.user;
+  const user = predState.user, prop = wgIsProp(mk);
   const side = (k, name) => {
     const cls = ['pred-side', 'wg-side'];
     if (bet ? bet.pick === k : sel.pick === k) cls.push('is-picked');
     if (mk.winner === k) cls.push('is-winner');
     return `<button type="button" class="${cls.join(' ')}" data-wg="pick" data-side="${k}"${closed || bet || !user || wg.busy ? ' disabled' : ''}>
-      <span class="pred-name">${nameWithFlag(name)}</span>
+      <span class="pred-name">${prop ? esc(name) : nameWithFlag(name)}</span>
       <span class="wg-odds">${esc(t('wg.odds', { n: Number(k === 'a' ? mk.odds_a : mk.odds_b).toFixed(2) }))}</span>
     </button>`;
   };
   let foot;
   if (bet) {
-    const who = bet.pick === 'a' ? mk.a : mk.b;
+    const who = wgSideName(mk, bet.pick);
     const st = bet.status === 'won' ? t('wg.status.won', { n: wgFmt(bet.payout) }) : t('wg.status.' + bet.status);
     foot = `<span class="pred-mine">${esc(t('wg.yourBet', { n: wgFmt(bet.stake), name: who, odds: Number(bet.odds).toFixed(2) }))}</span>
       <span class="pred-pts wg-st-${bet.status}">${esc(st)}</span>`;
@@ -5606,10 +5818,34 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
       <button type="button" class="pred-btn wg-go" data-wg="bet"${wg.busy ? ' disabled' : ''}>${esc(t('wg.bet'))}</button>`;
   }
   return `<article class="pred-match wg-match${closed ? ' is-locked' : ''}" data-id="${esc(mk.match_id)}">
-    <div class="pred-when">${esc(fmtDay.format(start))} · ${esc(fmtTime.format(start))}</div>
-    <div class="pred-pair">${side('a', mk.a)}<span class="pred-vs">${esc(t('sched.vs'))}</span>${side('b', mk.b)}</div>
+    <div class="pred-when">${prop ? esc(t('wg.stat.tag')) + ' · ' : ''}${esc(fmtDay.format(start))} · ${esc(fmtTime.format(start))}</div>
+    ${prop ? `<p class="wg-q">${esc(wgPropTitle(mk))}</p>` : ''}
+    <div class="pred-pair${prop ? ' wg-pair-prop' : ''}">${side('a', wgSideName(mk, 'a'))}${prop ? '' : `<span class="pred-vs">${esc(t('sched.vs'))}</span>`}${side('b', wgSideName(mk, 'b'))}</div>
     <div class="pred-foot wg-foot">${foot}</div>
   </article>`;
+}
+
+// ADMIN: formulario para crear apuestas manuales y lista de las abiertas (para cerrarlas o anularlas)
+function wgManualForm() {
+  const f = wg.mk, ph = k => esc(t('wg.admin.' + k));
+  const open = wg.markets.filter(m => wgIsProp(m) && !m.stat && m.winner == null);
+  const opt = (id, k, v, extra) => `<input type="text" id="${id}" class="wg-in" maxlength="60" placeholder="${ph(k)}" aria-label="${ph(k)}" value="${esc(v)}"${extra || ''}>`;
+  const odd = (id, k, v) => `<input type="number" id="${id}" class="wg-in wg-in-odds" min="1.01" max="15" step="0.01" placeholder="${ph(k)}" aria-label="${ph(k)}" value="${esc(v)}">`;
+  const list = open.length ? open.map(m => `<div class="wg-mkrow" data-id="${esc(m.match_id)}">
+      <span class="pred-user">${esc(m.title)} (${esc(m.a)} ${Number(m.odds_a).toFixed(2)} / ${esc(m.b)} ${Number(m.odds_b).toFixed(2)})</span>
+      <span class="wg-mkbtns"><button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="a">${esc(t('wg.admin.mkWin', { n: m.a }))}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="b">${esc(t('wg.admin.mkWin', { n: m.b }))}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="mkset" data-w="void">${ph('mkVoid')}</button>
+        <button type="button" class="pred-btn pred-btn-alt" data-wg="mkdel">${ph('mkDelete')}</button></span></div>`).join('')
+    : `<p class="loading-msg">${ph('mkNone')}</p>`;
+  return `<div class="wg-grant wg-mk">
+      <input type="text" id="wg-mt" class="wg-in" maxlength="160" placeholder="${ph('mkQuestion')}" aria-label="${ph('mkQuestion')}" value="${esc(f.title)}">
+      <div class="wg-adminrow wg-optrow">${opt('wg-ma', 'mkA', f.a)}${odd('wg-moa', 'mkOddsA', f.oa)}</div>
+      <div class="wg-adminrow wg-optrow">${opt('wg-mb', 'mkB', f.b)}${odd('wg-mob', 'mkOddsB', f.ob)}</div>
+      <div class="wg-adminrow"><label class="pred-user" for="wg-mend">${ph('mkEnd')}</label><input type="datetime-local" id="wg-mend" class="wg-in" value="${esc(f.end)}">
+        <button type="button" class="pred-btn" data-wg="mkcreate"${wg.busy ? ' disabled' : ''}>${ph('mkCreate')}</button></div>
+    </div>
+    <h4 class="wg-h">${ph('mkOpen')}</h4>${list}`;
 }
 
 function renderWager() {
@@ -5637,7 +5873,7 @@ function renderWager() {
   let body = '';
   if (wg.sub === 'bets') {
     const now = Date.now();
-    const open = wg.markets.filter(m => m.winner == null && new Date(m.start_at) > now);
+    const open = wg.markets.filter(m => m.winner == null && new Date(m.start_at) > now).sort((x, y) => new Date(x.start_at) - new Date(y.start_at) || x.match_id.localeCompare(y.match_id));
     const rest = wg.markets.filter(m => !open.includes(m)).sort((a, b) => new Date(b.start_at) - new Date(a.start_at)).slice(0, 30);
     body = !wg.markets.length ? `<p class="loading-msg">${esc(t('wg.noMarkets'))}</p>`
       : `<div class="pred-grid wg-grid">${open.concat(rest).map(m => wgMarketCard(m, fmtDay, fmtTime)).join('')}</div>`;
@@ -5668,12 +5904,13 @@ function renderWager() {
         <td><span class="pred-player">${u.avatar && /^https:\/\//.test(u.avatar) ? `<img src="${esc(u.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(u.name)}${wgBadgeHtml(u.id)}</span></td>
         <td class="pred-total">${wgFmt(u.bal)}</td></tr>`).join('')}</tbody></table>`;
   } else if (wg.sub === 'rules') {
-    const rl = [1, 2, 3, 4, 5, 6, 7, 8].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null));
+    const rl = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null));
     body = `<ol class="pred-rules">${rl.map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet, w: wgFmt(cfg.welcome_bonus), p: wgFmt(cfg.pred_ptas) }))}</li>`).join('')}</ol>`;
   } else {
     body = `<div class="wg-admin"><p class="pred-user">${esc(cfg.active ? t('wg.admin.on') : t('wg.admin.off'))}</p>
       <div class="wg-adminrow"><button type="button" class="pred-btn" data-wg="sync"${wg.syncing ? ' disabled' : ''}>${esc(t('wg.admin.sync'))}</button>
       <span class="pred-user">${esc(t('wg.admin.markets', { n: wg.markets.length }))}</span></div>
+      <h4 class="wg-h">${esc(t('wg.admin.mkTitle'))}</h4>${wgManualForm()}
       <h4 class="wg-h">${esc(t('wg.admin.pending'))}</h4>` + (wg.pending.length
       ? wg.pending.map(p => { const it = wg.shop.find(i => i.id === p.item_id) || { name: p.item_id, kind: '' };
           return `<div class="wg-adminrow"><span class="pred-user">${esc(wg.names[p.user_id] || p.user_id)} — ${esc(wgItemText(it, 'name'))}</span>
@@ -5715,6 +5952,27 @@ function initWager() {
     else if (a === 'daily') wgRpc('wager_claim_daily', {});
     else if (a === 'sync') wgAdminSync(true);
     else if (a === 'fulfill') wgRpc('wager_admin_fulfill', { p_id: Number(b.dataset.id) });
+    else if (a === 'mkcreate') {
+      const f = wg.mk, oa = Number(f.oa), ob = Number(f.ob), end = f.end ? new Date(f.end) : null;
+      const title = f.title.trim(), A = f.a.trim(), B = f.b.trim();
+      if (!title || !A || !B || A.toLowerCase() === B.toLowerCase() || !end || isNaN(end) || end <= new Date()) { wg.err = 'bad_market'; wg.msg = ''; renderWager(); return; }
+      if (!(oa >= 1.01 && oa <= 15 && ob >= 1.01 && ob <= 15)) { wg.err = 'bad_odds'; wg.msg = ''; renderWager(); return; }
+      const id = 'x:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      wgRpc('wager_admin_upsert_prop', { p_id: id, p_title: title, p_stat: null, p_line: null, p_parent: null, p_a: A, p_b: B,
+        p_odds_a: Math.round(oa * 100) / 100, p_odds_b: Math.round(ob * 100) / 100, p_start: end.toISOString() }).then(ok => {
+        if (!ok) return;
+        wg.mk = { title: '', a: '', b: '', oa: '2', ob: '2', end: '' }; wg.msg = t('wg.admin.mkCreated'); renderWager();
+      });
+    } else if (a === 'mkset' || a === 'mkdel') {
+      const row = b.closest('.wg-mkrow'), mk = row && wg.markets.find(m => m.match_id === row.dataset.id);
+      if (!mk) return;
+      if (a === 'mkdel') {
+        if (confirm(t('wg.admin.mkDelConfirm', { q: mk.title }))) wgRpc('wager_admin_delete_market', { p_id: mk.match_id }).then(ok => { if (ok) { wg.msg = t('wg.admin.mkDeleted'); renderWager(); } });
+      } else {
+        const w = b.dataset.w, label = w === 'void' ? t('wg.admin.mkVoid') : (w === 'a' ? mk.a : mk.b);
+        if (confirm(t('wg.admin.mkSetConfirm', { q: mk.title, w: label }))) wgRpc('wager_admin_settle', { p_match: mk.match_id, p_winner: w }).then(ok => { if (ok) { wg.msg = t('wg.admin.mkSettled'); renderWager(); } });
+      }
+    }
     else if (a === 'gall' || a === 'gnone') {
       root.querySelectorAll('.wg-grant-row').forEach(r => {
         const c = r.querySelector('.wg-gpick');
@@ -5761,6 +6019,8 @@ function initWager() {
       root.querySelectorAll('.wg-grant-row').forEach(r => { r.hidden = !!wg.grantQ && !r.dataset.name.includes(wg.grantQ); });
       return;
     }
+    const mkf = { 'wg-mt': 'title', 'wg-ma': 'a', 'wg-mb': 'b', 'wg-moa': 'oa', 'wg-mob': 'ob', 'wg-mend': 'end' }[e.target.id];
+    if (mkf) { wg.mk[mkf] = e.target.value; return; }
     if (e.target.id === 'wg-gamt') { wg.grantAmt = e.target.value; return; }
     if (e.target.id === 'wg-gnote') { wg.grantNote = e.target.value; return; }
     const inp = e.target.closest('.wg-stake');

@@ -366,3 +366,55 @@ update public.shop_items set active = false where kind = 'badge';
 revoke all on function public.wager_admin_grant(uuid[], int, text), public.wager_admin_pay_predictions(text, jsonb) from public, anon;
 grant execute on function public.wager_admin_grant(uuid[], int, text), public.wager_admin_pay_predictions(text, jsonb) to authenticated;
 revoke all on function public.wager_credit(uuid, int, text, text, text), public.wager_give_welcome(uuid), public.wager_profile_welcome() from public, anon, authenticated;
+
+
+-- ============================================================================
+-- Apuestas de estadisticas (props): preguntas de dos opciones ademas de "quien gana".
+--   * Automaticas por partida (stat = 'pb' | 'diff' | 'time'): la pagina las publica y las liquida con los tiempos de la hoja.
+--   * Manuales (stat nulo): las crea y las cierra el admin desde su panel, con la cuota que elija (entre 1.01 y 15).
+-- Usan el mismo motor que las partidas (opcion 'a' / 'b', una apuesta por pregunta, apuesta maxima, pago = apuesta x cuota).
+-- ============================================================================
+alter table public.wager_markets add column if not exists kind   text not null default 'match';
+alter table public.wager_markets add column if not exists stat   text;      -- pb / diff / time (nulo en las manuales)
+alter table public.wager_markets add column if not exists title  text;      -- manual: la pregunta; automatica: "Runner 1 vs Runner 2"
+alter table public.wager_markets add column if not exists parent text;      -- partida a la que pertenece (automaticas)
+alter table public.wager_markets add column if not exists line   numeric;   -- umbral en segundos (diff: 120, time: tiempo del ganador)
+do $$ begin
+  alter table public.wager_markets add constraint wager_markets_kind_chk check (kind in ('match', 'prop'));
+exception when duplicate_object then null; end $$;
+
+-- ADMIN: crear o actualizar una estadistica. No se toca si ya tiene apuestas o ya se cerro.
+create or replace function public.wager_admin_upsert_prop(
+  p_id text, p_title text, p_stat text, p_line numeric, p_parent text,
+  p_a text, p_b text, p_odds_a numeric, p_odds_b numeric, p_start timestamptz
+) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.wager_is_admin() then raise exception 'admin'; end if;
+  if coalesce(char_length(p_id), 0) not between 1 and 200 or p_start is null then raise exception 'bad_market'; end if;
+  if p_stat is not null and p_stat not in ('pb', 'diff', 'time') then raise exception 'bad_market'; end if;
+  if coalesce(char_length(btrim(p_title)), 0) not between 1 and 160 then raise exception 'bad_market'; end if;
+  if coalesce(char_length(btrim(p_a)), 0) not between 1 and 60 or coalesce(char_length(btrim(p_b)), 0) not between 1 and 60 then raise exception 'bad_market'; end if;
+  if lower(btrim(p_a)) = lower(btrim(p_b)) then raise exception 'bad_market'; end if;
+  if p_odds_a is null or p_odds_b is null or p_odds_a < 1.01 or p_odds_b < 1.01 or p_odds_a > 15 or p_odds_b > 15 then raise exception 'bad_odds'; end if;
+  insert into public.wager_markets (match_id, kind, stat, title, parent, line, a, b, odds_a, odds_b, start_at)
+    values (p_id, 'prop', p_stat, btrim(p_title), p_parent, p_line, btrim(p_a), btrim(p_b), p_odds_a, p_odds_b, p_start)
+  on conflict (match_id) do update
+    set title = excluded.title, stat = excluded.stat, parent = excluded.parent, line = excluded.line, a = excluded.a, b = excluded.b,
+        odds_a = excluded.odds_a, odds_b = excluded.odds_b, start_at = excluded.start_at
+    where public.wager_markets.kind = 'prop' and public.wager_markets.winner is null
+      and not exists (select 1 from public.wager_bets bt where bt.match_id = public.wager_markets.match_id);
+end $$;
+
+-- ADMIN: borrar una estadistica que todavia no tiene apuestas (si ya tiene, hay que anularla para devolver lo apostado).
+create or replace function public.wager_admin_delete_market(p_id text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.wager_is_admin() then raise exception 'admin'; end if;
+  if exists (select 1 from public.wager_bets where match_id = p_id) then raise exception 'has_bets'; end if;
+  delete from public.wager_markets where match_id = p_id and kind = 'prop' and winner is null;
+end $$;
+
+revoke all on function public.wager_admin_upsert_prop(text, text, text, numeric, text, text, text, numeric, numeric, timestamptz),
+  public.wager_admin_delete_market(text) from public, anon;
+grant execute on function public.wager_admin_upsert_prop(text, text, text, numeric, text, text, text, numeric, numeric, timestamptz),
+  public.wager_admin_delete_market(text) to authenticated;
