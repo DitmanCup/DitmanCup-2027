@@ -554,6 +554,7 @@ const I18N = {
     'pred.rules.3': 'Acertás el ganador y era la sorpresa (el corredor con peor puesto en la clasificatoria): {n} pts.',
     'pred.rules.4': 'Acertás el ganador y además la diferencia de tiempo (la carrera termina con una diferencia de hasta {s} segundos más o menos de la que pusiste): {n} pts.',
     'pred.rules.5': 'El máximo por partida es {n} pts y los puntos no se suman entre sí. La diferencia de tiempo es opcional.',
+    'pred.rules.6': 'Cada punto se convierte en {p} PTAS en Merchant\'s Wager cuando termina la partida.',
     'nav.wager': 'Merchant\'s Wager',
     'wg.title': 'Merchant\'s Wager',
     'wg.intro': 'Apostá tus Pesetas (PTAS) a las partidas, cobrá el bono de cada día y gastalas en la tienda del Mercader.',
@@ -604,6 +605,8 @@ const I18N = {
     'wg.rules.4': 'Si acertás, recibís lo apostado multiplicado por la cuota. Si fallás, perdés lo apostado. Si una partida se anula, se devuelve todo.',
     'wg.rules.5': 'Con las PTAS comprás en la tienda: badges para tu nombre, un rol en el Discord o el VIP de Twitch. Los roles y el VIP los entrega Joker a mano.',
     'wg.rules.6': 'Las PTAS son solo de juego: no se compran, no se cambian por dinero ni se pueden pasar a otra persona. Una cuenta de Discord, una billetera.',
+    'wg.rules.7': 'Al crear tu cuenta recibís {w} PTAS de bienvenida, una sola vez.',
+    'wg.rules.8': 'Cada punto que ganás en el juego de Predicciones se convierte en {p} PTAS cuando termina la partida.',
     'wg.err.daily_off': 'El bono diario todavía no está activo: arranca con el torneo.', 'wg.err.funds': 'No te alcanzan las PTAS.',
     'wg.err.closed': 'Esa partida ya está cerrada.',
     'wg.err.already_bet': 'Ya apostaste en esa partida.',
@@ -616,6 +619,7 @@ const I18N = {
     'wg.err.no_item': 'Ese artículo ya no está.',
     'wg.err.pick': 'Primero elegí un corredor.',
     'wg.err.generic': 'No se pudo. Probá de nuevo en un momento.',
+    'wg.err.admin': 'Solo el administrador puede hacer eso.', 'wg.err.bad_amount': 'El monto tiene que estar entre 1 y 1,000,000 PTAS.',
     'wg.admin.on': 'El sistema está ACTIVO para todos.',
     'wg.admin.off': 'El sistema está apagado para el público. Para activarlo: update public.wager_config set active = true;',
     'wg.admin.sync': 'Sincronizar partidas y resultados',
@@ -624,6 +628,10 @@ const I18N = {
     'wg.admin.pending': 'Compras por entregar (rol de Discord / VIP de Twitch)',
     'wg.admin.none': 'No hay compras pendientes.',
     'wg.admin.done': 'Entregado',
+    'wg.admin.grantTitle': 'Regalar PTAS', 'wg.admin.grantFilter': 'Buscar jugador', 'wg.admin.grantAmount': 'Cantidad de PTAS', 'wg.admin.grantNote': 'Motivo (opcional)',
+    'wg.admin.grantAll': 'Marcar los visibles', 'wg.admin.grantNone': 'Desmarcar todos', 'wg.admin.grantSelected': '{n} seleccionados', 'wg.admin.grantBtn': 'Regalar',
+    'wg.admin.grantConfirm': 'Vas a regalar {a} PTAS a {n} jugadores. ¿Confirmás?', 'wg.admin.granted': 'Listo: {a} PTAS regalados a {n} jugadores.',
+    'wg.admin.paidPred': 'Bono de predicciones pagado a {n} jugadores.', 'wg.admin.noPlayers': 'Todavía no hay jugadores registrados.',
     'live.checking': 'Chequeando canales…',
 
     'footer.text': 'Ditman Cup 2027 · Hecho para la comunidad',
@@ -988,6 +996,7 @@ const I18N = {
     'pred.rules.3': 'Correct winner and it was the underdog (the runner with the worse qualifier ranking): {n} pts.',
     'pred.rules.4': 'Correct winner and the time gap too (the race ends with a gap within {s} seconds, plus or minus, of the one you entered): {n} pts.',
     'pred.rules.5': 'The maximum per match is {n} pts and points do not stack. The time gap is optional.',
+    'pred.rules.6': 'Each point turns into {p} PTAS in Merchant\'s Wager when the match ends.',
     'nav.wager': 'Merchant\'s Wager',
     'wg.title': 'Merchant\'s Wager',
     'wg.intro': 'Bet your Pesetas (PTAS) on the matches, claim the daily bonus and spend them at the Merchant\'s shop.',
@@ -1038,6 +1047,8 @@ const I18N = {
     'wg.rules.4': 'If you are right you get your stake times the odds. If you are wrong you lose the stake. If a match is voided, everything is refunded.',
     'wg.rules.5': 'Spend PTAS in the shop: badges next to your name, a Discord role or Twitch VIP. Roles and VIP are delivered by Joker by hand.',
     'wg.rules.6': 'PTAS are play money only: they cannot be bought, cashed out or sent to someone else. One Discord account, one wallet.',
+    'wg.rules.7': 'When you create your account you receive {w} PTAS as a welcome bonus, one time only.',
+    'wg.rules.8': 'Every point you earn in the Predictions game turns into {p} PTAS when the match ends.',
     'wg.err.daily_off': 'The daily bonus is not active yet: it starts with the tournament.', 'wg.err.funds': 'Not enough PTAS.',
     'wg.err.closed': 'That match is already closed.',
     'wg.err.already_bet': 'You already bet on that match.',
@@ -1050,6 +1061,7 @@ const I18N = {
     'wg.err.no_item': 'That item is gone.',
     'wg.err.pick': 'Pick a runner first.',
     'wg.err.generic': 'Something went wrong. Try again in a moment.',
+    'wg.err.admin': 'Only the administrator can do that.', 'wg.err.bad_amount': 'The amount must be between 1 and 1,000,000 PTAS.',
     'wg.admin.on': 'The system is ACTIVE for everyone.',
     'wg.admin.off': 'The system is off for the public. To turn it on: update public.wager_config set active = true;',
     'wg.admin.sync': 'Sync matches and results',
@@ -1058,6 +1070,10 @@ const I18N = {
     'wg.admin.pending': 'Purchases to deliver (Discord role / Twitch VIP)',
     'wg.admin.none': 'No pending purchases.',
     'wg.admin.done': 'Delivered',
+    'wg.admin.grantTitle': 'Give PTAS', 'wg.admin.grantFilter': 'Search player', 'wg.admin.grantAmount': 'PTAS amount', 'wg.admin.grantNote': 'Reason (optional)',
+    'wg.admin.grantAll': 'Select visible', 'wg.admin.grantNone': 'Clear selection', 'wg.admin.grantSelected': '{n} selected', 'wg.admin.grantBtn': 'Give',
+    'wg.admin.grantConfirm': 'You are about to give {a} PTAS to {n} players. Confirm?', 'wg.admin.granted': 'Done: {a} PTAS given to {n} players.',
+    'wg.admin.paidPred': 'Predictions bonus paid to {n} players.', 'wg.admin.noPlayers': 'No registered players yet.',
     'live.checking': 'Checking channels…',
 
     'footer.text': 'Ditman Cup 2027 · Made for the community',
@@ -1421,6 +1437,7 @@ const I18N = {
     'pred.rules.3': 'Pemenang benar dan ia adalah underdog (runner dengan peringkat kualifikasi lebih rendah): {n} poin.',
     'pred.rules.4': 'Pemenang benar dan selisih waktu juga tepat (race berakhir dengan selisih dalam kisaran {s} detik lebih atau kurang dari yang kamu isi): {n} poin.',
     'pred.rules.5': 'Poin maksimal per match adalah {n} dan poin tidak dijumlahkan. Selisih waktu bersifat opsional.',
+    'pred.rules.6': 'Setiap poin diubah menjadi {p} PTAS di Merchant\'s Wager saat pertandingan selesai.',
     'live.checking': 'Memeriksa channel…',
 
     'footer.text': 'Ditman Cup 2027 · Dibuat untuk komunitas',
@@ -1561,6 +1578,8 @@ const I18N = {
     'wg.rules.4': 'Kalau tebakanmu benar, kamu menerima taruhan dikali odds. Kalau salah, taruhan hilang. Kalau pertandingan dibatalkan, semuanya dikembalikan.',
     'wg.rules.5': 'Belanjakan PTAS di toko: badge di samping namamu, role Discord, atau VIP Twitch. Role dan VIP dikirim Joker secara manual.',
     'wg.rules.6': 'PTAS hanya uang permainan: tidak bisa dibeli, diuangkan, atau dikirim ke orang lain. Satu akun Discord, satu dompet.',
+    'wg.rules.7': 'Saat membuat akun, kamu mendapat {w} PTAS sebagai bonus selamat datang, hanya satu kali.',
+    'wg.rules.8': 'Setiap poin yang kamu raih di permainan Prediksi diubah menjadi {p} PTAS saat pertandingan selesai.',
     'wg.err.daily_off': 'Bonus harian belum aktif: mulai saat turnamen dimulai.',
     'wg.err.funds': 'PTAS tidak cukup.',
     'wg.err.closed': 'Pertandingan itu sudah ditutup.',
@@ -1574,6 +1593,7 @@ const I18N = {
     'wg.err.no_item': 'Barang itu sudah tidak ada.',
     'wg.err.pick': 'Pilih runner dulu.',
     'wg.err.generic': 'Terjadi kesalahan. Coba lagi sebentar lagi.',
+    'wg.err.admin': 'Hanya administrator yang bisa melakukan itu.', 'wg.err.bad_amount': 'Jumlah harus antara 1 dan 1.000.000 PTAS.',
     'wg.admin.on': 'Sistem AKTIF untuk semua orang.',
     'wg.admin.off': 'Sistem nonaktif untuk publik. Untuk mengaktifkan: update public.wager_config set active = true;',
     'wg.admin.sync': 'Sinkronkan pertandingan dan hasil',
@@ -1582,6 +1602,10 @@ const I18N = {
     'wg.admin.pending': 'Pembelian yang perlu dikirim (role Discord / VIP Twitch)',
     'wg.admin.none': 'Tidak ada pembelian tertunda.',
     'wg.admin.done': 'Terkirim',
+    'wg.admin.grantTitle': 'Beri PTAS', 'wg.admin.grantFilter': 'Cari pemain', 'wg.admin.grantAmount': 'Jumlah PTAS', 'wg.admin.grantNote': 'Alasan (opsional)',
+    'wg.admin.grantAll': 'Pilih yang terlihat', 'wg.admin.grantNone': 'Hapus pilihan', 'wg.admin.grantSelected': '{n} dipilih', 'wg.admin.grantBtn': 'Beri',
+    'wg.admin.grantConfirm': 'Kamu akan memberi {a} PTAS ke {n} pemain. Lanjutkan?', 'wg.admin.granted': 'Selesai: {a} PTAS diberikan ke {n} pemain.',
+    'wg.admin.paidPred': 'Bonus prediksi dibayarkan ke {n} pemain.', 'wg.admin.noPlayers': 'Belum ada pemain terdaftar.',
     'clips.by': 'oleh {name}',
     'clips.views': '{n} tayangan',
     'modal.close': 'Tutup',
@@ -1856,6 +1880,7 @@ const I18N = {
     'pred.rules.3': '予選順位が低い方の走者の勝利を的中させた場合：{n}ポイント。',
     'pred.rules.4': '勝者とタイム差の両方を的中させた場合：{n}ポイント。タイム差は、予想と実際の差が±{s}秒以内なら的中です。',
     'pred.rules.5': '1試合で獲得できるのは最大{n}ポイントです。得点条件は重複せず、該当する最も高いポイントのみ獲得できます。タイム差の予想は任意です。',
+    'pred.rules.6': '1ポイントは、試合終了時にMerchant\'s Wagerの{p} PTASに変換されます。',
     'live.checking': 'チャンネルを確認中…',
 
     'footer.text': 'Ditman Cup 2027 · コミュニティのために',
@@ -1996,6 +2021,8 @@ const I18N = {
     'wg.rules.4': '的中すると賭けたPTASにオッズを掛けた分を受け取り、はずれると賭けたPTASを失います。試合が無効になった場合は全額返却されます。',
     'wg.rules.5': 'PTASはショップで、名前の横のバッジ、Discordロール、Twitch VIPと交換できます。ロールとVIPはJokerが手動で付与します。',
     'wg.rules.6': 'PTASはゲーム内通貨です。購入、換金、他の人への譲渡はできません。Discordアカウント1つにつきウォレット1つです。',
+    'wg.rules.7': 'アカウントを作成すると、ウェルカムボーナスとして{w} PTASを1回だけ受け取れます。',
+    'wg.rules.8': '予想ゲームで獲得した1ポイントは、試合終了時に{p} PTASに変換されます。',
     'wg.err.daily_off': 'デイリーボーナスはまだ有効ではありません。大会開始から利用できます。',
     'wg.err.funds': 'PTASが足りません。',
     'wg.err.closed': 'その試合はすでに締め切られています。',
@@ -2009,6 +2036,7 @@ const I18N = {
     'wg.err.no_item': 'そのアイテムはもうありません。',
     'wg.err.pick': '先に走者を選んでください。',
     'wg.err.generic': 'うまくいきませんでした。少し待ってからもう一度お試しください。',
+    'wg.err.admin': '管理者のみ実行できます。', 'wg.err.bad_amount': '金額は1〜1,000,000 PTASの間で指定してください。',
     'wg.admin.on': 'システムは全員に有効です。',
     'wg.admin.off': 'システムは一般には無効です。有効にするには: update public.wager_config set active = true;',
     'wg.admin.sync': '試合と結果を同期',
@@ -2017,6 +2045,10 @@ const I18N = {
     'wg.admin.pending': '配布待ちの購入（Discordロール / Twitch VIP）',
     'wg.admin.none': '保留中の購入はありません。',
     'wg.admin.done': '配布済み',
+    'wg.admin.grantTitle': 'PTASを付与', 'wg.admin.grantFilter': 'プレイヤーを検索', 'wg.admin.grantAmount': 'PTASの金額', 'wg.admin.grantNote': '理由（任意）',
+    'wg.admin.grantAll': '表示中を選択', 'wg.admin.grantNone': '選択を解除', 'wg.admin.grantSelected': '{n}人選択中', 'wg.admin.grantBtn': '付与する',
+    'wg.admin.grantConfirm': '{n}人に{a} PTASを付与します。よろしいですか？', 'wg.admin.granted': '完了：{n}人に{a} PTASを付与しました。',
+    'wg.admin.paidPred': '予想ボーナスを{n}人に支払いました。', 'wg.admin.noPlayers': '登録済みのプレイヤーはまだいません。',
     'clips.by': '投稿者：{name}',
     'clips.views': '{n}回視聴',
     'modal.close': '閉じる',
@@ -2280,6 +2312,7 @@ const I18N = {
     'pred.rules.3': 'Acertou o vencedor e era a zebra (o corredor com pior colocação na classificatória): {n} pts.',
     'pred.rules.4': 'Acertou o vencedor e também a diferença de tempo (a corrida termina com uma diferença de até {s} segundos para mais ou para menos do que você indicou): {n} pts.',
     'pred.rules.5': 'O máximo por partida é {n} pts e os pontos não se acumulam. A diferença de tempo é opcional.',
+    'pred.rules.6': 'Cada ponto vira {p} PTAS no Merchant\'s Wager quando a partida termina.',
     'nav.wager': 'Merchant\'s Wager',
     'wg.title': 'Merchant\'s Wager',
     'wg.intro': 'Aposte suas Pesetas (PTAS) nas partidas, receba o bônus de cada dia e gaste na loja do Mercador.',
@@ -2330,6 +2363,8 @@ const I18N = {
     'wg.rules.4': 'Se você acertar, recebe o valor apostado multiplicado pela cotação. Se errar, perde o que apostou. Se uma partida for anulada, tudo é devolvido.',
     'wg.rules.5': 'Com as PTAS você compra na loja: emblemas para o seu nome, um cargo no Discord ou o VIP da Twitch. Os cargos e o VIP são entregues pelo Joker manualmente.',
     'wg.rules.6': 'As PTAS são só de jogo: não podem ser compradas, trocadas por dinheiro nem passadas para outra pessoa. Uma conta do Discord, uma carteira.',
+    'wg.rules.7': 'Ao criar sua conta, você recebe {w} PTAS de boas-vindas, uma única vez.',
+    'wg.rules.8': 'Cada ponto que você ganha no jogo de Palpites vira {p} PTAS quando a partida termina.',
     'wg.err.daily_off': 'O bônus diário ainda não está ativo: começa com o torneio.',
     'wg.err.funds': 'Você não tem PTAS suficientes.',
     'wg.err.closed': 'Essa partida já está encerrada.',
@@ -2343,6 +2378,7 @@ const I18N = {
     'wg.err.no_item': 'Esse item não está mais disponível.',
     'wg.err.pick': 'Primeiro escolha um corredor.',
     'wg.err.generic': 'Não foi possível. Tente de novo em um momento.',
+    'wg.err.admin': 'Somente o administrador pode fazer isso.', 'wg.err.bad_amount': 'O valor deve estar entre 1 e 1.000.000 PTAS.',
     'wg.admin.on': 'O sistema está ATIVO para todos.',
     'wg.admin.off': 'O sistema está desligado para o público. Para ativar: update public.wager_config set active = true;',
     'wg.admin.sync': 'Sincronizar partidas e resultados',
@@ -2351,6 +2387,10 @@ const I18N = {
     'wg.admin.pending': 'Compras a entregar (cargo no Discord / VIP da Twitch)',
     'wg.admin.none': 'Não há compras pendentes.',
     'wg.admin.done': 'Entregue',
+    'wg.admin.grantTitle': 'Dar PTAS', 'wg.admin.grantFilter': 'Buscar jogador', 'wg.admin.grantAmount': 'Quantidade de PTAS', 'wg.admin.grantNote': 'Motivo (opcional)',
+    'wg.admin.grantAll': 'Selecionar os visíveis', 'wg.admin.grantNone': 'Limpar seleção', 'wg.admin.grantSelected': '{n} selecionados', 'wg.admin.grantBtn': 'Dar',
+    'wg.admin.grantConfirm': 'Você vai dar {a} PTAS a {n} jogadores. Confirmar?', 'wg.admin.granted': 'Pronto: {a} PTAS dados a {n} jogadores.',
+    'wg.admin.paidPred': 'Bônus de previsões pago a {n} jogadores.', 'wg.admin.noPlayers': 'Ainda não há jogadores registrados.',
     'live.checking': 'Verificando canais…',
     'footer.text': 'Ditman Cup 2027 · Feito para a comunidade',
     'footer.credit': 'Site por',
@@ -5209,7 +5249,8 @@ function renderPredictions() {
       <li>${esc(t('pred.rules.3', { n: P.underdog }))}</li>
       <li>${esc(t('pred.rules.4', { n: P.diff, s: M }))}</li>
       <li>${esc(t('pred.rules.5', { n: P.diff }))}</li>
-    </ol>`;
+${wg.cfg && wg.cfg.pred_ptas != null ? `      <li>${esc(t('pred.rules.6', { p: wgFmt(wg.cfg.pred_ptas) }))}</li>
+` : ''}    </ol>`;
   }
 
   root.innerHTML = `<div class="pred-bar">${account}</div>
@@ -5270,9 +5311,10 @@ function initPredictions() {
 // PTAS son una moneda de juego: no se compran ni se canjean por dinero.
 const WG_K = 40;                              // pendiente de la curva: p(gana el mas rapido) = 1 / (1 + e^(-K * d))
 const WG_ODDS_MIN = 1.05, WG_ODDS_MAX = 30;   // tope de la cuota para que ni el favorito pague nada ni el sorpresa pague mil veces
-const WG_ERRORS = ['daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
+const WG_ERRORS = ['admin', 'bad_amount', 'pred_off', 'daily_off', 'funds', 'closed', 'already_bet', 'min_bet', 'inactive', 'already_claimed', 'already_owned', 'login', 'no_market', 'no_item'];
 const wg = { ok: false, cfg: null, wallet: null, markets: [], bets: {}, shop: [], buys: [], badges: {}, pending: [], names: {},
-  board: null, boardErr: false, sub: 'bets', sel: {}, busy: false, err: '', msg: '', syncAt: 0, syncing: false };
+  board: null, boardErr: false, sub: 'bets', sel: {}, busy: false, err: '', msg: '', syncAt: 0, syncing: false,
+  predPaid: new Set(), players: null, grantSel: new Set(), grantAmt: '1000', grantNote: '', grantQ: '' };
 const wgAdmin = () => !!(predState.user && predState.user.id === TT_ADMIN_ID);
 const wgFmt = n => Number(n || 0).toLocaleString(LOCALES[currentLang] || 'en-US');
 const wgToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Montevideo' }).format(new Date());   // mismo dia que usa la base
@@ -5306,16 +5348,18 @@ async function wgLoad(skipSync) {
   if (!sb) return;
   try {
     const none = Promise.resolve({ data: null, error: null });
-    const [cfg, mk, shop, buys, wal, bets] = await Promise.all([
+    const [cfg, mk, shop, buys, wal, bets, paid] = await Promise.all([
       sb.from('wager_config').select('*').eq('id', 1).maybeSingle(),
       sb.from('wager_markets').select('*').order('start_at'),
       sb.from('shop_items').select('*').order('sort'),
       sb.from('shop_purchases').select('id,user_id,item_id,fulfilled,created_at'),   // la base deja: las propias, los badges de todos y (admin) todas
       u ? sb.from('wallets').select('balance,last_daily').eq('user_id', u.id).maybeSingle() : none,
       u ? sb.from('wager_bets').select('*').eq('user_id', u.id) : none,
+      wgAdmin() ? sb.from('wager_pred_paid').select('match_id') : none,
     ]);
-    for (const r of [cfg, mk, shop, buys, wal, bets]) if (r.error) throw r.error;
+    for (const r of [cfg, mk, shop, buys, wal, bets]) if (r.error) throw r.error;   // 'paid' puede fallar si falta correr el SQL nuevo: no frena nada
     if (!cfg.data) throw new Error('sin configuracion');
+    wg.predPaid = new Set((paid.data || []).map(r => r.match_id));
     wg.cfg = cfg.data; wg.markets = mk.data || []; wg.shop = (shop.data || []).filter(i => i.active);
     wg.wallet = wal.data || { balance: 0, last_daily: null };
     wg.bets = {}; (bets.data || []).forEach(b => { wg.bets[b.match_id] = b; });
@@ -5437,7 +5481,7 @@ async function wgAdminSync(manual) {
   const sb = predState.sb;
   if (!sb || !wgAdmin() || !wg.ok || wg.syncing) return;
   wg.syncing = true; wg.syncAt = Date.now();
-  let up = 0, st = 0;
+  let up = 0, st = 0, pp = 0;
   try {
     const byId = new Map(wg.markets.map(m => [m.match_id, m]));
     for (const m of predMatches()) {
@@ -5455,13 +5499,49 @@ async function wgAdminSync(manual) {
         }
       }
     }
-    wg.msg = t('wg.admin.synced', { up, st });
+    // Bono de predicciones: se paga una vez por partida terminada (el servidor no deja pagar dos veces).
+    // Los puntos salen de scorePrediction, la misma cuenta del ranking, y solo cuentan los pronosticos guardados antes de que empiece.
+    if (wg.cfg.pred_enabled) {
+      const due = predMatches().filter(m => predHasResult(m) && m.when && !wg.predPaid.has(m.id));
+      if (due.length) {
+        const rows = await predPageAll('predictions', 'user_id,match_id,pick,diff,updated_at');
+        for (const m of due) {
+          const list = [];
+          rows.forEach(r => {
+            if (r.match_id !== m.id || new Date(r.updated_at) >= m.when) return;
+            const sc = scorePrediction({ pick: r.pick, diff: r.diff }, m);
+            if (sc && sc.pts > 0) list.push({ user: r.user_id, pts: sc.pts });
+          });
+          const { error } = await sb.rpc('wager_admin_pay_predictions', { p_match: m.id, p_rows: list });
+          if (error) throw error;
+          wg.predPaid.add(m.id); pp += list.length;
+        }
+      }
+    }
+    wg.msg = t('wg.admin.synced', { up, st }) + (pp ? ' ' + t('wg.admin.paidPred', { n: pp }) : '');
   } catch (e) {
     console.error('Merchant\'s Wager: fallo la sincronizacion:', e);
     wg.err = 'generic';
   }
   wg.syncing = false;
-  if (up || st) await wgLoad(true); else if (manual) renderWager();
+  if (up || st || pp) await wgLoad(true); else if (manual) renderWager();
+}
+
+// ADMIN: lista de jugadores registrados para regalarles PTAS
+async function wgLoadPlayers() {
+  if (!predState.sb || !wgAdmin()) return;
+  try {
+    const rows = await predPageAll('profiles', 'user_id,name');
+    wg.players = rows.map(p => ({ id: p.user_id, name: p.name || 'Player' })).sort((a, b) => a.name.localeCompare(b.name));
+  } catch (e) {
+    console.error('Merchant\'s Wager: no se pudo cargar la lista de jugadores:', e);
+    wg.players = [];
+  }
+  if (wg.sub === 'admin') renderWager();
+}
+function wgGrantCount() {
+  const c = document.getElementById('wg-gcount');
+  if (c) c.textContent = t('wg.admin.grantSelected', { n: wg.grantSel.size });
 }
 
 async function wgLoadBoard() {
@@ -5583,7 +5663,8 @@ function renderWager() {
         <td><span class="pred-player">${u.avatar && /^https:\/\//.test(u.avatar) ? `<img src="${esc(u.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${esc(u.name)}${wgBadgeHtml(u.id)}</span></td>
         <td class="pred-total">${wgFmt(u.bal)}</td></tr>`).join('')}</tbody></table>`;
   } else if (wg.sub === 'rules') {
-    body = `<ol class="pred-rules">${[1, 2, 3, 4, 5, 6].map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet }))}</li>`).join('')}</ol>`;
+    const rl = [1, 2, 3, 4, 5, 6, 7, 8].filter(i => (i !== 7 || cfg.welcome_enabled === true) && (i !== 8 || cfg.pred_ptas != null));
+    body = `<ol class="pred-rules">${rl.map(i => `<li>${esc(t('wg.rules.' + i, { n: cfg.daily, m: cfg.min_bet, w: wgFmt(cfg.welcome_bonus), p: wgFmt(cfg.pred_ptas) }))}</li>`).join('')}</ol>`;
   } else {
     body = `<div class="wg-admin"><p class="pred-user">${esc(cfg.active ? t('wg.admin.on') : t('wg.admin.off'))}</p>
       <div class="wg-adminrow"><button type="button" class="pred-btn" data-wg="sync"${wg.syncing ? ' disabled' : ''}>${esc(t('wg.admin.sync'))}</button>
@@ -5592,7 +5673,19 @@ function renderWager() {
       ? wg.pending.map(p => { const it = wg.shop.find(i => i.id === p.item_id) || { name: p.item_id, kind: '' };
           return `<div class="wg-adminrow"><span class="pred-user">${esc(wg.names[p.user_id] || p.user_id)} — ${esc(wgItemText(it, 'name'))}</span>
             <button type="button" class="pred-btn pred-btn-alt" data-wg="fulfill" data-id="${p.id}">${esc(t('wg.admin.done'))}</button></div>`; }).join('')
-      : `<p class="loading-msg">${esc(t('wg.admin.none'))}</p>`) + `</div>`;
+      : `<p class="loading-msg">${esc(t('wg.admin.none'))}</p>`) + `<h4 class="wg-h">${esc(t('wg.admin.grantTitle'))}</h4>` + (!wg.players
+      ? `<p class="loading-msg">${esc(t('pred.board.loading'))}</p>`
+      : !wg.players.length ? `<p class="loading-msg">${esc(t('wg.admin.noPlayers'))}</p>`
+      : `<div class="wg-grant">
+        <input type="search" id="wg-gq" class="wg-in" placeholder="${esc(t('wg.admin.grantFilter'))}" aria-label="${esc(t('wg.admin.grantFilter'))}" value="${esc(wg.grantQ)}" autocomplete="off">
+        <div class="wg-grant-list" id="wg-glist">${wg.players.map(p => `<label class="wg-grant-row" data-name="${esc(p.name.toLowerCase())}"${wg.grantQ && !p.name.toLowerCase().includes(wg.grantQ) ? ' hidden' : ''}><input type="checkbox" class="wg-gpick" value="${esc(p.id)}"${wg.grantSel.has(p.id) ? ' checked' : ''}><span>${esc(p.name)}</span></label>`).join('')}</div>
+        <div class="wg-adminrow"><button type="button" class="pred-btn pred-btn-alt" data-wg="gall">${esc(t('wg.admin.grantAll'))}</button>
+          <button type="button" class="pred-btn pred-btn-alt" data-wg="gnone">${esc(t('wg.admin.grantNone'))}</button>
+          <span class="pred-user" id="wg-gcount">${esc(t('wg.admin.grantSelected', { n: wg.grantSel.size }))}</span></div>
+        <div class="wg-adminrow"><input type="number" id="wg-gamt" class="wg-in wg-in-amt" min="1" max="1000000" step="1" value="${esc(wg.grantAmt)}" aria-label="${esc(t('wg.admin.grantAmount'))}">
+          <input type="text" id="wg-gnote" class="wg-in" maxlength="200" placeholder="${esc(t('wg.admin.grantNote'))}" aria-label="${esc(t('wg.admin.grantNote'))}" value="${esc(wg.grantNote)}">
+          <button type="button" class="pred-btn" data-wg="grant"${wg.busy ? ' disabled' : ''}>${esc(t('wg.admin.grantBtn'))}</button></div>
+      </div>`) + `</div>`;
   }
 
   const err = wg.err ? `<p class="live-tterr">${esc(t('wg.err.' + wg.err, { n: cfg.min_bet }))}</p>` : '';
@@ -5611,12 +5704,28 @@ function initWager() {
     const b = e.target.closest('[data-wg]');
     if (!b || b.disabled) return;
     const a = b.dataset.wg, card = b.closest('.wg-match');
-    if (a === 'sub') { wg.sub = b.dataset.sub; if (wg.sub === 'board') wgLoadBoard(); renderWager(); }
+    if (a === 'sub') { wg.sub = b.dataset.sub; if (wg.sub === 'board') wgLoadBoard(); if (wg.sub === 'admin' && !wg.players) wgLoadPlayers(); renderWager(); }
     else if (a === 'login') predLogin('wager');
     else if (a === 'logout') predLogout();
     else if (a === 'daily') wgRpc('wager_claim_daily', {});
     else if (a === 'sync') wgAdminSync(true);
     else if (a === 'fulfill') wgRpc('wager_admin_fulfill', { p_id: Number(b.dataset.id) });
+    else if (a === 'gall' || a === 'gnone') {
+      root.querySelectorAll('.wg-grant-row').forEach(r => {
+        const c = r.querySelector('.wg-gpick');
+        if (a === 'gnone') { wg.grantSel.delete(c.value); c.checked = false; }
+        else if (!r.hidden) { wg.grantSel.add(c.value); c.checked = true; }
+      });
+      wgGrantCount();
+    } else if (a === 'grant') {
+      const ids = [...wg.grantSel], amt = Math.floor(Number(wg.grantAmt) || 0);
+      if (!ids.length || amt < 1) { wg.err = amt < 1 ? 'bad_amount' : 'pick'; wg.msg = ''; renderWager(); return; }
+      if (!confirm(t('wg.admin.grantConfirm', { a: wgFmt(amt), n: ids.length }))) return;
+      wgRpc('wager_admin_grant', { p_users: ids, p_amount: amt, p_note: String(wg.grantNote || '').slice(0, 200) }).then(ok => {
+        if (!ok) return;
+        wg.grantSel = new Set(); wg.msg = t('wg.admin.granted', { a: wgFmt(amt), n: ids.length }); renderWager();
+      });
+    }
     else if (a === 'buy') {
       const it = wg.shop.find(i => i.id === b.dataset.id);
       if (it && confirm(t('wg.shop.confirm', { name: wgItemText(it, 'name'), n: wgFmt(it.price) }))) wgRpc('wager_buy', { p_item: it.id });
@@ -5635,7 +5744,20 @@ function initWager() {
       wgRpc('wager_place_bet', { p_match: id, p_pick: s.pick, p_stake: Math.floor(Number(s.stake) || 0) }).then(ok => { if (ok) delete wg.sel[id]; });
     }
   });
+  root.addEventListener('change', e => {
+    const c = e.target.closest('.wg-gpick');
+    if (!c) return;
+    if (c.checked) wg.grantSel.add(c.value); else wg.grantSel.delete(c.value);
+    wgGrantCount();
+  });
   root.addEventListener('input', e => {
+    if (e.target.id === 'wg-gq') {   // filtro: oculta filas sin volver a dibujar (no se pierde el foco)
+      wg.grantQ = e.target.value.trim().toLowerCase();
+      root.querySelectorAll('.wg-grant-row').forEach(r => { r.hidden = !!wg.grantQ && !r.dataset.name.includes(wg.grantQ); });
+      return;
+    }
+    if (e.target.id === 'wg-gamt') { wg.grantAmt = e.target.value; return; }
+    if (e.target.id === 'wg-gnote') { wg.grantNote = e.target.value; return; }
     const inp = e.target.closest('.wg-stake');
     if (!inp) return;
     const card = inp.closest('.wg-match');

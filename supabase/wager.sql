@@ -223,6 +223,125 @@ begin
   update public.shop_purchases set fulfilled = true where id = p_id;
 end $$;
 
+-- ---------- Bienvenida, regalos del admin y bono por predicciones ----------
+-- Bienvenida: cada cuenta nueva recibe welcome_bonus PTAS una sola vez (al crearse su perfil). Las cuentas que ya existian
+-- las recibe el bloque del final de esta seccion, que se puede repetir sin problema (cada cuenta cobra una sola vez).
+-- Predicciones: cada punto del juego de predicciones paga pred_ptas PTAS (los puntos los calcula la pagina, el servidor paga una sola vez por persona y partida).
+alter table public.wager_config add column if not exists welcome_enabled boolean not null default true;
+alter table public.wager_config add column if not exists welcome_bonus   int not null default 5000 check (welcome_bonus >= 0);
+alter table public.wager_config add column if not exists pred_ptas       int not null default 100  check (pred_ptas >= 0);
+-- El bono de predicciones arranca APAGADO: se activa a mano cuando empieza el torneo (update public.wager_config set pred_enabled = true;)
+alter table public.wager_config add column if not exists pred_enabled    boolean not null default false;
+alter table public.wallets      add column if not exists welcome_given   boolean not null default false;
+
+-- Registro de todo lo que se regala (bienvenida, regalos del admin, bono por predicciones).
+create table if not exists public.wager_grants (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  amount     int not null check (amount > 0),
+  reason     text not null check (reason in ('welcome', 'admin', 'prediction')),
+  note       text not null default '',
+  match_id   text,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists wager_grants_pred_once on public.wager_grants (user_id, match_id) where reason = 'prediction';
+-- Partidas cuyo bono de predicciones ya se pago (para no pagarlo dos veces).
+create table if not exists public.wager_pred_paid (
+  match_id text primary key,
+  players  int not null default 0,
+  paid_at  timestamptz not null default now()
+);
+alter table public.wager_grants    enable row level security;
+alter table public.wager_pred_paid enable row level security;
+drop policy if exists wager_grants_read    on public.wager_grants;
+drop policy if exists wager_pred_paid_read on public.wager_pred_paid;
+create policy wager_grants_read    on public.wager_grants    for select using (auth.uid() = user_id or public.wager_is_admin());
+create policy wager_pred_paid_read on public.wager_pred_paid for select using (true);
+
+-- Interna: acredita PTAS y lo anota. Si ya se pago (indice unico de predicciones) falla antes de tocar el saldo.
+create or replace function public.wager_credit(p_user uuid, p_amount int, p_reason text, p_note text, p_match text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.wager_grants (user_id, amount, reason, note, match_id) values (p_user, p_amount, p_reason, coalesce(p_note, ''), p_match);
+  insert into public.wallets (user_id) values (p_user) on conflict do nothing;
+  update public.wallets set balance = balance + p_amount, updated_at = now() where user_id = p_user;
+end $$;
+
+-- Interna: bienvenida una sola vez por cuenta.
+create or replace function public.wager_give_welcome(p_user uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare cfg public.wager_config;
+begin
+  select * into cfg from public.wager_config where id = 1;
+  if not found or not cfg.welcome_enabled or cfg.welcome_bonus <= 0 then return; end if;
+  insert into public.wallets (user_id) values (p_user) on conflict do nothing;
+  update public.wallets set welcome_given = true where user_id = p_user and not welcome_given;
+  if found then perform public.wager_credit(p_user, cfg.welcome_bonus, 'welcome', 'Welcome bonus', null); end if;
+end $$;
+
+create or replace function public.wager_profile_welcome() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  perform public.wager_give_welcome(new.user_id);
+  return new;
+end $$;
+drop trigger if exists wager_profile_welcome on public.profiles;
+create trigger wager_profile_welcome after insert on public.profiles for each row execute function public.wager_profile_welcome();
+
+-- ADMIN: regalar PTAS a una o varias cuentas. Devuelve a cuantas se les dio.
+create or replace function public.wager_admin_grant(p_users uuid[], p_amount int, p_note text default '') returns int
+language plpgsql security definer set search_path = public as $$
+declare u uuid; n int := 0;
+begin
+  if not public.wager_is_admin() then raise exception 'admin'; end if;
+  if p_amount is null or p_amount < 1 or p_amount > 1000000 then raise exception 'bad_amount'; end if;
+  foreach u in array coalesce(p_users, '{}'::uuid[]) loop
+    if exists (select 1 from auth.users where id = u) then
+      perform public.wager_credit(u, p_amount, 'admin', left(coalesce(p_note, ''), 200), null);
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end $$;
+
+-- ADMIN: pagar el bono de predicciones de una partida terminada. p_rows = [{"user": uuid, "pts": n}, ...] con los puntos
+-- que calculo la pagina. Paga pts x pred_ptas a cada uno, una sola vez por partida. Devuelve a cuantos pago.
+create or replace function public.wager_admin_pay_predictions(p_match text, p_rows jsonb) returns int
+language plpgsql security definer set search_path = public as $$
+declare cfg public.wager_config; r jsonb; pts int; v uuid; n int := 0;
+begin
+  if not public.wager_is_admin() then raise exception 'admin'; end if;
+  select * into cfg from public.wager_config where id = 1;
+  if not cfg.pred_enabled then raise exception 'pred_off'; end if;
+  begin
+    insert into public.wager_pred_paid (match_id) values (p_match);
+  exception when unique_violation then return 0;
+  end;
+  if cfg.pred_ptas > 0 then
+    for r in select value from jsonb_array_elements(coalesce(p_rows, '[]'::jsonb)) loop
+      pts := (r ->> 'pts')::int; v := (r ->> 'user')::uuid;
+      if pts between 1 and 50 and exists (select 1 from auth.users where id = v) then
+        begin
+          perform public.wager_credit(v, pts * cfg.pred_ptas, 'prediction', 'Prediction ' || pts || ' pts', p_match);
+          n := n + 1;
+        exception when unique_violation then null;
+        end;
+      end if;
+    end loop;
+  end if;
+  update public.wager_pred_paid set players = n where match_id = p_match;
+  return n;
+end $$;
+
+-- A las cuentas que ya existian se les da la bienvenida ahora (una sola vez cada una).
+do $$
+declare r record;
+begin
+  for r in select user_id from public.profiles loop
+    perform public.wager_give_welcome(r.user_id);
+  end loop;
+end $$;
+
 -- Las funciones solo las puede llamar quien este logueado.
 revoke all on function public.wager_claim_daily(), public.wager_place_bet(text, text, int), public.wager_buy(text),
   public.wager_admin_upsert_market(text, text, text, numeric, numeric, timestamptz),
@@ -239,3 +358,8 @@ on conflict (id) do nothing;
 
 -- Por ahora la tienda tiene solo el rol de Discord y el VIP de Twitch: los badges quedan ocultos (se pueden reactivar con active = true).
 update public.shop_items set active = false where kind = 'badge';
+
+-- Funciones nuevas: las de admin las llama quien este logueado (y adentro se verifica que sea el admin); las internas, nadie.
+revoke all on function public.wager_admin_grant(uuid[], int, text), public.wager_admin_pay_predictions(text, jsonb) from public, anon;
+grant execute on function public.wager_admin_grant(uuid[], int, text), public.wager_admin_pay_predictions(text, jsonb) to authenticated;
+revoke all on function public.wager_credit(uuid, int, text, text, text), public.wager_give_welcome(uuid), public.wager_profile_welcome() from public, anon, authenticated;

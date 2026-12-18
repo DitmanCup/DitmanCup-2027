@@ -1978,6 +1978,15 @@ body[data-tab="simulations"] main { max-width: min(1880px, 100%); }
 .wg-admin { display: flex; flex-direction: column; gap: .8rem; }
 .wg-adminrow { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
 .wg-h { margin: 1rem 0 0; font-family: var(--font-title); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; color: var(--text-muted); }
+.wg-grant { display: flex; flex-direction: column; gap: .8rem; max-width: 40rem; }
+.wg-in { font-family: var(--font-safe); font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .5rem .7rem; min-width: 0; }
+.wg-in:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.wg-in-amt { width: 8.5rem; }
+.wg-grant-list { max-height: 15rem; overflow: auto; border: 1px solid var(--border); background: var(--surface); border-radius: 4px; padding: .3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .1rem .6rem; }
+.wg-grant-row { display: flex; align-items: center; gap: .5rem; padding: .3rem .4rem; cursor: pointer; border-radius: 3px; font-family: var(--font-safe); font-size: .92rem; }
+.wg-grant-row:hover { background: var(--surface-alt); }
+.wg-grant-row[hidden] { display: none; }
+.wg-grant-row input { accent-color: var(--gold); }
 .wg-hud { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem .25rem .45rem; background: rgba(9, 8, 6, .9); border: 1px solid var(--frame); border-radius: 2px; color: var(--text); cursor: pointer; }
 .wg-hud[hidden] { display: none; }
 .wg-hud:hover { border-color: var(--gold); }
