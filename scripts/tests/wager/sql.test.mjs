@@ -10,6 +10,7 @@ await db.exec(`
  create schema auth;
  create table auth.users (id uuid primary key);
  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.sub', true), '')::uuid $$;
+ create function auth.role() returns text language sql stable as $$ select nullif(current_setting('request.role', true), '') $$;
  insert into auth.users values ('${ADMIN}'), ('${U1}'), ('${U2}'), ('${U3}');
 `);
 // Estado previo: U1 y U2 ya tenian perfil (cuentas existentes) y U1 tambien billetera con saldo

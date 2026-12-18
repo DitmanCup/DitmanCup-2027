@@ -13,7 +13,8 @@ const qt = {}; NAMES.forEach((n, i) => { qt[n] = M0.parseRaceTime(M0.SIM_RUNNER_
 const M = loadModel(qt);
 const db = new PGlite();
 await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users (id uuid primary key);
- create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.sub', true), '')::uuid $$;`);
+ create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.sub', true), '')::uuid $$;
+ create function auth.role() returns text language sql stable as $$ select nullif(current_setting('request.role', true), '') $$;`);
 const NU = 92, users = Array.from({ length: NU }, (_, i) => uid(i + 1));
 await db.exec(`insert into auth.users values ('${ADMIN}')` + users.map(u => `,('${u}')`).join(''));
 await db.exec(fs.readFileSync(R + 'predictions.sql', 'utf8'));

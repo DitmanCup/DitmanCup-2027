@@ -1,0 +1,37 @@
+name: Merchant's Wager (publicar, cerrar y pagar)
+
+# Publica las cuotas de las partidas, las cierra con el resultado de la hoja y paga el bono de predicciones,
+# sin depender de que el admin tenga la pagina abierta. Sin el secreto SUPABASE_SERVICE_KEY no hace nada.
+#
+# Para activarlo (una sola vez):
+#  1. En Supabase: Project Settings > API > "service_role" (o la clave secreta). Copiala.
+#  2. En GitHub: Settings > Secrets and variables > Actions > New repository secret
+#     Nombre: SUPABASE_SERVICE_KEY   Valor: esa clave.   (Nunca la pegues en un chat, en el codigo ni en la pagina.)
+#  3. Corre supabase/wager.sql de nuevo en el SQL Editor (hace que esa clave pueda publicar y cerrar partidas).
+# GitHub no garantiza la hora exacta: cada 5 minutos es lo mas rapido que permite y a veces se demora.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wager-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sincronizar el Wager
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/wager-sync.js

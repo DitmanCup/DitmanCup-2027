@@ -80,7 +80,8 @@ alter table public.shop_items     enable row level security;
 alter table public.shop_purchases enable row level security;
 
 create or replace function public.wager_is_admin() returns boolean
-language sql stable as $$ select auth.uid() = '27e68739-f0d9-414e-a63f-f58ed15538d6'::uuid $$;
+-- Admin = tu cuenta, o el proceso automatico de GitHub Actions (clave de servicio de Supabase, rol 'service_role': nunca llega a un navegador).
+language sql stable as $$ select coalesce(auth.role(), '') = 'service_role' or auth.uid() = '27e68739-f0d9-414e-a63f-f58ed15538d6'::uuid $$;
 
 -- Lectura: configuracion, saldos (ranking), partidas y tienda son publicas. Nadie escribe directo.
 drop policy if exists wager_config_read   on public.wager_config;
@@ -495,3 +496,13 @@ end $$;
 
 revoke all on function public.wager_admin_upsert_tour(text, text, jsonb, timestamptz) from public, anon;
 grant execute on function public.wager_admin_upsert_tour(text, text, jsonb, timestamptz) to authenticated;
+
+-- El proceso automatico (service_role) puede llamar a las funciones que publican y cierran partidas y pagan predicciones.
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.wager_admin_upsert_market(text, text, text, numeric, numeric, timestamptz),
+      public.wager_admin_settle(text, text),
+      public.wager_admin_upsert_prop(text, text, text, numeric, text, text, text, numeric, numeric, timestamptz),
+      public.wager_admin_pay_predictions(text, jsonb) to service_role;
+  end if;
+end $$;
