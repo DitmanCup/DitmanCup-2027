@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-18T10:35:50.512Z",
+  "updatedAt": "2026-12-18T12:16:57.491Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "qnvesZ-4mUE",
+      "title": "[3] Sampe Bisa Speedrun | Stellar Blade Indonesia",
+      "viewers": 12,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
