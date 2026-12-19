@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:28:05.038Z",
+  "updatedAt": "2026-12-19T17:09:50.684Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,12 +45,15 @@
       "live": true,
       "videoId": "UsbZ2e-0rNM",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 22,
+      "viewers": 80,
       "embed": true
     },
     "JokerUY": {
-      "live": false,
-      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
+      "live": true,
+      "videoId": "eC71Ibel88U",
+      "title": "RE4 SPEEDRUN WORLD CUP PRACTICE",
+      "viewers": 7,
+      "embed": true
     },
     "ryllmen": {
       "live": false,
