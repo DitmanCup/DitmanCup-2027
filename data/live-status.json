@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T00:21:52.777Z",
+  "updatedAt": "2026-12-21T05:25:22.143Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,8 +50,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "uj2WnAA1wQs",
+      "title": "SPEEDRUN NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
