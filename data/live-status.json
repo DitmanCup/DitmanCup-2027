@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-22T07:03:17.641Z",
+  "updatedAt": "2026-12-22T08:03:49.209Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "XbeW2MgN08Q",
+      "title": "[5] Awas Masuk Angin | Stellar Blade Indonesia",
+      "viewers": 12,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
