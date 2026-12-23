@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-23T10:24:54.954Z",
+  "updatedAt": "2026-12-23T12:46:12.169Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "wtda0zWO7n8",
+      "title": "Ready Liburan? | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 105,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
