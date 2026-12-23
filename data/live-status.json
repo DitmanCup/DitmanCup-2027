@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:46:12.169Z",
+  "updatedAt": "2026-12-23T13:16:54.790Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "wtda0zWO7n8",
       "title": "Ready Liburan? | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 105,
+      "viewers": 249,
       "embed": true
     },
     "nyr9468": {
@@ -45,16 +45,22 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "DI1uzFZ8Q2g",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 30,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "XhIwSuKRrxE",
+      "title": "SPEEDRUN NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
