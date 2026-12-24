@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-24T11:01:57.019Z",
+  "updatedAt": "2026-12-24T12:43:20.215Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "NMrH-0W6pKk",
+      "title": "Terima Kasih 40.000 Subs | Subathon",
+      "viewers": 60,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
