@@ -337,6 +337,7 @@ const I18N = {
     'qual.time': 'Clasificatoria',
     'qual.pb': 'PB histórico',
     'qual.date': 'Fecha',
+    'qual.video': 'Video',
     'qual.zone.auto': 'Clasifican directo',
     'qual.zone.group': 'Grupo {n}',
     'qual.zone.out': 'Fuera',
@@ -839,6 +840,7 @@ const I18N = {
     'qual.time': 'Qualifier time',
     'qual.pb': 'All-time PB',
     'qual.date': 'Date',
+    'qual.video': 'Video',
     'qual.zone.auto': 'Auto-qualify',
     'qual.zone.group': 'Group {n}',
     'qual.zone.out': 'Eliminated',
@@ -1340,6 +1342,7 @@ const I18N = {
     'qual.time': 'Waktu kualifikasi',
     'qual.pb': 'PB sepanjang masa',
     'qual.date': 'Tanggal',
+    'qual.video': 'Video',
     'qual.zone.auto': 'Lolos otomatis',
     'qual.zone.group': 'Grup {n}',
     'qual.zone.out': 'Tersingkir',
@@ -1843,6 +1846,7 @@ const I18N = {
     'qual.time': '予選タイム',
     'qual.pb': '自己ベスト',
     'qual.date': '日付',
+    'qual.video': '動画',
     'qual.zone.auto': '自動通過',
     'qual.zone.group': 'グループ{n}',
     'qual.zone.out': '敗退',
@@ -2349,6 +2353,7 @@ const I18N = {
     'qual.time': 'Classificatória',
     'qual.pb': 'PB histórico',
     'qual.date': 'Data',
+    'qual.video': 'Vídeo',
     'qual.zone.auto': 'Classificação direta',
     'qual.zone.group': 'Grupo {n}',
     'qual.zone.out': 'Eliminados',
@@ -3346,6 +3351,7 @@ async function loadStandings() {
     const rows = await fetchCSV(SHEET_URLS.standings + '&_=' + Date.now());
     const sig = JSON.stringify(rows);
     qualCheckedAt = new Date();
+    loadQualLinks(rows);
     if (sig === qualSig) return renderQualifiers();   // sin cambios: no redibujar el resto
     qualSig = sig;
     lastStandingsRows = rows;
@@ -3359,7 +3365,31 @@ async function loadStandings() {
 }
 
 // ======= CLASIFICATORIAS / QUALIFIERS (tabla en vivo, pestaña con dirección propia /qualifiers/) =======
-let qualSig = '', qualCheckedAt = null;
+let qualSig = '', qualCheckedAt = null, qualLinks = {};
+const QUAL_LINKS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/htmlview/sheet?headers=true&gid=1240403995`;
+// Solo se aceptan videos de YouTube o Twitch (Google envuelve cada link en google.com/url?q=...)
+function qualVideoUrl(href) {
+  try {
+    let u = new URL(href, 'https://docs.google.com');
+    if (/(^|\.)google\.com$/.test(u.hostname) && u.pathname === '/url') u = new URL(u.searchParams.get('q'));
+    return u.protocol === 'https:' && /^(www\.|m\.)?(youtube\.com|youtu\.be|twitch\.tv)$/.test(u.hostname) ? u.href : '';
+  } catch (e) { return ''; }
+}
+async function loadQualLinks(rows) {
+  try {
+    const res = await fetch(QUAL_LINKS_URL + '&_=' + Date.now());
+    if (!res.ok) return;
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const names = new Set(rows.map(r => pickVal(r, ['Runner', 'Corredor']).toLowerCase()).filter(Boolean));
+    const links = {};
+    doc.querySelectorAll('tr').forEach(tr => {
+      const name = Array.from(tr.cells).map(c => c.textContent.trim().toLowerCase()).find(x => names.has(x));
+      const url = name && Array.from(tr.querySelectorAll('a[href]')).map(a => qualVideoUrl(a.getAttribute('href'))).find(Boolean);
+      if (url) links[name] = url;
+    });
+    if (JSON.stringify(links) !== JSON.stringify(qualLinks)) { qualLinks = links; renderQualifiers(); }
+  } catch (err) { console.warn('No se pudieron leer los links de las clasificatorias:', err); }
+}
 const QUAL_REFRESH_MS = 60000;
 // La hoja marca la zona solo en la primera fila de cada bloque (Autoqualify, Group 1..3, Eliminated)
 function qualZoneLabel(z) {
@@ -3384,15 +3414,18 @@ function renderQualifiers() {
     const z = zones[i];
     if (z && z !== shown) {
       shown = z;
-      body += `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="5">${esc(qualZoneLabel(z))}</th></tr>`;
+      body += `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="6">${esc(qualZoneLabel(z))}</th></tr>`;
     }
-    body += `<tr><td class="qual-rank">${i + 1}</td><td class="qual-name">${nameWithFlag(name)}</td>` +
-      `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td></tr>`;
+    const url = qualLinks[name.toLowerCase()];
+    const video = url ? `<a class="qual-video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('qual.video'))}</a>` : '';
+    const rank = i < 3 ? `<svg class="qual-cup" viewBox="0 0 24 24" role="img" aria-label="${i + 1}"><path d="M6 2h12v2h4v3c0 3-2 5-4.6 5.3A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1a6 6 0 0 1-4.400-3.600C4 12 2 10 2 7V4h4V2Zm0 4H4v1c0 1.500.8 2.800 2 3.400V6Zm12 0v4.400c1.200-.6 2-1.900 2-3.400V6h-2Z"/></svg>` : String(i + 1);
+    body += `<tr class="${i < 3 ? 'qual-top' + (i + 1) : ''}"><td class="qual-rank">${rank}</td><td class="qual-name">${flagSpan(flagFor(name))} <span class="qual-nm">${esc(name)}</span></td>` +
+      `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td><td class="qual-vod">${video}</td></tr>`;
   });
   if (!count) { host.innerHTML = `<p class="loading-msg">${esc(t('qual.empty'))}</p>`; return; }
   const when = qualCheckedAt ? qualCheckedAt.toLocaleTimeString(document.documentElement.lang || 'en', { hour: '2-digit', minute: '2-digit' }) : '';
   host.innerHTML = `<p class="qual-meta"><span>${esc(t('qual.count', { n: count }))}</span>${when ? `<span>${esc(t('qual.updated', { time: when }))}</span>` : ''}</p>
-    <div class="qual-scroll"><table class="qual-table"><thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    <div class="qual-scroll"><table class="qual-table"><thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 document.addEventListener('DOMContentLoaded', () => {
   setInterval(() => { if (!document.hidden && !isMock()) loadStandings(); }, QUAL_REFRESH_MS);

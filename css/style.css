@@ -2241,3 +2241,24 @@ html[lang="ja"] #fact-runners::after { content: '人'; font-size: .5em; margin-l
 .qual-zone.is-auto th { border-left-color: #d9a520; }
 .qual-zone.is-out th { border-left-color: #c3161c; }
 @media (max-width: 620px) { .qual-pb, .qual-date { display: none; } .qual-table th, .qual-table td { padding: .5rem; } }
+
+/* Clasificatorias: fondo propio, nombres mas grandes y podio */
+body[data-tab="qualifiers"] {
+  background-image:
+    linear-gradient(rgba(10, 9, 8, 0.66), rgba(10, 9, 8, 0.88)),
+    url('../assets/fondo-qualifiers.jpg');
+}
+.qual-scroll, .qual-meta { max-width: 940px; }
+.qual-scroll { background: rgba(14, 12, 10, .9); }
+.qual-nm { font-size: 1.55rem; vertical-align: middle; }
+.qual-name .fi { font-size: 1.15rem; margin-right: .35rem; vertical-align: middle; }
+.qual-cup { width: 1.5rem; height: 1.5rem; fill: currentColor; vertical-align: middle; }
+.qual-top1 { --medal: #f2c14e; --medal-hi: #fff0b0; }
+.qual-top2 { --medal: #b9c2cc; --medal-hi: #ffffff; }
+.qual-top3 { --medal: #cd7f45; --medal-hi: #f4bd8c; }
+.qual-table tr[class^="qual-top"] td { background: linear-gradient(0deg, color-mix(in srgb, var(--medal) 9%, transparent), color-mix(in srgb, var(--medal) 9%, transparent)); }
+.qual-table tr[class^="qual-top"] .qual-rank { color: var(--medal); box-shadow: inset 4px 0 0 var(--medal); }
+.qual-table tr[class^="qual-top"] .qual-nm { background: linear-gradient(180deg, var(--medal-hi), var(--medal) 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.qual-video { display: inline-block; padding: .15rem .7rem; border: 1px solid var(--text-muted); color: var(--text); text-decoration: none; font-size: 1rem; }
+.qual-video:hover, .qual-video:focus-visible { border-color: #f2c14e; color: #f2c14e; }
+@media (max-width: 620px) { .qual-nm { font-size: 1.3rem; } .qual-video { padding: .1rem .4rem; font-size: .9rem; } }
