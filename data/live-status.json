@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:24:50.029Z",
+  "updatedAt": "2026-12-26T12:45:44.007Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "sVCJEq-zLAk",
+      "title": "IRC VS Vall | Speedrun NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
