@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T05:41:08.858Z",
+  "updatedAt": "2026-12-26T06:41:44.535Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -46,11 +46,8 @@
       "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
     },
     "JokerUY": {
-      "live": true,
-      "videoId": "HrtvJWwY4Co",
-      "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS |",
-      "viewers": 8,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
       "live": true,
