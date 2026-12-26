@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T05:00:44.745Z",
+  "updatedAt": "2026-12-26T05:41:08.858Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -49,12 +49,15 @@
       "live": true,
       "videoId": "HrtvJWwY4Co",
       "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS |",
-      "viewers": 0,
+      "viewers": 8,
       "embed": true
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "LEPNDGqr56k",
+      "title": "Kualifikasi Ditman Cup | Speedrun NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
