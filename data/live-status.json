@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:16:07.198Z",
+  "updatedAt": "2026-12-26T14:37:03.218Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,7 +17,7 @@
       "live": true,
       "videoId": "YlrAM1nT5QQ",
       "title": "TURNAMENT Resident Evil 4 IRC NG PRO Lower 4 || Day 15",
-      "viewers": 0,
+      "viewers": 10,
       "embed": true
     },
     "NETJU": {
@@ -45,8 +45,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "OKvGd_kQhjM",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 15,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
