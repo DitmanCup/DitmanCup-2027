@@ -3370,17 +3370,23 @@ function qualZoneLabel(z) {
 function renderQualifiers() {
   const host = document.getElementById('qual-container');
   if (!host || !lastStandingsRows) return;
-  let zone = '', shown = '', count = 0, body = '';
-  lastStandingsRows.forEach(r => {
-    if (r._zone) zone = r._zone;
-    const name = pickVal(r, ['Runner', 'Corredor']), time = pickVal(r, ['Qualifiers PB']);
-    if (!name || !time) return;
-    count++;
-    if (zone && zone !== shown) {
-      shown = zone;
-      body += `<tr class="qual-zone ${/^elim/i.test(zone) ? 'is-out' : /^auto/i.test(zone) ? 'is-auto' : ''}"><th colspan="5">${esc(qualZoneLabel(zone))}</th></tr>`;
+  // El orden lo decide el TIEMPO (no la fila de la hoja): asi un PB nuevo sube solo. En empate manda el orden de la hoja.
+  // Las zonas (Autoqualify, Group 1...) van por posicion, tal como estan marcadas en la hoja.
+  let zone = '', shown = '';
+  const zones = lastStandingsRows.map(r => (zone = r._zone || zone));
+  const list = lastStandingsRows
+    .map(r => ({ r, name: pickVal(r, ['Runner', 'Corredor']), time: pickVal(r, ['Qualifiers PB']) }))
+    .filter(x => x.name && x.time)
+    .sort((x, y) => (parseRaceTime(x.time) ?? Infinity) - (parseRaceTime(y.time) ?? Infinity));
+  const count = list.length;
+  let body = '';
+  list.forEach(({ r, name, time }, i) => {
+    const z = zones[i];
+    if (z && z !== shown) {
+      shown = z;
+      body += `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="5">${esc(qualZoneLabel(z))}</th></tr>`;
     }
-    body += `<tr><td class="qual-rank">${esc(pickVal(r, ['Rank']) || String(count))}</td><td class="qual-name">${nameWithFlag(name)}</td>` +
+    body += `<tr><td class="qual-rank">${i + 1}</td><td class="qual-name">${nameWithFlag(name)}</td>` +
       `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td></tr>`;
   });
   if (!count) { host.innerHTML = `<p class="loading-msg">${esc(t('qual.empty'))}</p>`; return; }
