@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T18:09:45.191Z",
+  "updatedAt": "2026-12-26T18:19:53.300Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,12 +45,15 @@
       "live": true,
       "videoId": "OKvGd_kQhjM",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 96,
+      "viewers": 112,
       "embed": true
     },
     "JokerUY": {
-      "live": false,
-      "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
+      "live": true,
+      "videoId": "kwd9faW_sE4",
+      "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS | Ahora hay chat en YOUTUBE tambien!",
+      "viewers": 4,
+      "embed": true
     },
     "ryllmen": {
       "live": false,
