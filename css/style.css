@@ -2227,3 +2227,17 @@ html[lang="ja"] #fact-runners::after { content: '人'; font-size: .5em; margin-l
   .saves-box .saves-person li { gap: .6rem; padding: .5rem .6rem; font-size: 1rem; }
   .saves-box .saves-person li .saves-small { font-size: .95rem; padding: .4rem .65rem; }
 }
+
+/* ===== Clasificatorias ===== */
+.qual-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; justify-content: space-between; max-width: 860px; margin: 0 auto .6rem; color: var(--text-dim); font-family: var(--font-title); }
+.qual-scroll { max-width: 860px; margin: 0 auto; overflow-x: auto; background: var(--surface); border: 1px solid var(--surface-alt); }
+.qual-table { width: 100%; border-collapse: collapse; font-family: var(--font-title); font-size: 1.15rem; }
+.qual-table th, .qual-table td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--surface-alt); white-space: nowrap; }
+.qual-table thead th { color: var(--text-muted); font-weight: 400; font-size: .95rem; }
+.qual-rank { width: 3rem; color: var(--text-dim); }
+.qual-time { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.qual-pb, .qual-date { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.qual-zone th { background: var(--surface-alt); font-weight: 400; letter-spacing: .06em; border-left: 4px solid var(--text-muted); }
+.qual-zone.is-auto th { border-left-color: #d9a520; }
+.qual-zone.is-out th { border-left-color: #c3161c; }
+@media (max-width: 620px) { .qual-pb, .qual-date { display: none; } .qual-table th, .qual-table td { padding: .5rem; } }

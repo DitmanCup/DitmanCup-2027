@@ -39,6 +39,7 @@ const SHEET_URLS = {
 // Valor: código ISO de 2 letras ("AR", "UY", "US", "JP"...) o directamente un emoji.
 // Clave: nombre del corredor en minúsculas. / Key: runner name, lowercased.
 const RUNNER_FLAGS = {
+  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US',
   jokeruy: 'UY',
   sawken: 'AR',
   pochoide: 'AR',
@@ -327,6 +328,20 @@ const I18N = {
     'nav.comunidad': 'Comunidad',
     'intro.t1': 'Calendario',
     'nav.grupos': 'Grupos',
+    'nav.qualifiers': 'Clasificatorias',
+    'qual.title': 'Clasificatorias',
+    'qual.intro': 'Del 26 de diciembre al 15 de enero. La tabla se actualiza sola a medida que se cargan los tiempos.',
+    'qual.loading': 'Cargando la tabla…',
+    'qual.empty': 'Todavía no hay tiempos cargados.',
+    'qual.runner': 'Corredor',
+    'qual.time': 'Clasificatoria',
+    'qual.pb': 'PB histórico',
+    'qual.date': 'Fecha',
+    'qual.zone.auto': 'Clasifican directo',
+    'qual.zone.group': 'Grupo {n}',
+    'qual.zone.out': 'Fuera',
+    'qual.count': '{n} corredores con tiempo',
+    'qual.updated': 'Actualizado {time}',
     'nav.brackets': 'Brackets',
     'nav.simulations': 'Simulaciones',
     'nav.champions': 'Historia',
@@ -815,6 +830,20 @@ const I18N = {
     'nav.comunidad': 'Community',
     'intro.t1': 'Schedule',
     'nav.grupos': 'Groups',
+    'nav.qualifiers': 'Qualifiers',
+    'qual.title': 'Qualifiers',
+    'qual.intro': 'From December 26 to January 15. The table updates by itself as times are submitted.',
+    'qual.loading': 'Loading the table…',
+    'qual.empty': 'No times submitted yet.',
+    'qual.runner': 'Runner',
+    'qual.time': 'Qualifier time',
+    'qual.pb': 'All-time PB',
+    'qual.date': 'Date',
+    'qual.zone.auto': 'Auto-qualify',
+    'qual.zone.group': 'Group {n}',
+    'qual.zone.out': 'Eliminated',
+    'qual.count': '{n} runners with a time',
+    'qual.updated': 'Updated {time}',
     'nav.brackets': 'Bracket',
     'nav.simulations': 'Simulations',
     'nav.champions': 'History',
@@ -1302,6 +1331,20 @@ const I18N = {
     'nav.torneo': 'Turnamen',
     'intro.t1': 'Jadwal',
     'nav.grupos': 'Grup',
+    'nav.qualifiers': 'Kualifikasi',
+    'qual.title': 'Kualifikasi',
+    'qual.intro': 'Dari 26 Desember sampai 15 Januari. Tabel diperbarui otomatis saat waktu dikirim.',
+    'qual.loading': 'Memuat tabel…',
+    'qual.empty': 'Belum ada waktu yang dikirim.',
+    'qual.runner': 'Runner',
+    'qual.time': 'Waktu kualifikasi',
+    'qual.pb': 'PB sepanjang masa',
+    'qual.date': 'Tanggal',
+    'qual.zone.auto': 'Lolos otomatis',
+    'qual.zone.group': 'Grup {n}',
+    'qual.zone.out': 'Tersingkir',
+    'qual.count': '{n} runner sudah punya waktu',
+    'qual.updated': 'Diperbarui {time}',
     'nav.brackets': 'Bagan',
     'nav.simulations': 'Simulasi',
     'nav.champions': 'Riwayat',
@@ -1791,6 +1834,20 @@ const I18N = {
     'nav.torneo': '大会情報',
     'intro.t1': 'スケジュール',
     'nav.grupos': 'グループ',
+    'nav.qualifiers': '予選',
+    'qual.title': '予選',
+    'qual.intro': '12月26日から1月15日まで。タイムが提出されると表は自動で更新されます。',
+    'qual.loading': '読み込み中…',
+    'qual.empty': 'まだタイムがありません。',
+    'qual.runner': '走者',
+    'qual.time': '予選タイム',
+    'qual.pb': '自己ベスト',
+    'qual.date': '日付',
+    'qual.zone.auto': '自動通過',
+    'qual.zone.group': 'グループ{n}',
+    'qual.zone.out': '敗退',
+    'qual.count': 'タイムのある走者: {n}人',
+    'qual.updated': '更新 {time}',
     'nav.brackets': '対戦表',
     'nav.simulations': 'シミュレーション',
     'nav.champions': '歴代大会',
@@ -2283,6 +2340,20 @@ const I18N = {
     'nav.comunidad': 'Comunidade',
     'intro.t1': 'Calendário',
     'nav.grupos': 'Grupos',
+    'nav.qualifiers': 'Classificatórias',
+    'qual.title': 'Classificatórias',
+    'qual.intro': 'De 26 de dezembro a 15 de janeiro. A tabela se atualiza sozinha conforme os tempos são enviados.',
+    'qual.loading': 'Carregando a tabela…',
+    'qual.empty': 'Ainda não há tempos enviados.',
+    'qual.runner': 'Corredor',
+    'qual.time': 'Classificatória',
+    'qual.pb': 'PB histórico',
+    'qual.date': 'Data',
+    'qual.zone.auto': 'Classificação direta',
+    'qual.zone.group': 'Grupo {n}',
+    'qual.zone.out': 'Eliminados',
+    'qual.count': '{n} corredores com tempo',
+    'qual.updated': 'Atualizado {time}',
     'nav.brackets': 'Chaves',
     'nav.simulations': 'Simulações',
     'nav.champions': 'História',
@@ -2816,6 +2887,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBracket();
   renderChampions();
   renderClips();
+  renderQualifiers();
   renderLive();
   initSimulator();
 });
@@ -2871,6 +2943,7 @@ function applyLang(lang) {
   renderVisits();
   renderChampions();
   renderClips();
+  renderQualifiers();
   renderLive();
   renderPredictions();
   renderWager();
@@ -3269,15 +3342,56 @@ async function loadStandings() {
   }
   if (!SHEET_URLS.standings) return;
   try {
-    const rows = await fetchCSV(SHEET_URLS.standings);
+    // parametro extra para que Google no devuelva una copia vieja
+    const rows = await fetchCSV(SHEET_URLS.standings + '&_=' + Date.now());
+    const sig = JSON.stringify(rows);
+    qualCheckedAt = new Date();
+    if (sig === qualSig) return renderQualifiers();   // sin cambios: no redibujar el resto
+    qualSig = sig;
     lastStandingsRows = rows;
     indexFlags(rows);
     renderBracket();
     renderPredictions();
+    renderQualifiers();
   } catch (err) {
     console.error('Error cargando clasificación:', err);
   }
 }
+
+// ======= CLASIFICATORIAS / QUALIFIERS (tabla en vivo, pestaña con dirección propia /qualifiers/) =======
+let qualSig = '', qualCheckedAt = null;
+const QUAL_REFRESH_MS = 60000;
+// La hoja marca la zona solo en la primera fila de cada bloque (Autoqualify, Group 1..3, Eliminated)
+function qualZoneLabel(z) {
+  const g = /^group\s*(\d+)/i.exec(z);
+  if (g) return t('qual.zone.group', { n: g[1] });
+  return /^auto/i.test(z) ? t('qual.zone.auto') : /^elim/i.test(z) ? t('qual.zone.out') : z;
+}
+function renderQualifiers() {
+  const host = document.getElementById('qual-container');
+  if (!host || !lastStandingsRows) return;
+  let zone = '', shown = '', count = 0, body = '';
+  lastStandingsRows.forEach(r => {
+    if (r._zone) zone = r._zone;
+    const name = pickVal(r, ['Runner', 'Corredor']), time = pickVal(r, ['Qualifiers PB']);
+    if (!name || !time) return;
+    count++;
+    if (zone && zone !== shown) {
+      shown = zone;
+      body += `<tr class="qual-zone ${/^elim/i.test(zone) ? 'is-out' : /^auto/i.test(zone) ? 'is-auto' : ''}"><th colspan="5">${esc(qualZoneLabel(zone))}</th></tr>`;
+    }
+    body += `<tr><td class="qual-rank">${esc(pickVal(r, ['Rank']) || String(count))}</td><td class="qual-name">${nameWithFlag(name)}</td>` +
+      `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td></tr>`;
+  });
+  if (!count) { host.innerHTML = `<p class="loading-msg">${esc(t('qual.empty'))}</p>`; return; }
+  const when = qualCheckedAt ? qualCheckedAt.toLocaleTimeString(document.documentElement.lang || 'en', { hour: '2-digit', minute: '2-digit' }) : '';
+  host.innerHTML = `<p class="qual-meta"><span>${esc(t('qual.count', { n: count }))}</span>${when ? `<span>${esc(t('qual.updated', { time: when }))}</span>` : ''}</p>
+    <div class="qual-scroll"><table class="qual-table"><thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  setInterval(() => { if (!document.hidden && !isMock()) loadStandings(); }, QUAL_REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !isMock() && (!qualCheckedAt || Date.now() - qualCheckedAt > QUAL_REFRESH_MS)) loadStandings(); });
+});
 
 // ======= BRACKET / CUADRO DE ELIMINACIÓN (DOBLE ELIMINACIÓN) =======
 // 16 entrantes: Top 8 directo (sembrados 1-8, por orden de clasificatorias)
@@ -4330,7 +4444,7 @@ function csvToObjects(text) {
   const headers = rows[0].map(h => h.trim());
   return rows.slice(1).map(r => {
     const o = {};
-    headers.forEach((h, i) => { o[h] = (r[i] != null ? r[i] : '').trim(); });
+    headers.forEach((h, i) => { o[h || (i === 0 ? '_zone' : '_' + i)] = (r[i] != null ? r[i] : '').trim(); });
     return o;
   });
 }
