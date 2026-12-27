@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:26:39.740Z",
+  "updatedAt": "2026-12-27T06:58:04.896Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,8 +50,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "qeIW2ksJy1o",
+      "title": "Kualifikasi Ditman Cup | Speedrun NG PRO  RE 4 OG",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
