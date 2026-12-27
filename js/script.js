@@ -4521,27 +4521,28 @@ function simLossBonus(group, margin) {
 const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabezas de serie
 
 const SIM_RUNNER_NAMES = [
-  'JokerUY', 'Sawken', 'Missing', 'seppp', 'Frit', 'Pochoide', 'OtakuXD', 'MattGael',
-  'ChampT', 'MateoUsh27', 'VAL', 'savitrue', 'Zudinn', 'luis_sera', 'caciottafresca', 'Pixiesaki',
-  'aqbil', 'Lu1u', 'JoydurnYup', 'Matiuss', 'novi_fan', 'abdou_mz', 'doradori_dolph', 'Razie',
-  'Nobu_22', 'Gui19', 'Vechman', 'MajorRichy', 'droprecks', 'HannNrY', 'Ryllmen', 'InfamousLoL8',
+  'JokerUY', 'Sawken', 'Pochoide', 'Missing', 'seppp', 'Frit', 'OtakuXD', 'MattGael',
+  'ChampT', 'MateoUsh27', 'savitrue', 'VAL', 'Zudinn', 'luis_sera', 'caciottafresca', 'Matiuss',
+  'Gui19', 'Pixiesaki', 'novi_fan', 'aqbil', 'Lu1u', 'JoydurnYup', 'Razie', 'Nobu_22',
+  'abdou_mz', 'doradori_dolph', 'Vechman', 'MajorRichy', 'droprecks', 'HannNrY', 'Ryllmen', 'InfamousLoL8',
 ];
 // PBs del plantel (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
-// Planilla del organizador, actualizada el 1/12/2026 (en segundos). Si el PB ya estaba cargado con el mismo segundo se conservan sus centesimas
+// Planilla del organizador, actualizada el 27/12/2026 (speedrun.com y hoja de clasificatorias). Si el PB ya estaba cargado con el mismo segundo se conservan sus centesimas
 // (speedrun.com); los demas quedan con ".00" hasta tener las centesimas reales.
 // Los nombres siguen el nombre de speedrun.com cuando existe (Pochoide = SRC 1:22:30.78 menos 28 s del glitch que aun no hizo, y lo juega el torneo; ChampT = MRChampT01, VAL = _VAL_, MajorRichy = richy, InfamousLoL8 = infa).
 const SIM_RUNNER_PBS = [
-  '1:21:04.81', '1:21:24.00', '1:21:48.13', '1:21:48.90', '1:21:57.01', '1:22:02.78',
-  '1:22:14.68', '1:23:13.08', '1:23:26.23', '1:23:28.60', '1:23:34.56', '1:23:34.00',
-  '1:23:37.03', '1:23:55.00', '1:23:58.00', '1:24:12.00', '1:24:21.00', '1:24:24.00',
-  '1:24:26.00', '1:24:34.00', '1:24:40.15', '1:24:59.21', '1:25:02.00', '1:25:08.45',
-  '1:25:09.00', '1:25:19.43', '1:25:31.00', '1:25:42.00', '1:25:42.00', '1:25:45.16',
+  '1:20:49.05', '1:21:18.61', '1:21:48.10', '1:21:48.13', '1:21:48.90', '1:21:57.01',
+  '1:22:02.58', '1:23:13.08', '1:23:26.23', '1:23:28.60', '1:23:34.00', '1:23:34.56',
+  '1:23:37.03', '1:23:55.00', '1:23:58.00', '1:23:58.25', '1:24:09.78', '1:24:12.00',
+  '1:24:17.03', '1:24:21.00', '1:24:24.00', '1:24:26.00', '1:24:26.65', '1:24:27.41',
+  '1:24:59.21', '1:25:02.00', '1:25:17.45', '1:25:42.00', '1:25:42.00', '1:25:45.16',
   '1:25:52.03', '1:25:55.00',
 ];
 
 // Reservas indicadas por el organizador (el 21/11/2026), de menor a mayor PB. Se pueden meter desde el panel "Try yourself" de la pestana
 // Simulations (cambian a un runner del simulador). Formato: [puesto en la leaderboard de speedrun.com (null si no se conoce), nombre, PB, fecha del run (null si no se conoce)]
 const SIM_SUBSTITUTES = [
+  [7, '4rcadan', '1:22:01.13', '2026-06-30'],
   [null, 'arca', '1:21:33.00', null],
   [null, 'derek', '1:22:26.00', null],
   [null, 'nevs', '1:23:07.00', null],
@@ -4555,7 +4556,7 @@ const SIM_SUBSTITUTES = [
   [null, 'orchlon', '1:25:29.00', null],
   [null, 'sachire', '1:25:39.00', null],
   [null, 'slifer', '1:25:55.00', null],
-  [41, 'alvinnn', '1:25:55.63', null],
+  [41, 'alvinnn', '1:25:04.66', '2026-12-27'],
   [null, 'cesar', '1:25:56.00', null],
   [42, 'ferchu', '1:25:58.00', null],
   [48, 'NETJU', '1:25:59.00', null],
@@ -4565,7 +4566,7 @@ const SIM_SUBSTITUTES = [
   [null, 'spartan', '1:26:21.00', null],
   [61, 'Prastry', '1:26:25.00', '2026-06-11'],
   [65, 'GLAISON_GAMES_MOBILE', '1:26:33.00', '2026-05-16'],
-  [52, 'Egg_Cangying', '1:26:35.13', '2026-08-01'],
+  [52, 'Egg_Cangying', '1:25:56.73', '2026-12-14'],
   [53, 'ShulaRune', '1:26:35.40', '2026-08-16'],
   [66, 'IanPriaMisterius', '1:26:39.00', '2026-04-21'],
   [null, 'chacoide', '1:26:39.00', null],
@@ -4575,7 +4576,7 @@ const SIM_SUBSTITUTES = [
   [62, 'Bang_Gori', '1:26:54.16', '2026-09-01'],
   [null, 'Vitor 279 TH', '1:26:57.00', null],
   [64, 'libee', '1:26:57.76', '2026-09-25'],
-  [79, 'NanonSBz', '1:27:00.60', '2026-10-16'],
+  [79, 'NanonSBz', '1:25:39.15', '2026-12-16'],
   [71, 'Ornot_ms', '1:27:03.00', '2026-05-01'],
   [105, 'redshines', '1:27:04.13', '2026-07-09'],
   [null, 'MrMuba', '1:27:06.00', null],
@@ -4591,7 +4592,7 @@ const SIM_SUBSTITUTES = [
   [90, 'oldust_', '1:29:01.86', '2026-08-13'],
   [null, 'ucenoura', '1:29:11.00', null],
   [null, 'Neuroticc_', '1:29:14.86', null],
-  [null, 'BluEve002', '1:29:21.00', null],
+  [null, 'BluEve002', '1:28:15.95', '2026-11-26'],
   [null, 'ezequiel_kazama', '1:29:22.75', null],
   [101, 'Dhannn', '1:29:36.88', '2026-07-21'],
   [null, 'rrangellz', '1:29:53.00', null],
