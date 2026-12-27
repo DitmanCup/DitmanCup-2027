@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:14:34.911Z",
+  "updatedAt": "2026-12-27T17:05:11.211Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "U3MDBlGBvOE",
-      "title": "RESIDENT EVIL 4 MULTIPLAYER",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     }
   },
   "kick": {
