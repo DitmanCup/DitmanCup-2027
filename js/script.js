@@ -39,7 +39,7 @@ const SHEET_URLS = {
 // Valor: código ISO de 2 letras ("AR", "UY", "US", "JP"...) o directamente un emoji.
 // Clave: nombre del corredor en minúsculas. / Key: runner name, lowercased.
 const RUNNER_FLAGS = {
-  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US',
+  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US', 'bigbloo': 'US', 'infa': 'CO',
   jokeruy: 'UY',
   sawken: 'AR',
   pochoide: 'AR',
