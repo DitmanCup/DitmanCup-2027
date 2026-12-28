@@ -265,6 +265,7 @@ const YOUTUBE_LIVE_CHANNELS = [
   { name: 'JokerUY', url: 'https://www.youtube.com/@JokerUY/live', twitch: 'jokeruy' },
   { name: 'ryllmen', url: 'https://www.youtube.com/@ryllmen/live', tiktok: 'ryllmen' },   // Beryl
   { name: 'Muh01', url: 'https://www.youtube.com/channel/UCrQswZp7h84k5CnNXBcPRhw/live' },
+  { name: 'libee', url: 'https://www.youtube.com/@vicky-jnr/live' },
 ];
 
 // Runners que streamean en Kick. Kick no se puede consultar desde el navegador: el estado
