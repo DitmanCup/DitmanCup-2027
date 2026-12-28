@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T07:46:58.713Z",
+  "updatedAt": "2026-12-28T10:08:47.290Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "ZtsNgefPTS4",
-      "title": "Kualifikaai Ditman Cup",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
       "live": false,
