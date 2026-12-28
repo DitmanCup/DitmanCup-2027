@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:14:30.038Z",
+  "updatedAt": "2026-12-28T05:24:40.222Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -52,6 +52,10 @@
     "ryllmen": {
       "live": false,
       "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+    },
+    "Muh01": {
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     }
   },
   "kick": {
