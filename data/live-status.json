@@ -1,13 +1,16 @@
 {
-  "updatedAt": "2026-12-28T10:08:47.290Z",
+  "updatedAt": "2026-12-28T12:40:37.831Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "E5cEShB2BeM",
+      "title": "Inul Emang Dahsyat | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 79,
+      "embed": true
     },
     "nyr9468": {
       "live": false,
