@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:24:40.222Z",
+  "updatedAt": "2026-12-28T05:34:49.676Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -56,6 +56,10 @@
     "Muh01": {
       "live": false,
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+    },
+    "libee": {
+      "live": false,
+      "why": "canon:/channel/UCSVnX53WzmMEfQvkp2ddBDQ"
     }
   },
   "kick": {
