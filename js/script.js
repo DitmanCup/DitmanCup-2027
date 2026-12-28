@@ -264,7 +264,7 @@ const YOUTUBE_LIVE_CHANNELS = [
   { name: 'Orchlon', url: 'https://www.youtube.com/@OrchlonSR/live', twitch: 'orchlon' },   // multistream: su tarjeta es la de Twitch, con boton de YouTube
   { name: 'JokerUY', url: 'https://www.youtube.com/@JokerUY/live', twitch: 'jokeruy' },
   { name: 'ryllmen', url: 'https://www.youtube.com/@ryllmen/live', tiktok: 'ryllmen' },   // Beryl
-  { name: 'Muh01', url: 'https://www.youtube.com/results?search_query=Muh01+resident+evil+4' }, // handle sin confirmar
+  { name: 'Muh01', url: 'https://www.youtube.com/channel/UCrQswZp7h84k5CnNXBcPRhw/live' },
 ];
 
 // Runners que streamean en Kick. Kick no se puede consultar desde el navegador: el estado
