@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:30:29.292Z",
+  "updatedAt": "2026-12-29T14:40:39.147Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "PWEcFKvUYHU",
       "title": "Inul Tiada Duanya | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 409,
+      "viewers": 400,
       "embed": true
     },
     "nyr9468": {
@@ -17,11 +17,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "L__-3LbTddM",
-      "title": "TURNAMENT Resident Evil 4 IRC NG PRO Lower 4 || Day 16",
-      "viewers": 5,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
@@ -48,8 +45,11 @@
       "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
-      "live": false,
-      "why": "canon:/channel/UCu3T_ir3EX_CTcX2I2Ny9Hg"
+      "live": true,
+      "videoId": "Lb-w3bUc-aI",
+      "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
+      "viewers": 3,
+      "embed": true
     },
     "JokerUY": {
       "live": false,
