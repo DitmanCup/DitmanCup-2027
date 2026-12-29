@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T13:19:31.361Z",
+  "updatedAt": "2026-12-29T14:30:29.292Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "PWEcFKvUYHU",
       "title": "Inul Tiada Duanya | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 335,
+      "viewers": 409,
       "embed": true
     },
     "nyr9468": {
@@ -20,7 +20,7 @@
       "live": true,
       "videoId": "L__-3LbTddM",
       "title": "TURNAMENT Resident Evil 4 IRC NG PRO Lower 4 || Day 16",
-      "viewers": 0,
+      "viewers": 5,
       "embed": true
     },
     "NETJU": {
@@ -56,8 +56,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "oYxssVsktQM",
+      "title": "KUALIFIKASI DITMAN CUP",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
