@@ -39,7 +39,7 @@ const SHEET_URLS = {
 // Valor: código ISO de 2 letras ("AR", "UY", "US", "JP"...) o directamente un emoji.
 // Clave: nombre del corredor en minúsculas. / Key: runner name, lowercased.
 const RUNNER_FLAGS = {
-  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US', 'bigbloo': 'US', 'infa': 'CO', 'ydemon': 'PT', 'alan': 'AR', 'gabriel': 'BO',
+  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'm4tiuss_': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US', 'bigbloo': 'US', 'infa': 'CO', 'ydemon': 'PT', 'alan': 'AR', 'gabriel': 'BO',
   jokeruy: 'UY',
   sawken: 'AR',
   pochoide: 'AR',
@@ -243,7 +243,7 @@ const RE4_LIVE_CHANNELS = [
   'abdou_mz', 'novi_fan', 'MineZowski', 'MikeWavRR', 'FrancoBv17', 'chanwii',
   'gabrielsinmarr', 'redshines', 'MrMuba', 'Ninazerotwo', 'Gallardd', 'iiLanceLM', 'nobu_22',
   'Neuroticc_', 'derekt21288', 'yuushi_1234', 'ezequiel_kazama', 'yisuseldragon', 'otakuterere',
-  'luis_sera', 'joydurnyup', 'M4tiuss_', 'orchlon', 'droprecks', 'spicee', 'thecarpenter', 'androschka02', 'vynzsaki', 'yayostrife', 'nanonsbz', 'alantecnologiaymas', 'savitrue',
+  'luis_sera', 'joydurnyup', 'm4tiuss_', 'orchlon', 'droprecks', 'spicee', 'thecarpenter', 'androschka02', 'vynzsaki', 'yayostrife', 'nanonsbz', 'alantecnologiaymas', 'savitrue',
   'bazooka_ttv', 'guidezenove', 'itzcirooo', 'enzorzt_', 'ydemon40',
 ];
 
@@ -4524,7 +4524,7 @@ const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabez
 const SIM_RUNNER_NAMES = [
   'JokerUY', 'Sawken', 'Pochoide', 'Missing', 'seppp', 'Frit', '4rcadan', 'OtakuXD',
   'MattGael', 'ChampT', 'MateoUsh27', 'savitrue', 'VAL', 'Zudinn', 'luis_sera', 'caciottafresca',
-  'Matiuss', 'Gui19', 'Pixiesaki', 'novi_fan', 'aqbil', 'Lu1u', 'JoydurnYup', 'Razie',
+  'M4tiuss_', 'Gui19', 'Pixiesaki', 'novi_fan', 'aqbil', 'Lu1u', 'JoydurnYup', 'Razie',
   'Nobu_22', 'abdou_mz', 'doradori_dolph', 'Vechman', 'MajorRichy', 'droprecks', 'HannNrY', 'InfamousLoL8',
 ];
 // PBs del plantel (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
