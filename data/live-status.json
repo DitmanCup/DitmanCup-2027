@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T06:34:49.355Z",
+  "updatedAt": "2026-12-29T09:16:30.663Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,8 +50,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "F0rpvpTtZLs",
+      "title": "KUALIFIKASI DITMAN CUP",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
