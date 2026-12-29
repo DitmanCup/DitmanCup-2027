@@ -1,15 +1,18 @@
 {
-  "updatedAt": "2026-12-29T14:40:39.147Z",
+  "updatedAt": "2026-12-29T16:11:58.758Z",
   "youtube": {
     "seppp": {
-      "live": false,
-      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
+      "live": true,
+      "videoId": "f8P_UKgg_QU",
+      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
+      "viewers": 5,
+      "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "PWEcFKvUYHU",
       "title": "Inul Tiada Duanya | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 400,
+      "viewers": 373,
       "embed": true
     },
     "nyr9468": {
@@ -48,7 +51,7 @@
       "live": true,
       "videoId": "Lb-w3bUc-aI",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 3,
+      "viewers": 67,
       "embed": true
     },
     "JokerUY": {
