@@ -1,19 +1,16 @@
 {
-  "updatedAt": "2026-12-29T16:11:58.758Z",
+  "updatedAt": "2026-12-29T16:52:35.758Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "f8P_UKgg_QU",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 5,
+      "viewers": 19,
       "embed": true
     },
     "Bang Gori": {
-      "live": true,
-      "videoId": "PWEcFKvUYHU",
-      "title": "Inul Tiada Duanya | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 373,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
       "live": false,
@@ -51,7 +48,7 @@
       "live": true,
       "videoId": "Lb-w3bUc-aI",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 67,
+      "viewers": 90,
       "embed": true
     },
     "JokerUY": {
@@ -59,11 +56,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "oYxssVsktQM",
-      "title": "KUALIFIKASI DITMAN CUP",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
       "live": false,
