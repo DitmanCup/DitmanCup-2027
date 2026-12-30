@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T17:12:16.580Z",
+  "updatedAt": "2026-12-30T18:02:54.188Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -45,7 +45,7 @@
       "live": true,
       "videoId": "mQOiIiG_RMA",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 116,
+      "viewers": 92,
       "embed": true
     },
     "JokerUY": {
@@ -53,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "QbgJTcnPZPg",
+      "title": "Challenge 850 kill",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
