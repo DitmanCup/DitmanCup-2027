@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:09:12.953Z",
+  "updatedAt": "2026-12-30T14:19:22.819Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "fJq_RhGFKRQ",
       "title": "Ada Kabar Baik Dari Kalian? | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 389,
+      "viewers": 395,
       "embed": true
     },
     "nyr9468": {
@@ -20,7 +20,7 @@
       "live": true,
       "videoId": "hBl8BLUq_rk",
       "title": "DITMAN CUP?",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "NETJU": {
@@ -56,8 +56,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "3uivsNcafKc",
+      "title": "KUALIFIKASI DITMAN CUP",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
