@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:35:25.205Z",
+  "updatedAt": "2026-12-30T10:56:21.903Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -58,8 +58,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "libee": {
-      "live": false,
-      "why": "canon:/channel/UCSVnX53WzmMEfQvkp2ddBDQ"
+      "live": true,
+      "videoId": "vCMBoCp-n7E",
+      "title": "ditman cup qualified",
+      "viewers": 0,
+      "embed": true
     }
   },
   "kick": {
