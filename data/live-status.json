@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T15:59:42.859Z",
+  "updatedAt": "2026-12-31T16:20:01.547Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "tcQJ-Ll7ahA",
       "title": "Waspada Di Jalanan, Lagi Rame | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 309,
+      "viewers": 209,
       "embed": true
     },
     "nyr9468": {
@@ -36,8 +36,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+      "live": true,
+      "videoId": "2tpdQ3V-E5c",
+      "title": "Lanjut Challenge Tiktok Catur Jaya Property",
+      "viewers": 0,
+      "embed": true
     },
     "VAL": {
       "live": false,
@@ -51,7 +54,7 @@
       "live": true,
       "videoId": "bXnhguatSu0",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 108,
+      "viewers": 97,
       "embed": true
     },
     "JokerUY": {
