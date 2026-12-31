@@ -765,6 +765,11 @@ const I18N = {
     'sim.standings': 'Posiciones',
     'sim.grpRankingTitle': 'Ranking de grupos',
     'sim.fmtSwiss': 'Fase suiza',
+    'sim.hHint': 'Toca el nombre de un corredor para ver contra quien corrio y los tiempos.',
+    'sim.hRound': 'Ronda {n}',
+    'sim.hWon': 'Gano por',
+    'sim.hLost': 'Perdio por',
+    'sim.hNone': 'Todavia no corrio ninguna carrera.',
     'sim.fmtMix': 'Suiza de 4 rondas',
     'sim.fmtTest2': 'Test 2',
     'sim.thClose': 'Ajustadas',
@@ -1276,6 +1281,11 @@ const I18N = {
     'sim.standings': 'Standings',
     'sim.grpRankingTitle': 'Group stage ranking',
     'sim.fmtSwiss': 'Swiss stage',
+    'sim.hHint': 'Tap a runner\'s name to see who they raced and the times.',
+    'sim.hRound': 'Round {n}',
+    'sim.hWon': 'Won by',
+    'sim.hLost': 'Lost by',
+    'sim.hNone': 'No races yet.',
     'sim.fmtMix': '4-round Swiss',
     'sim.fmtTest2': 'Test 2',
     'sim.thClose': 'Close',
@@ -1665,6 +1675,11 @@ const I18N = {
     'sim.standings': 'Klasemen',
     'sim.grpRankingTitle': 'Peringkat fase grup',
     'sim.fmtSwiss': 'Fase Swiss',
+    'sim.hHint': 'Ketuk nama runner untuk melihat lawan dan waktunya.',
+    'sim.hRound': 'Ronde {n}',
+    'sim.hWon': 'Menang',
+    'sim.hLost': 'Kalah',
+    'sim.hNone': 'Belum ada race.',
     'sim.fmtMix': 'Swiss 4 ronde',
     'sim.fmtTest2': 'Tes 2',
     'sim.thClose': 'Tipis',
@@ -2177,6 +2192,11 @@ const I18N = {
     'sim.standings': '順位表',
     'sim.grpRankingTitle': 'グループステージ総合順位',
     'sim.fmtSwiss': 'スイスステージ',
+    'sim.hHint': '走者の名前をタップすると、対戦相手とタイムが表示されます。',
+    'sim.hRound': '第{n}ラウンド',
+    'sim.hWon': '勝ち',
+    'sim.hLost': '負け',
+    'sim.hNone': 'まだレースはありません。',
     'sim.fmtMix': '4ラウンド制スイス',
     'sim.fmtTest2': 'テスト2',
     'sim.thClose': '惜敗',
@@ -2798,6 +2818,11 @@ const I18N = {
     'sim.standings': 'Classificação',
     'sim.grpRankingTitle': 'Ranking dos grupos',
     'sim.fmtSwiss': 'Fase suíça',
+    'sim.hHint': 'Toque no nome de um corredor para ver contra quem correu e os tempos.',
+    'sim.hRound': 'Rodada {n}',
+    'sim.hWon': 'Venceu por',
+    'sim.hLost': 'Perdeu por',
+    'sim.hNone': 'Ainda não correu nenhuma corrida.',
     'sim.fmtMix': 'Suíça de 4 rodadas',
     'sim.fmtTest2': 'Teste 2',
     'sim.thClose': 'Apertadas',
@@ -4778,6 +4803,7 @@ function simInitRunners() {
     wins: 0,
     raceTimes: [],     // tiempo de cada carrera jugada, para el desempate de las 2 mejores
     luck: [],          // demora de cada ronda: vale igual en los dos formatos
+    games: [],         // contra quien corrio y los tiempos, para el historial
   }));
   simFecha = 0;
   simLastRaces = [];
@@ -4785,11 +4811,11 @@ function simInitRunners() {
   simWB = null;
   // Los mismos 24 en el formato de 3 grupos (comparten "luck"): 9-16 al Grupo 1, 17-24 al 2 y 25-32 al 3
   simGrpRunners = simRunners.slice(8).map((r, i) => ({
-    ...r, opponents: [], history: [], raceTimes: [], wins: 0, points: 0, group: Math.floor(i / SIM_GRP_SIZE) + 1,
+    ...r, opponents: [], history: [], raceTimes: [], games: [], wins: 0, points: 0, group: Math.floor(i / SIM_GRP_SIZE) + 1,
     bestTime: Infinity, lastTime: Infinity, lastMove: null, cohort: null,
   }));
   simGrpLastRaces = [];
-  simMixRunners = simRunners.slice(8).map(r => ({ ...r, opponents: [], history: [], raceTimes: [], wins: 0, close: 0 }));
+  simMixRunners = simRunners.slice(8).map(r => ({ ...r, opponents: [], history: [], raceTimes: [], games: [], wins: 0, close: 0 }));
   simMixLastRaces = [];
 }
 
@@ -4848,6 +4874,44 @@ function simSwissPairs(runners) {
   return [];
 }
 
+// Anota la carrera en el historial de los dos. "tag" es como llegaba cada uno (record o grupo)
+function simLogGame(a, b, timeA, timeB, margin, tagA, tagB) {
+  a.games.push({ rival: b.name, own: timeA, other: timeB, margin, tag: tagA });
+  b.games.push({ rival: a.name, own: timeB, other: timeA, margin, tag: tagB });
+}
+
+// Nombre clickeable: abre el historial del corredor en el formato donde se toco
+function simWho(name, html) { return `<button type="button" class="sim-who" data-runner="${esc(name)}">${html}</button>`; }
+function simShowHistory(format, name) {
+  const lists = { 'sim-fmt-swiss': [simRunners, 'sim.fmtSwiss'], 'sim-fmt-groups': [simGrpRunners, 'sim.fmtGroups'], 'sim-fmt-mix': [simMixRunners, 'sim.fmtMix'] };
+  const [list, key] = lists[format] || [];
+  const r = list && list.find(x => x.name === name), box = document.getElementById('sim-history');
+  if (!r || !box) return;
+  const wins = r.games.filter(g => g.own < g.other).length;
+  document.getElementById('sim-history-name').innerHTML = nameWithFlag(r.name);
+  document.getElementById('sim-history-sub').textContent = `${t(key)} · ${wins}-${r.games.length - wins} · PB ${r.pbLabel}`;
+  document.getElementById('sim-history-list').innerHTML = r.games.length ? r.games.map((g, i) => {
+    const won = g.own < g.other;
+    return `<li class="${won ? 'is-w' : 'is-l'}">
+      <div class="sh-top"><span>${esc(t('sim.hRound', { n: i + 1 }))} (${esc(g.tag)})</span><b>${esc(t(won ? 'sim.hWon' : 'sim.hLost'))} ${esc(simFormatMargin(g.margin))}</b></div>
+      <div class="sh-line"><span>${nameWithFlag(r.name)}</span><span>${simFormatRaceTime(g.own)}</span></div>
+      <div class="sh-line sh-rival"><span>${nameWithFlag(g.rival)}</span><span>${simFormatRaceTime(g.other)}</span></div>
+    </li>`;
+  }).join('') : `<li class="sh-none">${esc(t('sim.hNone'))}</li>`;
+  box.showModal();
+}
+function initSimHistory() {
+  const box = document.getElementById('sim-history');
+  if (!box) return;
+  document.addEventListener('click', e => {
+    const who = e.target.closest('.sim-who');
+    const fmt = who && who.closest('details.sim-fmt');
+    if (fmt) simShowHistory(fmt.id, who.dataset.runner);
+  });
+  // se cierra con la cruz, con Esc o tocando afuera
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('.sh-close')) box.close(); });
+}
+
 function simAdvanceFecha() {
   if (simFecha >= SIM_MAX_FECHAS) return;
   const alive = r => r.wins < SIM_CLINCH && r.history.length - r.wins < SIM_CLINCH;
@@ -4857,6 +4921,7 @@ function simAdvanceFecha() {
     const recA = record(a), recB = record(b);
     a.opponents.push(b.id); b.opponents.push(a.id);
     const { winner, margin, timeA, timeB } = simRace(a, b, simFecha);
+    simLogGame(a, b, timeA, timeB, margin, recA, recB);
     [[a, timeA], [b, timeB]].forEach(([r, time]) => {
       if (r === winner) r.wins++;
       r.history.push(r === winner ? 'W' : 'L');
@@ -4919,6 +4984,7 @@ function simGrpRound(round) {
     for (const [a, b] of simGrpPairs(simGrpRunners.filter(r => r.group === g))) {
       a.opponents.push(b.id); b.opponents.push(a.id);
       const { winner, margin, timeA, timeB } = simRace(a, b, round);
+      simLogGame(a, b, timeA, timeB, margin, `G${g}`, `G${g}`);
       [[a, timeA], [b, timeB]].forEach(([r, time]) => {
         const won = r === winner;
         if (won) { r.wins++; r.points += g === 1 ? 2 : 1; }
@@ -4960,6 +5026,7 @@ function simMixRound(round) {
     const recA = record(a), recB = record(b);
     a.opponents.push(b.id); b.opponents.push(a.id);
     const { winner, margin, timeA, timeB } = simRace(a, b, round);
+    simLogGame(a, b, timeA, timeB, margin, recA, recB);
     [[a, timeA], [b, timeB]].forEach(([r, time]) => {
       if (r === winner) r.wins++;
       else if (margin < SIM_GRP_CLOSE) r.close++;
@@ -5208,8 +5275,8 @@ function simLogTable(races, tagKey, tag, extraKey, extra) {
     return `<tr${next && tag(next) !== tag(r) ? ' class="sim-log-sep"' : ''}>
       <td class="sl-n">${i + 1}</td>
       <td class="sl-g">${tag(r)}</td>
-      <td class="sl-w"><b>${esc(wName)}</b> <span class="sl-time">${simFormatRaceTime(wTime)}</span></td>
-      <td class="sl-l"><b>${esc(lName)}</b> <span class="sl-time">${simFormatRaceTime(lTime)}</span></td>
+      <td class="sl-w">${simWho(wName, `<b>${esc(wName)}</b>`)} <span class="sl-time">${simFormatRaceTime(wTime)}</span></td>
+      <td class="sl-l">${simWho(lName, `<b>${esc(lName)}</b>`)} <span class="sl-time">${simFormatRaceTime(lTime)}</span></td>
       <td class="sl-d">${simFormatMargin(r.margin)}</td>${extra ? `<td class="sl-m">${extra(r, wName, lName)}</td>` : ''}
     </tr>`;
   }).join('');
@@ -5229,7 +5296,7 @@ function simRenderGroups() {
   const row = (r, i, arrow, best) => `
     <tr class="${simFecha === 0 ? '' : qualifiedIds.has(r.id) ? 'sim-row-q' : 'sim-row-e'}">
       <td class="sim-rank">${i + 1}</td>
-      <td>${nameWithFlag(r.name)}${arrow && r.lastMove ? ` <span class="sim-move-${r.lastMove}">${r.lastMove === 'up' ? '▲' : '▼'}</span>` : ''}</td>
+      <td>${simWho(r.name, nameWithFlag(r.name))}${arrow && r.lastMove ? ` <span class="sim-move-${r.lastMove}">${r.lastMove === 'up' ? '▲' : '▼'}</span>` : ''}</td>
       <td class="sim-pb">${esc(r.pbLabel)}</td>
       <td class="sim-pts">${points(r.points)}</td>
       <td class="sim-best">${time(best)}</td>
@@ -5266,7 +5333,7 @@ function simRenderMix() {
   const rows = simMixRank().map((r, i) => `
     <tr class="${simStatusClass(r, qualifiedIds)}">
       <td class="sim-rank">${i + 1}</td>
-      <td>${nameWithFlag(r.name)}</td>
+      <td>${simWho(r.name, nameWithFlag(r.name))}</td>
       <td class="sim-pb">${esc(r.pbLabel)}</td>
       <td class="sim-pts">${r.wins}-${r.history.length - r.wins}</td>
       <td class="sim-pts">${r.close}</td>
@@ -5374,7 +5441,7 @@ function simRenderRanking(qualifiedIds) {
   const rows = simRankStage(simStageRunners()).map((r, i) => `
           <tr class="${simStatusClass(r, qualifiedIds)}">
             <td class="sim-rank">${i + 1}</td>
-            <td>${nameWithFlag(r.name)}</td>
+            <td>${simWho(r.name, nameWithFlag(r.name))}</td>
             <td class="sim-pb">${esc(r.pbLabel)}</td>
             <td class="sim-pts">${r.wins}-${r.history.length - r.wins}</td>
             <td class="sim-best">${esc(simFormatRaceTime(simBestAvg2(r)))}</td>
@@ -5492,6 +5559,7 @@ function initSimulator() {
   if (!document.getElementById('sim-ranking-table')) return;
   simInitRunners();
   initSimSwap();
+  initSimHistory();
 
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
   on('sim-btn-next', simAdvanceFecha);

@@ -2337,3 +2337,25 @@ body[data-tab="qualifiers"] {
 }
 /* la tabla del Test 2 tiene una columna mas: en celular se oculta el historial */
 @media (max-width: 620px) { #sim-mix-ranking-table .sim-rank-cols tr > :nth-child(7) { display: none; } }
+
+/* Simulador: historial de cada corredor */
+.sim-who { padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; text-decoration: underline dotted var(--frame); text-underline-offset: .2em; }
+.sim-who:hover, .sim-who:focus-visible { color: var(--gold); }
+.sim-hint { text-align: center; }
+.sim-history { margin: auto; padding: 0; width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); background: var(--bg); color: var(--text); border: 1px solid var(--frame); border-top: 3px solid var(--accent); font-family: var(--font-body); }
+.sim-history::backdrop { background: rgba(0, 0, 0, .75); }
+.sh-box { padding: 1rem 1.1rem 1.1rem; }
+.sh-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sh-head h3 { margin: 0; font-size: 1.7rem; }
+.sh-close { flex: none; width: 2.2rem; height: 2.2rem; background: none; border: 1px solid var(--surface-alt); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.sh-sub { margin: .3rem 0 .9rem; color: var(--text-dim); }
+.sim-history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.sim-history li { border: 1px solid var(--surface-alt); border-left: 3px solid #e1462c; padding: .55rem .7rem; }
+.sim-history li.is-w { border-left-color: #3ecf6e; }
+.sh-top, .sh-line { display: flex; justify-content: space-between; gap: .8rem; }
+.sh-top { color: var(--text-dim); margin-bottom: .35rem; }
+.sh-top b { font-weight: 400; color: #ff6b50; }
+.is-w .sh-top b { color: #3ecf6e; }
+.sh-line { font-size: 1.15rem; line-height: 1.7; }
+.sh-rival { color: var(--text-dim); }
+.sim-history li.sh-none { border-left-color: var(--surface-alt); color: var(--text-dim); }

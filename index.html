@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231y">
+<link rel="stylesheet" href="css/style.css?v=20261231z">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -265,6 +265,7 @@
 
     <div class="sim-bracket-panel wide" id="sim-compare" hidden></div>
 
+    <p class="section-note sim-hint" data-i18n="sim.hHint">Tap a runner's name to see who they raced and the times.</p>
     <details class="sim-fmt" id="sim-fmt-swiss" open>
       <summary class="wide"><span data-i18n="sim.fmtSwiss">Swiss stage</span> <span class="sim-fmt-tag" data-i18n="sim.fmtTest">Test</span></summary>
       <p class="section-note" data-i18n="sim.fmtSwissRules">Round 1 is drawn between two pots; after that you face someone with the same number of wins, never the same rival twice. 3 wins puts you through and 3 losses puts you out. 8 advance (tiebreak: average of your best 2 races).</p>
@@ -518,6 +519,17 @@
   <p class="footer-credit"><span data-i18n="footer.credit">Website by</span> <strong>JokerUY</strong></p>
 </footer>
 
+<dialog id="sim-history" class="sim-history" aria-labelledby="sim-history-name">
+  <div class="sh-box">
+    <div class="sh-head">
+      <h3 id="sim-history-name"></h3>
+      <button type="button" class="sh-close" aria-label="Close" data-i18n-attr="aria-label:modal.close">&times;</button>
+    </div>
+    <p id="sim-history-sub" class="sh-sub"></p>
+    <ul id="sim-history-list"></ul>
+  </div>
+</dialog>
+
 <div id="sheet-modal" class="sheet-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-modal-title">
   <div class="sheet-modal-backdrop"></div>
   <div class="sheet-modal-box">
@@ -532,7 +544,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231y"></script>
+<script src="js/script.js?v=20261231z"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>
