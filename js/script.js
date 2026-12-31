@@ -4624,12 +4624,17 @@ function simInitRunners() {
   simWB = null;
 }
 
-// Simula una carrera BO1: cada uno corre cerca de su PB, con variación —
-// nadie corre su mejor marca siempre. Devuelve el tiempo de cada uno para
-// poder comparar a todo el grupo, no solo este cruce puntual.
+// Tiempo de una carrera: el PB mas una demora. Casi siempre es poca y no pasa de 2 minutos; solo en una
+// mala carrera, muy rara (1 de cada 100), llega hasta 3. La regla es la misma para todos, asi que
+// el de mejor PB siempre tiene mas chance de ganar.
+const SIM_MAX_DELAY = 120, SIM_BAD_RUN = 0.01;
+function simRaceTime(r) {
+  const delay = Math.random() < SIM_BAD_RUN ? SIM_MAX_DELAY + Math.random() * 60 : Math.pow(Math.random(), 2) * SIM_MAX_DELAY;
+  return r.pbSeconds + delay;
+}
+// Simula una carrera BO1 entre dos
 function simRace(a, b) {
-  const timeA = a.pbSeconds + Math.pow(Math.random(), 2) * (a.isTop8Seed ? 120 : 180);
-  const timeB = b.pbSeconds + Math.pow(Math.random(), 2) * (b.isTop8Seed ? 120 : 180);
+  const timeA = simRaceTime(a), timeB = simRaceTime(b);
   const winner = timeA < timeB ? a : b;
   const loser = winner === a ? b : a;
   const margin = Number(Math.abs(timeA - timeB).toFixed(2));
