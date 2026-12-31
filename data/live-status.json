@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:44:07.111Z",
+  "updatedAt": "2026-12-31T10:04:23.051Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,7 +17,7 @@
       "live": true,
       "videoId": "c5tYNzmKsEU",
       "title": "Hamba butuh tantangan",
-      "viewers": 2,
+      "viewers": 3,
       "embed": true
     },
     "NETJU": {
@@ -66,11 +66,8 @@
       "embed": true
     },
     "Muh01": {
-      "live": true,
-      "videoId": "8S5KIi517EU",
-      "title": "RE4OG (offmic)",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "libee": {
       "live": false,
