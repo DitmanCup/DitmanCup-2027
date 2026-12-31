@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T16:50:29.693Z",
+  "updatedAt": "2026-12-31T17:10:48.184Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -14,11 +14,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "-huMNy_xYeQ",
-      "title": "Hamba butuh tantangan",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
@@ -51,7 +48,7 @@
       "live": true,
       "videoId": "bXnhguatSu0",
       "title": "[Live] Resident Evil 4 (OG) Professional Speedruns",
-      "viewers": 117,
+      "viewers": 120,
       "embed": true
     },
     "JokerUY": {
