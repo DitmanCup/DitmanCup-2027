@@ -3358,6 +3358,7 @@ async function loadStandings() {
     qualSig = sig;
     lastStandingsRows = rows;
     indexFlags(rows);
+    simApplyQualifiers(rows);
     renderBracket();
     renderPredictions();
     renderQualifiers();
@@ -4523,42 +4524,51 @@ function simLossBonus(group, margin) {
 const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabezas de serie
 
 const SIM_RUNNER_NAMES = [
-  'JokerUY', 'Sawken', 'Pochoide', 'Missing', 'seppp', 'Frit', '4rcadan', 'OtakuXD',
-  'MattGael', 'MateoUsh27', 'ChampT', 'savitrue', 'VAL', 'Zudinn', 'M4tiuss_', 'luis_sera',
-  'caciottafresca', 'Pixiesaki', 'Razie', 'Gui19', 'novi_fan', 'aqbil', 'Lu1u', 'JoydurnYup',
-  'Nobu_22', 'abdou_mz', 'doradori_dolph', 'HannNrY', 'Vechman', 'MajorRichy', 'droprecks', 'InfamousLoL8',
+  'JokerUY', 'Sawken', 'Pochoide', 'Missing', '4rcadan', 'OtakuXD', 'MattGael', 'MateoUsh27',
+  'savitrue', 'aiden', 'VAL', 'M4tiuss_', 'Mike', 'caciottafresca', 'Pixiesaki', 'Razie',
+  'Gui19', 'novi_fan', 'abdou_mz', 'alvinnn', 'HannNrY', 'Vechman', 'Nanon', 'franco',
+  'Ryllmen', 'InfamousLoL8', 'Bang Gori', 'gabriel', 'ydemon', 'bigbloo', 'alan', 'Vynzz',
 ];
-// PBs del plantel (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
+// Plantel = Top 32 de las clasificatorias al 31/12/2026. PBs (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
 // Planilla del organizador, actualizada el 31/12/2026 (speedrun.com y hoja de clasificatorias). Si el PB ya estaba cargado con el mismo segundo se conservan sus centesimas
 // (speedrun.com); los demas quedan con ".00" hasta tener las centesimas reales.
 // Los nombres siguen el nombre de speedrun.com cuando existe (Pochoide = Pocho, con su PB de las clasificatorias; ChampT = MRChampT01, VAL = _VAL_, MajorRichy = richy, InfamousLoL8 = infa).
 const SIM_RUNNER_PBS = [
-  '1:20:49.05', '1:21:18.61', '1:21:32.06', '1:21:48.13', '1:21:48.90', '1:21:57.01',
-  '1:22:01.13', '1:22:02.58', '1:23:13.08', '1:23:17.96', '1:23:26.23', '1:23:26.96',
-  '1:23:34.56', '1:23:37.03', '1:23:41.15', '1:23:55.00', '1:23:58.00', '1:24:00.25',
-  '1:24:01.43', '1:24:09.78', '1:24:17.03', '1:24:21.00', '1:24:24.00', '1:24:26.00',
-  '1:24:27.41', '1:24:59.21', '1:25:02.00', '1:25:16.93', '1:25:17.45', '1:25:42.00',
-  '1:25:42.00', '1:25:55.00',
+  '1:20:49.05', '1:21:18.61', '1:21:32.06', '1:21:48.13', '1:22:01.13', '1:22:02.58',
+  '1:23:13.08', '1:23:17.96', '1:23:26.96', '1:23:29.56', '1:23:34.56', '1:23:41.15',
+  '1:23:42.00', '1:23:58.00', '1:24:00.25', '1:24:01.43', '1:24:09.78', '1:24:17.03',
+  '1:24:59.21', '1:25:04.66', '1:25:16.93', '1:25:17.45', '1:25:39.00', '1:25:45.00',
+  '1:25:51.78', '1:25:55.00', '1:26:15.85', '1:27:29.00', '1:28:08.71', '1:28:31.00',
+  '1:28:32.55', '1:29:18.00',
 ];
 
 // Reservas indicadas por el organizador (el 21/11/2026), de menor a mayor PB. Se pueden meter desde el panel "Try yourself" de la pestana
 // Simulations (cambian a un runner del simulador). Formato: [puesto en la leaderboard de speedrun.com (null si no se conoce), nombre, PB, fecha del run (null si no se conoce)]
 const SIM_SUBSTITUTES = [
   [null, 'arca', '1:21:33.00', null],
+  [null, 'seppp', '1:21:48.90', null],
+  [null, 'Frit', '1:21:57.01', null],
   [null, 'derek', '1:22:26.00', null],
   [null, 'nevs', '1:23:07.00', null],
   [null, 'youcri', '1:23:18.00', null],
+  [null, 'ChampT', '1:23:26.23', null],
   [null, 'albert', '1:23:29.00', null],
-  [null, 'aiden', '1:23:29.56', null],
+  [null, 'Zudinn', '1:23:37.03', null],
   [null, 'wavvrs', '1:23:42.41', null],
   [null, 'muh', '1:23:52.00', null],
+  [null, 'luis_sera', '1:23:55.00', null],
   [null, 'mine', '1:24:13.00', null],
+  [null, 'aqbil', '1:24:21.00', null],
+  [null, 'Lu1u', '1:24:24.00', null],
+  [null, 'JoydurnYup', '1:24:26.00', null],
+  [null, 'Nobu_22', '1:24:27.41', null],
   [null, 'manboo', '1:24:48.70', null],
-  [41, 'alvinnn', '1:25:04.66', '2026-12-27'],
+  [null, 'doradori_dolph', '1:25:02.00', null],
   [null, 'orchlon', '1:25:29.00', null],
   [null, 'sachire', '1:25:39.00', null],
   [79, 'NanonSBz', '1:25:39.15', '2026-12-16'],
-  [null, 'Ryllmen', '1:25:51.78', null],
+  [null, 'MajorRichy', '1:25:42.00', null],
+  [null, 'droprecks', '1:25:42.00', null],
   [null, 'slifer', '1:25:55.00', null],
   [null, 'cesar', '1:25:56.00', null],
   [52, 'Egg_Cangying', '1:25:56.73', '2026-12-14'],
@@ -4641,10 +4651,43 @@ let simBracketDrawIndex = 0;
 
 // Plantel del simulador (se puede modificar desde el panel de reservas)
 let simRoster = null;
-function simRosterDefault() { return SIM_RUNNER_NAMES.map((name, i) => ({ name, pb: SIM_RUNNER_PBS[i] })); }
+// El plantel sigue en vivo a la hoja Qualifiers (Top 32 en el orden de la tabla); las listas SIM_RUNNER_* quedan de respaldo si la hoja no carga.
+let simLiveRoster = null, simRosterCustom = false;
+function simRosterDefault() { return (simLiveRoster || SIM_RUNNER_NAMES.map((name, i) => ({ name, pb: SIM_RUNNER_PBS[i] }))).map(r => ({ ...r })); }
+
+// Nombre en la hoja -> nombre en el simulador, cuando no son iguales
+const SIM_SHEET_ALIAS = {
+  joker: 'JokerUY', pocho: 'Pochoide', otaku: 'OtakuXD', matt: 'MattGael', mateo: 'MateoUsh27', _val_: 'VAL', luis: 'luis_sera',
+  cacio: 'caciottafresca', matiusss: 'M4tiuss_', gui19_: 'Gui19', pixie: 'Pixiesaki', novi: 'novi_fan', abdou: 'abdou_mz', infa: 'InfamousLoL8',
+};
+
+function simApplyQualifiers(rows) {
+  const known = new Map(SIM_SUBSTITUTES.map(r => [r[1].toLowerCase(), r[2]]));
+  SIM_RUNNER_NAMES.forEach((n, i) => known.set(n.toLowerCase(), SIM_RUNNER_PBS[i]));
+  const top = rows
+    .map(r => ({ sheet: pickVal(r, ['Runner', 'Corredor']), qual: parseRaceTime(pickVal(r, ['Qualifiers PB'])), overall: parseRaceTime(pickVal(r, ['Overall PB'])) }))
+    .filter(x => x.sheet && x.qual > 0)
+    .sort((a, b) => a.qual - b.qual)
+    .slice(0, 32);
+  if (top.length < 32) return;
+  const roster = top.map(({ sheet, qual, overall }) => {
+    const name = SIM_SHEET_ALIAS[sheet.toLowerCase()] || sheet;
+    // mejor PB conocido: el de las listas del simulador o el de la hoja (la columna Overall PB no trae centesimas)
+    const best = overall > 0 && Math.floor(overall) < Math.floor(qual) ? overall : qual;
+    const old = known.get(name.toLowerCase());
+    return { name, pb: old && Math.floor(simParseTime(old)) <= Math.floor(best) ? old : simFormatRaceTime(best) };
+  });
+  if (JSON.stringify(roster) === JSON.stringify(simLiveRoster)) return;
+  simLiveRoster = roster;
+  // Si ya hay una simulacion en juego o un cambio hecho a mano, no se pisa: entra con el proximo reinicio
+  if (simRosterCustom || simFecha > 0) return;
+  simInitRunners();
+  renderSimulator();
+  if (simSwapRefresh) simSwapRefresh();
+}
 
 function simInitRunners() {
-  if (!simRoster) simRoster = simRosterDefault();
+  if (!simRoster || !simRosterCustom) simRoster = simRosterDefault();
   simRunners = simRoster.map(({ name, pb }, i) => ({
     id: i + 1,
     name,
@@ -5242,14 +5285,14 @@ function initSimSwap() {
     const outIdx = Number(outSel.value);
     const outName = simRoster[outIdx].name;
     simRoster[outIdx] = { name, pb };
-    simRoster.sort((a, b) => simParseTime(a.pb) - simParseTime(b.pb));
+    simRosterCustom = true;   // el que entra ocupa el lugar del que sale
     simInitRunners();
     renderSimulator();
     fill();
     say('sim.swapDone', { name, out: outName });
   });
   document.getElementById('sim-swap-restore').addEventListener('click', () => {
-    simRoster = simRosterDefault();
+    simRosterCustom = false;
     simInitRunners();
     renderSimulator();
     fill();
@@ -6094,7 +6137,7 @@ function wgMarketCard(mk, fmtDay, fmtTime) {
 // ADMIN: tabla de campeon por runner (peso = e^(-60 * atraso relativo al mejor)), con el tiempo de clasificatoria si ya estan todos, y si no el PB
 const WG_TOUR_K = 60, WG_TOUR_EDGE = 0.9;
 function wgChampionTable() {
-  const rows = SIM_RUNNER_NAMES.map((n, i) => ({ name: n, q: wgQualTime(n), pb: parseRaceTime(SIM_RUNNER_PBS[i]) })).filter(r => r.pb > 0);
+  const rows = simRosterDefault().map(({ name: n, pb }) => ({ name: n, q: wgQualTime(n), pb: parseRaceTime(pb) })).filter(r => r.pb > 0);
   const useQ = rows.every(r => r.q > 0);
   rows.forEach(r => { r.t = useQ ? r.q : r.pb; });
   const best = Math.min(...rows.map(r => r.t));
