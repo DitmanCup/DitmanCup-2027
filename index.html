@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231s">
+<link rel="stylesheet" href="css/style.css?v=20261231y">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -194,18 +194,18 @@
       <p class="countdown-date" id="qcd-date"></p>
     </div>
     <div class="qual-views">
-      <button type="button" class="qual-view active" data-qv="live" aria-pressed="true"><span data-i18n="nav.live">Live</span> <span class="live-count" id="live-count" hidden></span></button>
-      <button type="button" class="qual-view" data-qv="table" aria-pressed="false" data-i18n="qual.view.table">Leaderboard</button>
+      <button type="button" class="qual-view active" data-qv="table" aria-pressed="true" data-i18n="qual.view.table">Leaderboard</button>
+      <button type="button" class="qual-view" data-qv="live" aria-pressed="false"><span data-i18n="nav.live">Live</span> <span class="live-count" id="live-count" hidden></span></button>
       <button type="button" class="qual-view" data-qv="sheet" aria-pressed="false" data-i18n="qual.view.sheet">Sheet</button>
     </div>
-    <div data-qp="table" hidden>
+    <div data-qp="table">
       <div id="qual-container"><p class="loading-msg" data-i18n="qual.loading">Loading the leaderboard…</p></div>
     </div>
     <div data-qp="sheet" hidden>
       <p class="qual-sheet-link"><a class="qual-video" href="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/edit?gid=1240403995" target="_blank" rel="noopener" data-i18n="qual.sheetOpen">Open in Google Sheets</a></p>
       <iframe class="qual-sheet" title="Qualifiers sheet" data-src="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/htmlview?gid=1240403995#gid=1240403995"></iframe>
     </div>
-    <div data-qp="live" id="live">
+    <div data-qp="live" id="live" hidden>
     <div id="live-grid" class="live-grid"></div>
     <div id="live-tt-box" class="live-ttbox"></div>
     </div>
@@ -249,7 +249,7 @@
       <p class="section-note" id="sim-swap-msg" hidden></p>
     </details>
 
-    <p class="section-note" data-i18n="sim.cmpNote">Both formats run at once with the same runners, and in each round every runner posts the same time in both: any difference comes from the format alone.</p>
+    <p class="section-note" data-i18n="sim.cmpNote">All three formats run at once with the same runners, and in each round every runner posts the same time in all of them: any difference comes from the format alone.</p>
     <div class="sim-controls">
       <span class="sim-badge"><span data-i18n="sim.dateBadge">Round</span> <span id="sim-fecha-counter">0</span> / 4</span>
       <button type="button" class="btn-sim btn-sim-primary" id="sim-btn-next" data-i18n="sim.btnNext">Simulate next round</button>
@@ -289,6 +289,19 @@
       <div class="sim-log-panel">
         <h3 id="sim-grp-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
         <div class="sim-log-cols" id="sim-grp-log-races"></div>
+      </div>
+    </details>
+
+    <details class="sim-fmt" id="sim-fmt-mix">
+      <summary class="wide"><span data-i18n="sim.fmtMix">4-round Swiss</span> <span class="sim-fmt-tag" data-i18n="sim.fmtTest2">Test 2</span></summary>
+      <p class="section-note" data-i18n="sim.fmtMixRules">Everyone races all 4 rounds against someone with the same record. 3 wins puts you through.</p>
+      <div class="sim-bracket-panel sim-ranking-panel wide" id="sim-mix-ranking-panel" hidden>
+        <h3 data-i18n="sim.standings">Standings</h3>
+        <div id="sim-mix-ranking-table"></div>
+      </div>
+      <div class="sim-log-panel">
+        <h3 id="sim-mix-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
+        <div class="sim-log-cols" id="sim-mix-log-races"></div>
       </div>
     </details>
 
@@ -519,7 +532,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231w"></script>
+<script src="js/script.js?v=20261231y"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>

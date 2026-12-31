@@ -248,7 +248,7 @@ const RE4_LIVE_CHANNELS = [
   'bazooka_ttv', 'Gui19v', 'itzcirooo', 'enzorzt_', 'ydemon40', 'spartanfinix117', 'bigbloo77', 'matius2005q',
 ];
 
-// Vivos con vista previa: solo quienes estan en la leaderboard de clasificatorias (y el canal del torneo).
+// Vivos con vista previa: solo quienes tienen tiempo en la leaderboard de clasificatorias (y el canal del torneo).
 // Nombre en la hoja (minusculas) -> sus canales, cuando no se llaman igual que en la hoja.
 const QUAL_CHANNELS = {
   joker: ['jokeruy'], sawken: ['sawkenn'], pocho: ['pochiel_'], otaku: ['otakuterere'], mateo: ['mateoush27'], matt: ['mattgael'],
@@ -264,7 +264,7 @@ function qualRunnerFilter() {
   const set = new Set(['ditmancup']);
   lastStandingsRows.forEach(r => {
     const n = String(pickVal(r, ['Runner', 'Corredor']) || '').trim().toLowerCase();
-    if (n) [n, ...(QUAL_CHANNELS[n] || [])].forEach(k => set.add(k));
+    if (n && parseRaceTime(pickVal(r, ['Qualifiers PB'])) != null) [n, ...(QUAL_CHANNELS[n] || [])].forEach(k => set.add(k));
   });
   return name => set.has(String(name || '').toLowerCase());
 }
@@ -765,16 +765,20 @@ const I18N = {
     'sim.standings': 'Posiciones',
     'sim.grpRankingTitle': 'Ranking de grupos',
     'sim.fmtSwiss': 'Fase suiza',
+    'sim.fmtMix': 'Suiza de 4 rondas',
+    'sim.fmtTest2': 'Test 2',
+    'sim.thClose': 'Ajustadas',
+    'sim.fmtMixRules': 'La ronda 1 se sortea entre dos bombos; despues jugas contra alguien con tu mismo record, sin repetir rival, y todos corren las 4 rondas. Con 3 victorias clasificas. Pasan 8: en los empates vale tener mas derrotas ajustadas (por menos de 30 s) y despues el promedio de tus 2 mejores carreras.',
     'sim.fmtTest': 'Test',
     'sim.fmtGroups': '3 grupos con ascensos',
     'sim.fmtCurrent': 'Actual',
     'sim.fmtSwissRules': 'La ronda 1 se sortea entre dos bombos; despues jugas contra alguien con las mismas victorias, sin repetir rival. Con 3 victorias clasificas y con 3 derrotas quedas afuera. Pasan 8 (desempate: promedio de tus 2 mejores carreras).',
     'sim.fmtGroupsRules': '3 grupos de 8. El que gana sube de grupo y el que pierde baja. Ganar vale 2 pts en el Grupo 1 y 1 pt en los Grupos 2 y 3; perder por menos de 30 s suma 1 pt en el Grupo 1 y 0.5 en los otros. Pasan los 8 con mas puntos.',
-    'sim.cmpNote': 'Los dos formatos corren a la vez con los mismos corredores, y en cada ronda cada uno hace el mismo tiempo en los dos: lo que cambia es solo por el formato.',
+    'sim.cmpNote': 'Los tres formatos corren a la vez con los mismos corredores, y en cada ronda cada uno hace el mismo tiempo en todos: lo que cambia es solo por el formato.',
     'sim.cmpTitle': 'Comparacion',
     'sim.cmpOnly': 'Clasifican solo en este',
     'sim.cmpThree': 'Con 3 victorias y afuera',
-    'sim.cmpBoth': 'Clasifican en los dos formatos: {n} de 8.',
+    'sim.cmpBoth': 'Clasifican en los tres formatos: {n} de 8.',
     'sim.cmpNone': 'nadie',
     'sim.group': 'Grupo {n}',
     'sim.thPts': 'Pts',
@@ -1272,16 +1276,20 @@ const I18N = {
     'sim.standings': 'Standings',
     'sim.grpRankingTitle': 'Group stage ranking',
     'sim.fmtSwiss': 'Swiss stage',
+    'sim.fmtMix': '4-round Swiss',
+    'sim.fmtTest2': 'Test 2',
+    'sim.thClose': 'Close',
+    'sim.fmtMixRules': 'Round 1 is drawn between two pots; after that you face someone with your same record, never the same rival twice, and everyone races all 4 rounds. 3 wins puts you through. 8 advance: ties go to whoever has more close losses (under 30 s), then to the average of your best 2 races.',
     'sim.fmtTest': 'Test',
     'sim.fmtGroups': '3 groups with promotion',
     'sim.fmtCurrent': 'Current',
     'sim.fmtSwissRules': 'Round 1 is drawn between two pots; after that you face someone with the same number of wins, never the same rival twice. 3 wins puts you through and 3 losses puts you out. 8 advance (tiebreak: average of your best 2 races).',
     'sim.fmtGroupsRules': '3 groups of 8. Win and you move up a group, lose and you move down. A win is worth 2 pts in Group 1 and 1 pt in Groups 2 and 3; losing by less than 30 s earns 1 pt in Group 1 and 0.5 in the others. The 8 with most points advance.',
-    'sim.cmpNote': 'Both formats run at once with the same runners, and in each round every runner posts the same time in both: any difference comes from the format alone.',
+    'sim.cmpNote': 'All three formats run at once with the same runners, and in each round every runner posts the same time in all of them: any difference comes from the format alone.',
     'sim.cmpTitle': 'Comparison',
     'sim.cmpOnly': 'Qualify only here',
     'sim.cmpThree': '3 wins and still out',
-    'sim.cmpBoth': '{n} of 8 qualify in both formats.',
+    'sim.cmpBoth': '{n} of 8 qualify in all three formats.',
     'sim.cmpNone': 'nobody',
     'sim.group': 'Group {n}',
     'sim.thPts': 'Pts',
@@ -1657,16 +1665,20 @@ const I18N = {
     'sim.standings': 'Klasemen',
     'sim.grpRankingTitle': 'Peringkat fase grup',
     'sim.fmtSwiss': 'Fase Swiss',
+    'sim.fmtMix': 'Swiss 4 ronde',
+    'sim.fmtTest2': 'Tes 2',
+    'sim.thClose': 'Tipis',
+    'sim.fmtMixRules': 'Ronde 1 diundi antara dua pot; setelah itu kamu melawan runner dengan rekor yang sama, tanpa lawan yang sama dua kali, dan semua balapan 4 ronde. 3 kemenangan berarti lolos. 8 runner lolos: kalau seri, yang punya lebih banyak kekalahan tipis (di bawah 30 detik) didahulukan, lalu rata-rata 2 race terbaik.',
     'sim.fmtTest': 'Tes',
     'sim.fmtGroups': '3 grup dengan promosi',
     'sim.fmtCurrent': 'Saat ini',
     'sim.fmtSwissRules': 'Ronde 1 diundi antara dua pot; setelah itu kamu melawan runner dengan jumlah kemenangan yang sama, tanpa lawan yang sama dua kali. 3 kemenangan berarti lolos, 3 kekalahan berarti tersingkir. 8 runner lolos (penentu: rata-rata 2 race terbaik).',
     'sim.fmtGroupsRules': '3 grup berisi 8. Menang naik grup, kalah turun grup. Kemenangan bernilai 2 poin di Grup 1 dan 1 poin di Grup 2 dan 3; kalah dengan selisih kurang dari 30 detik mendapat 1 poin di Grup 1 dan 0.5 di grup lain. 8 runner dengan poin terbanyak lolos.',
-    'sim.cmpNote': 'Kedua format berjalan bersamaan dengan runner yang sama, dan di setiap ronde tiap runner mencatat waktu yang sama di keduanya: perbedaannya hanya berasal dari format.',
+    'sim.cmpNote': 'Ketiga format berjalan bersamaan dengan runner yang sama, dan di setiap ronde tiap runner mencatat waktu yang sama di semuanya: perbedaannya hanya berasal dari format.',
     'sim.cmpTitle': 'Perbandingan',
     'sim.cmpOnly': 'Hanya lolos di sini',
     'sim.cmpThree': '3 kemenangan tapi tersingkir',
-    'sim.cmpBoth': '{n} dari 8 lolos di kedua format.',
+    'sim.cmpBoth': '{n} dari 8 lolos di ketiga format.',
     'sim.cmpNone': 'tidak ada',
     'sim.group': 'Grup {n}',
     'sim.thPts': 'Poin',
@@ -2165,16 +2177,20 @@ const I18N = {
     'sim.standings': '順位表',
     'sim.grpRankingTitle': 'グループステージ総合順位',
     'sim.fmtSwiss': 'スイスステージ',
+    'sim.fmtMix': '4ラウンド制スイス',
+    'sim.fmtTest2': 'テスト2',
+    'sim.thClose': '惜敗',
+    'sim.fmtMixRules': '第1ラウンドは2つのポットから抽選し、その後は同じ成績の相手と対戦します（再戦なし）。全員が4ラウンド走ります。3勝で通過。8人が通過し、同成績の場合は惜敗（30秒未満）の多い方、次に上位2レースの平均タイムで決まります。',
     'sim.fmtTest': 'テスト',
     'sim.fmtGroups': '昇降格ありの3グループ',
     'sim.fmtCurrent': '現行',
     'sim.fmtSwissRules': '第1ラウンドは2つのポットから抽選し、その後は同じ勝利数の相手と対戦します（同じ相手との再戦なし）。3勝で通過、3敗で敗退。8人が通過します（同成績は上位2レースの平均タイム）。',
     'sim.fmtGroupsRules': '8人ずつの3グループ。勝てば昇格、負ければ降格。勝利はグループ1で2点、グループ2と3で1点。30秒未満の差で負けた場合はグループ1で1点、それ以外は0.5点。ポイント上位8人が通過します。',
-    'sim.cmpNote': '2つの形式は同じ走者で同時に進み、各ラウンドで走者は両方とも同じタイムを出します。違いは形式だけによるものです。',
+    'sim.cmpNote': '3つの形式は同じ走者で同時に進み、各ラウンドで走者はすべて同じタイムを出します。違いは形式だけによるものです。',
     'sim.cmpTitle': '比較',
     'sim.cmpOnly': 'この形式のみ通過',
     'sim.cmpThree': '3勝しても敗退',
-    'sim.cmpBoth': '両方の形式で通過するのは8人中{n}人です。',
+    'sim.cmpBoth': '3つの形式すべてで通過するのは8人中{n}人です。',
     'sim.cmpNone': 'なし',
     'sim.group': 'グループ{n}',
     'sim.thPts': 'ポイント',
@@ -2782,16 +2798,20 @@ const I18N = {
     'sim.standings': 'Classificação',
     'sim.grpRankingTitle': 'Ranking dos grupos',
     'sim.fmtSwiss': 'Fase suíça',
+    'sim.fmtMix': 'Suíça de 4 rodadas',
+    'sim.fmtTest2': 'Teste 2',
+    'sim.thClose': 'Apertadas',
+    'sim.fmtMixRules': 'A rodada 1 é sorteada entre dois potes; depois você enfrenta alguém com a mesma campanha, sem repetir adversário, e todos correm as 4 rodadas. Com 3 vitórias você se classifica. Passam 8: no empate vale ter mais derrotas apertadas (por menos de 30 s) e depois a média das suas 2 melhores corridas.',
     'sim.fmtTest': 'Teste',
     'sim.fmtGroups': '3 grupos com acesso',
     'sim.fmtCurrent': 'Atual',
     'sim.fmtSwissRules': 'A rodada 1 é sorteada entre dois potes; depois você enfrenta alguém com o mesmo número de vitórias, sem repetir adversário. Com 3 vitórias você se classifica e com 3 derrotas está fora. Passam 8 (desempate: média das suas 2 melhores corridas).',
     'sim.fmtGroupsRules': '3 grupos de 8. Quem vence sobe de grupo e quem perde desce. Vencer vale 2 pts no Grupo 1 e 1 pt nos Grupos 2 e 3; perder por menos de 30 s vale 1 pt no Grupo 1 e 0.5 nos outros. Passam os 8 com mais pontos.',
-    'sim.cmpNote': 'Os dois formatos rodam ao mesmo tempo com os mesmos corredores, e em cada rodada cada um faz o mesmo tempo nos dois: a diferença vem só do formato.',
+    'sim.cmpNote': 'Os três formatos rodam ao mesmo tempo com os mesmos corredores, e em cada rodada cada um faz o mesmo tempo em todos: a diferença vem só do formato.',
     'sim.cmpTitle': 'Comparação',
     'sim.cmpOnly': 'Só passam neste',
     'sim.cmpThree': 'Com 3 vitórias e fora',
-    'sim.cmpBoth': 'Passam nos dois formatos: {n} de 8.',
+    'sim.cmpBoth': 'Passam nos três formatos: {n} de 8.',
     'sim.cmpNone': 'ninguém',
     'sim.group': 'Grupo {n}',
     'sim.thPts': 'Pts',
@@ -3469,7 +3489,7 @@ function renderQualifiers() {
   const zones = lastStandingsRows.map(r => (zone = r._zone || zone));
   const list = lastStandingsRows
     .map(r => ({ r, name: pickVal(r, ['Runner', 'Corredor']), time: pickVal(r, ['Qualifiers PB']) }))
-    .filter(x => x.name && x.time)
+    .filter(x => x.name && parseRaceTime(x.time) != null)
     .sort((x, y) => (parseRaceTime(x.time) ?? Infinity) - (parseRaceTime(y.time) ?? Infinity));
   const count = list.length;
   const trs = [];   // { out: fila de eliminados, zone: encabezado de zona, html }
@@ -4701,6 +4721,7 @@ let simRunners = [];
 let simFecha = 0;
 let simLastRaces = [];
 let simGrpRunners = [], simGrpLastRaces = [];
+let simMixRunners = [], simMixLastRaces = [];
 let simBracketReady = false;
 let simBracketSeeds = [];
 let simBracketPool = [];
@@ -4768,6 +4789,8 @@ function simInitRunners() {
     bestTime: Infinity, lastTime: Infinity, lastMove: null, cohort: null,
   }));
   simGrpLastRaces = [];
+  simMixRunners = simRunners.slice(8).map(r => ({ ...r, opponents: [], history: [], raceTimes: [], wins: 0, close: 0 }));
+  simMixLastRaces = [];
 }
 
 // Tiempo de una carrera: el PB mas una demora. Casi siempre es poca y no pasa de 2 minutos; solo en una
@@ -4842,6 +4865,7 @@ function simAdvanceFecha() {
     return { record: recA === recB ? recA : `${recA} vs ${recB}`, a: a.name, b: b.name, winner: winner.name, margin, timeA, timeB };
   });
   simGrpRound(simFecha);
+  simMixRound(simFecha);
   simFecha++;
   renderSimulator();
 }
@@ -4924,6 +4948,29 @@ function simGrpSort(members) {
 }
 function simGrpRank() { return [...simGrpRunners].sort((a, b) => b.points - a.points || simBestAvg2(a) - simBestAvg2(b)); }
 function simGrpQualifiers() { return simGrpRank().slice(0, 8); }
+
+// ---- Punto medio (Test 2): suiza en la que todos corren las 4 rondas. Con 3 victorias se clasifica; en los empates
+// manda la cantidad de derrotas ajustadas (menos de 30 s) y despues el promedio de las 2 mejores carreras.
+function simMixRound(round) {
+  const byName = new Map(simMixRunners.map(r => [r.name, r]));
+  // la ronda 1 usa el mismo sorteo que la suiza de prueba, para que se comparen mejor
+  const pairs = round === 0 ? simLastRaces.map(m => [byName.get(m.a), byName.get(m.b)]) : simSwissPairs(simMixRunners);
+  const record = r => `${r.wins}-${r.history.length - r.wins}`;
+  simMixLastRaces = pairs.map(([a, b]) => {
+    const recA = record(a), recB = record(b);
+    a.opponents.push(b.id); b.opponents.push(a.id);
+    const { winner, margin, timeA, timeB } = simRace(a, b, round);
+    [[a, timeA], [b, timeB]].forEach(([r, time]) => {
+      if (r === winner) r.wins++;
+      else if (margin < SIM_GRP_CLOSE) r.close++;
+      r.history.push(r === winner ? 'W' : 'L');
+      r.raceTimes.push(time);
+    });
+    return { record: recA === recB ? recA : `${recA} vs ${recB}`, a: a.name, b: b.name, winner: winner.name, margin, timeA, timeB };
+  });
+}
+function simMixRank() { return [...simMixRunners].sort((a, b) => b.wins - a.wins || b.close - a.close || simBestAvg2(a) - simBestAvg2(b)); }
+function simMixQualifiers() { return simMixRank().slice(0, 8); }
 
 function simRenderHistory(r) {
   if (!r.history.length) return '—';
@@ -5209,26 +5256,54 @@ function simRenderGroups() {
     'sim.logColMove', (r, w, l) => `${where(w, r.group, true)}<span class="sl-sep"> · </span>${where(l, r.group, false)}`);
 }
 
+// Punto medio: posiciones y resultados de la ronda
+function simRenderMix() {
+  const panel = document.getElementById('sim-mix-ranking-panel');
+  if (!panel) return;
+  panel.hidden = simFecha === 0;
+  const th = key => `<th>${esc(t(key))}</th>`;
+  const qualifiedIds = new Set(simMixQualifiers().map(r => r.id));
+  const rows = simMixRank().map((r, i) => `
+    <tr class="${simStatusClass(r, qualifiedIds)}">
+      <td class="sim-rank">${i + 1}</td>
+      <td>${nameWithFlag(r.name)}</td>
+      <td class="sim-pb">${esc(r.pbLabel)}</td>
+      <td class="sim-pts">${r.wins}-${r.history.length - r.wins}</td>
+      <td class="sim-pts">${r.close}</td>
+      <td class="sim-best">${esc(simFormatRaceTime(simBestAvg2(r)))}</td>
+      <td class="sim-hist">${simRenderHistory(r)}</td>
+    </tr>`);
+  const head = th('sim.thRunner') + th('sim.thPB') + th('sim.thRecord') + th('sim.thClose') + th('sim.thBestAvg') + th('sim.thHistory');
+  document.getElementById('sim-mix-ranking-table').innerHTML = simFecha === 0 ? '' : `<div class="sim-rank-cols">${[0, 1, 2].map(c => `<div class="table-scroll"><table><thead><tr><th></th>${head}</tr></thead><tbody>${rows.slice(c * 8, (c + 1) * 8).join('')}</tbody></table></div>`).join('')}</div>`;
+  setText('sim-mix-log-title', simFecha === 0 ? t('sim.logTitleEmpty') : t(simFecha === SIM_MAX_FECHAS ? 'sim.logTitleFinal' : 'sim.logTitle', { n: simFecha }));
+  document.getElementById('sim-mix-log-races').innerHTML = simLogTable(simMixLastRaces, 'sim.logColRecord', r => r.record);
+}
+
 // Al terminar las 4 rondas: en que se diferencian los dos formatos en esta simulacion
 function simRenderCompare() {
   const box = document.getElementById('sim-compare');
   if (!box) return;
   box.hidden = simFecha < SIM_MAX_FECHAS;
   if (box.hidden) { box.innerHTML = ''; return; }
-  const swiss = simStageQualifiers(), groups = simGrpQualifiers();
-  const inSwiss = new Set(swiss.map(r => r.id)), inGroups = new Set(groups.map(r => r.id));
+  // en el orden de la pagina: test (suiza), actual (grupos) y test 2 (punto medio)
+  const formats = [
+    { key: 'sim.fmtSwiss', q: simStageQualifiers(), all: simStageRunners() },
+    { key: 'sim.fmtGroups', q: simGrpQualifiers(), all: simGrpRunners },
+    { key: 'sim.fmtMix', q: simMixQualifiers(), all: simMixRunners },
+  ];
+  formats.forEach(f => { f.ids = new Set(f.q.map(r => r.id)); });
   const names = list => list.length
     ? list.map(r => `<span class="sim-cmp-name">${nameWithFlag(r.name)} <span class="sim-cmp-rec">(${r.wins}-${r.history.length - r.wins})</span></span>`).join(' ')
     : `<span class="sim-cmp-none">${esc(t('sim.cmpNone'))}</span>`;
-  const out3 = (all, inside) => all.filter(r => r.wins >= 3 && !inside.has(r.id));
+  const inAll = formats[0].q.filter(r => formats.every(f => f.ids.has(r.id))).length;
   box.innerHTML = `
     <h3>${esc(t('sim.cmpTitle'))}</h3>
-    <p class="section-note">${esc(t('sim.cmpBoth', { n: swiss.filter(r => inGroups.has(r.id)).length }))}</p>
+    <p class="section-note">${esc(t('sim.cmpBoth', { n: inAll }))}</p>
     <table class="sim-cmp-table">
-      <thead><tr><th></th><th>${esc(t('sim.fmtSwiss'))}</th><th>${esc(t('sim.fmtGroups'))}</th></tr></thead>
+      <thead><tr><th></th>${formats.map(f => `<th>${esc(t(f.key))}</th>`).join('')}</tr></thead>
       <tbody>
-        <tr><th>${esc(t('sim.cmpOnly'))}</th><td>${names(swiss.filter(r => !inGroups.has(r.id)))}</td><td>${names(groups.filter(r => !inSwiss.has(r.id)))}</td></tr>
-        <tr><th>${esc(t('sim.cmpThree'))}</th><td>${names(out3(simStageRunners(), inSwiss))}</td><td>${names(out3(simGrpRunners, inGroups))}</td></tr>
+        <tr><th>${esc(t('sim.cmpOnly'))}</th>${formats.map(f => `<td>${names(f.q.filter(r => formats.every(o => o === f || !o.ids.has(r.id))))}</td>`).join('')}</tr>
+        <tr><th>${esc(t('sim.cmpThree'))}</th>${formats.map(f => `<td>${names(f.all.filter(r => r.wins >= 3 && !f.ids.has(r.id)))}</td>`).join('')}</tr>
       </tbody>
     </table>`;
 }
@@ -5257,6 +5332,7 @@ function renderSimulator() {
   simRenderBracket();
   simRenderRanking(qualifiedIds);
   simRenderGroups();
+  simRenderMix();
   simRenderCompare();
   simRenderDirect();
 }
@@ -6670,5 +6746,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Link directo a una pestaña: ?tab=saves (lo usa la dirección corta /savefiles/)
   const wanted = new URLSearchParams(location.search).get('tab');
   document.querySelectorAll('.qual-view').forEach(b => b.addEventListener('click', () => showQualView(b.dataset.qv)));
+  // al entrar a Qualifiers aparece primero la leaderboard
+  document.querySelectorAll('.tab-btn[data-tab="qualifiers"]').forEach(b => b.addEventListener('click', () => showQualView('table')));
   if (wanted && goTab(wanted)) window.scrollTo(0, 0);
 });

@@ -1085,10 +1085,10 @@ body.modal-open { overflow: hidden; }
 .sim-groups { grid-template-columns: 1fr; margin-bottom: 1.6rem; gap: 1.4rem; }
 .sim-groups .group-card { padding: 1.3rem 1.5rem 1.5rem; }
 .sim-groups .group-card h3 { font-size: 1.25rem; }
-.sim-groups .table-scroll, :is(#sim-ranking-table, #sim-grp-ranking-table) .table-scroll { overflow-x: auto; }
-.sim-groups table, :is(#sim-ranking-table, #sim-grp-ranking-table) table { width: 100%; border-collapse: collapse; font-family: var(--font-grunge); font-size: 1.15rem; }
-.sim-groups th, .sim-groups td, :is(#sim-ranking-table, #sim-grp-ranking-table) th, :is(#sim-ranking-table, #sim-grp-ranking-table) td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-.sim-groups th, :is(#sim-ranking-table, #sim-grp-ranking-table) th {
+.sim-groups .table-scroll, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .table-scroll { overflow-x: auto; }
+.sim-groups table, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) table { width: 100%; border-collapse: collapse; font-family: var(--font-grunge); font-size: 1.15rem; }
+.sim-groups th, .sim-groups td, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.sim-groups th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) th {
   color: var(--text-dim);
   font-family: var(--font-grunge);
   font-size: .95rem;
@@ -1098,16 +1098,16 @@ body.modal-open { overflow: hidden; }
   white-space: normal; /* los encabezados largos ("Best Average Time") pueden pasar a 2 lineas en vez de forzar el ancho de la columna */
   max-width: 8em;
 }
-.sim-groups td.sim-rank, :is(#sim-ranking-table, #sim-grp-ranking-table) td.sim-rank { color: var(--text-muted); width: 1.4em; }
-.sim-groups td.sim-pb, .sim-groups td.sim-best, :is(#sim-ranking-table, #sim-grp-ranking-table) td.sim-pb, :is(#sim-ranking-table, #sim-grp-ranking-table) td.sim-best { font-family: var(--font-grunge); color: var(--text-dim); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-.sim-groups td.sim-pts, :is(#sim-ranking-table, #sim-grp-ranking-table) td.sim-pts { font-family: var(--font-grunge); color: var(--accent-2); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
-.sim-groups td.sim-hist, :is(#sim-ranking-table, #sim-grp-ranking-table) td.sim-hist { font-family: var(--font-grunge); font-weight: 700; letter-spacing: .12em; font-size: 1.2rem; }
+.sim-groups td.sim-rank, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td.sim-rank { color: var(--text-muted); width: 1.4em; }
+.sim-groups td.sim-pb, .sim-groups td.sim-best, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td.sim-pb, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td.sim-best { font-family: var(--font-grunge); color: var(--text-dim); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.sim-groups td.sim-pts, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td.sim-pts { font-family: var(--font-grunge); color: var(--accent-2); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.sim-groups td.sim-hist, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) td.sim-hist { font-family: var(--font-grunge); font-weight: 700; letter-spacing: .12em; font-size: 1.2rem; }
 .sim-res-w { color: #3ECF6E; }
 .sim-res-l { color: var(--accent-bright); }
-.sim-groups tr.sim-row-q, :is(#sim-ranking-table, #sim-grp-ranking-table) tr.sim-row-q { background: rgba(62, 207, 110, .1); }
-.sim-groups tr.sim-row-e, :is(#sim-ranking-table, #sim-grp-ranking-table) tr.sim-row-e { background: rgba(225, 70, 44, .1); }
-.sim-groups tr.sim-row-q td:first-child, :is(#sim-ranking-table, #sim-grp-ranking-table) tr.sim-row-q td:first-child { box-shadow: inset 3px 0 0 #3ECF6E; }
-.sim-groups tr.sim-row-e td:first-child, :is(#sim-ranking-table, #sim-grp-ranking-table) tr.sim-row-e td:first-child { box-shadow: inset 3px 0 0 var(--accent-bright); }
+.sim-groups tr.sim-row-q, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) tr.sim-row-q { background: rgba(62, 207, 110, .1); }
+.sim-groups tr.sim-row-e, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) tr.sim-row-e { background: rgba(225, 70, 44, .1); }
+.sim-groups tr.sim-row-q td:first-child, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) tr.sim-row-q td:first-child { box-shadow: inset 3px 0 0 #3ECF6E; }
+.sim-groups tr.sim-row-e td:first-child, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) tr.sim-row-e td:first-child { box-shadow: inset 3px 0 0 var(--accent-bright); }
 .sim-ranking-panel h3, .sim-direct-panel h3 { margin-bottom: .4rem; }
 .sim-ranking-panel .section-note, .sim-direct-panel .section-note { margin-bottom: 1rem; }
 .sim-direct-panel .sim-groups { margin-bottom: 0; }
@@ -1395,7 +1395,7 @@ body { font-size: 1.15rem; }
 .edition-vod, .edition-data-btn { font-family: var(--font-grunge); font-size: 1.1rem; }
 .live-status, .live-game, .live-badge { font-family: var(--font-grunge); font-size: 1.08rem; }
 .sim-log-line, .sim-log-group-label, .sim-legend { font-size: 1.15rem; }
-.sim-groups th, :is(#sim-ranking-table, #sim-grp-ranking-table) th { font-size: 1.02rem; }
+.sim-groups th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) th { font-size: 1.02rem; }
 .sim-seed-tag { font-size: 1.02rem; }
 .cd-lbl, .fact-label { font-size: 1.15rem; }
 .donors-msg { font-size: 1rem; }
@@ -1765,7 +1765,7 @@ body[data-tab="simulations"] main { max-width: min(1880px, 100%); }
 
 /* Simulador en celular: reglas en una columna, tabla de resultados con scroll propio y selects que no se salgan */
 @media (max-width: 560px) { .sim-rule { grid-template-columns: 1fr; gap: .2rem; } }
-#sim-log-races, #sim-grp-log-races { display: block; overflow-x: auto; min-width: 0; }
+#sim-log-races, #sim-grp-log-races, #sim-mix-log-races { display: block; overflow-x: auto; min-width: 0; }
 .sim-log-panel { min-width: 0; max-width: 100%; }
 #simulations select, #simulations input, #simulations label { max-width: 100%; min-width: 0; box-sizing: border-box; }
 .sim-groups > .group-card { min-width: 0; max-width: 100%; }
@@ -2238,10 +2238,10 @@ body[data-tab="qualifiers"] {
 /* Vista compacta: bloques mas anchos que la pagina y en columnas, para scrollear menos */
 .wide { width: min(96vw, 1700px); margin-left: calc(50% - min(48vw, 850px)); }
 .sim-rank-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; align-items: start; }
-.sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td { padding: .3rem .3rem; }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols table { font-size: 1rem; }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-pb, :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-best { font-size: .92rem; }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-hist { font-size: 1rem; letter-spacing: .04em; }
+.sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td { padding: .3rem .3rem; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols table { font-size: 1rem; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-pb, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-best { font-size: .92rem; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-hist { font-size: 1rem; letter-spacing: .04em; }
 /* Top 8: en columnas */
 .sim-direct-panel.wide tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
 .sim-direct-panel.wide thead { display: none; }
@@ -2256,23 +2256,23 @@ body[data-tab="qualifiers"] {
   .sim-direct-panel.wide tr { display: table-row; }
 }
 /* que las tablas entren enteras en su columna, sin barra de costado */
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols table { font-size: clamp(.72rem, .95vw - .05rem, .95rem); }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td { padding: .3rem .18rem; font-size: inherit; letter-spacing: 0; }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols th { white-space: normal; line-height: 1.15; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols table { font-size: clamp(.72rem, .95vw - .05rem, .95rem); }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td { padding: .3rem .18rem; font-size: inherit; letter-spacing: 0; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols th { white-space: normal; line-height: 1.15; }
 .sim-direct-panel.wide .sim-groups td { padding: .3rem .35rem; border-bottom: 0; }
 .sim-direct-panel.wide .sim-groups td.sim-pb { font-size: .95rem; }
 /* en columnas y en el celular no entra todo: las posiciones ocultan el PB (ya figura en los bombos) */
 @media (min-width: 1251px), (max-width: 620px) {
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols:not(.sim-pots) tr > :nth-child(3) { display: none; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols:not(.sim-pots) tr > :nth-child(3) { display: none; }
 }
 /* los dos bombos del sorteo, uno al lado del otro */
 @media (min-width: 721px) { .sim-rank-cols.sim-pots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sim-pots h4 { margin: .2rem 0 .4rem; color: var(--accent-bright); text-transform: uppercase; letter-spacing: .04em; }
-:is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols:not(.sim-pots) tr > :nth-child(4) { white-space: nowrap; }
+:is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols:not(.sim-pots) tr > :nth-child(4) { white-space: nowrap; }
 @media (max-width: 620px) {
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols th { font-size: .62rem; }
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-best { font-size: .8rem; }
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-hist { font-size: .85rem; letter-spacing: 0; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols th { font-size: .62rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-best { font-size: .8rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-hist { font-size: .85rem; letter-spacing: 0; }
 }
 .sim-direct-panel.wide .sim-groups table { font-size: clamp(.85rem, 1.1vw, 1.1rem); }
 .sim-direct-panel.wide .sim-groups td, .sim-direct-panel.wide .sim-groups td.sim-pb { padding: .25rem .2rem; font-size: inherit; }
@@ -2299,7 +2299,7 @@ body[data-tab="qualifiers"] {
 .sim-cmp-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--font-grunge); font-size: 1.05rem; }
 .sim-cmp-table th, .sim-cmp-table td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
 .sim-cmp-table thead th { color: var(--accent-bright); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
-.sim-cmp-table thead th:first-child { width: 24%; }
+.sim-cmp-table thead th:first-child { width: 19%; }
 .sim-cmp-table tbody th { color: var(--text-dim); font-weight: 400; }
 .sim-cmp-name { display: inline-block; margin-right: .8rem; }
 .sim-cmp-rec { white-space: nowrap; }
@@ -2323,15 +2323,17 @@ body[data-tab="qualifiers"] {
   /* comparacion: el titulo de cada fila arriba y los dos formatos abajo, uno al lado del otro */
   .sim-cmp-table, .sim-cmp-table thead, .sim-cmp-table tbody { display: block; }
   .sim-cmp-table { font-size: .9rem; }
-  .sim-cmp-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--border); }
+  .sim-cmp-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
   .sim-cmp-table th, .sim-cmp-table td { border-bottom: 0; padding: .35rem .2rem; letter-spacing: 0; }
   .sim-cmp-table tbody th { grid-column: 1 / -1; }
   .sim-cmp-table thead th:first-child { display: none; }
 }
 /* celulares chicos: que las posiciones entren sin correrse */
 @media (max-width: 389px) {
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols table { font-size: .72rem; }
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-hist { font-size: .78rem; }
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td.sim-best { font-size: .74rem; }
-  :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table) .sim-rank-cols td { padding-left: .1rem; padding-right: .1rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols table { font-size: .72rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-hist { font-size: .78rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td.sim-best { font-size: .74rem; }
+  :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols th, :is(#sim-ranking-table, #sim-grp-ranking-table, #sim-mix-ranking-table) .sim-rank-cols td { padding-left: .1rem; padding-right: .1rem; }
 }
+/* la tabla del Test 2 tiene una columna mas: en celular se oculta el historial */
+@media (max-width: 620px) { #sim-mix-ranking-table .sim-rank-cols tr > :nth-child(7) { display: none; } }
