@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:01:43.205Z",
+  "updatedAt": "2026-12-31T07:02:22.344Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -14,8 +14,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "c5tYNzmKsEU",
+      "title": "Hamba butuh tantangan",
+      "viewers": 0,
+      "embed": true
     },
     "NETJU": {
       "live": false,
