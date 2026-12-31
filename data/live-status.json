@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:49:54.477Z",
+  "updatedAt": "2026-12-31T05:01:04.782Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -30,11 +30,8 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": true,
-      "videoId": "s_mpSb1YMRE",
-      "title": "RE4 OG Challenge",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "VAL": {
       "live": false,
