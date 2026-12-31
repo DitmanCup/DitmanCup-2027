@@ -1,12 +1,9 @@
 {
-  "updatedAt": "2026-12-31T18:32:04.284Z",
+  "updatedAt": "2026-12-31T19:43:04.633Z",
   "youtube": {
     "seppp": {
-      "live": true,
-      "videoId": "ZJvCWneeut8",
-      "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 17,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
       "live": false,
