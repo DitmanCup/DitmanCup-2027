@@ -12,7 +12,7 @@ const TOURNAMENT_CONFIG = {
   // Apertura de las clasificatorias ("qualys"). Formato ISO con offset.
   // Qualifier window opens. ISO format with UTC offset.
   qualysOpen: '2026-12-26T00:00:00-03:00',      // abren: 26 dic 2026, 00:00 hora Argentina (UTC-3)
-  qualysClose: '2027-01-15T23:59:59-03:00',  // cierre: 15 ene 2027, fin del dia hora Argentina (UTC-3)
+  qualysClose: '2027-01-15T18:00:00-03:00',  // cierre: 15 ene 2027, 6 de la tarde, hora de Argentina y Uruguay (UTC-3)
   qualysTimeZone: 'America/Argentina/Buenos_Aires', // solo para mostrar la fecha siempre igual
 
   // Modo prueba: usa datos falsos en Grupos / Clasificatorias / Brackets.
@@ -3109,7 +3109,7 @@ function renderQualCountdown() {
   [['qcd-hours', h], ['qcd-mins', m], ['qcd-secs', Math.floor(diff / 1000)]].forEach(([id, n]) => setText(id, String(n).padStart(2, '0')));
   const ja = currentLang === 'ja';
   const date = close.toLocaleDateString(currentLang === 'es' ? 'es-ES' : LOCALES[currentLang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: TOURNAMENT_CONFIG.qualysTimeZone });
-  setText('qcd-date', t('countdown.closePrefix') + (ja ? '' : ' ') + date + (ja ? ' 23:59（UTC−3）' : ', 23:59 (UTC-3)'));
+  setText('qcd-date', t('countdown.closePrefix') + (ja ? '' : ' ') + date + (ja ? ' 18:00（UTC−3）' : ', 18:00 (UTC-3)'));
 }
 
 function renderCountdown() {
