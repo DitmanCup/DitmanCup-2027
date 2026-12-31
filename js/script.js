@@ -4435,11 +4435,12 @@ async function fetchCSV(url) {
 // (puestos 9-20 contra 21-32) y despues siempre entre los que van con las mismas
 // victorias, sin repetir rival. Clasifican los 8 con mas victorias (desempate:
 // promedio de las 2 mejores carreras) y completan el cuadro junto al Top 8 directo.
-// Con 24 corredores y 4 fechas nunca hay mas de 8 con 3 victorias: llegar a 3 es clasificar.
+// Con 24 corredores nunca hay mas de 8 con 3 victorias: llegar a 3 es clasificar. Con 3
+// victorias o 3 derrotas ya esta definido y no se juega mas (3-0 y 0-3 no juegan la cuarta).
 // Usa nombres y PBs reales de la comunidad, pero los resultados son al azar —
 // sirve para entender el formato, no predice nada real.
 const SIM_MAX_FECHAS = 4;
-const SIM_CLINCH = 3; // con 3 victorias ya estas adentro; con 3 derrotas ya no llegas
+const SIM_CLINCH = 3; // con 3 victorias estas adentro y con 3 derrotas afuera: no se juega mas
 const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabezas de serie
 
 const SIM_RUNNER_NAMES = [
@@ -4671,7 +4672,8 @@ function simSwissPairs(runners) {
 
 function simAdvanceFecha() {
   if (simFecha >= SIM_MAX_FECHAS) return;
-  const pairs = simFecha === 0 ? simPotPairs() : simSwissPairs(simStageRunners());
+  const alive = r => r.wins < SIM_CLINCH && r.history.length - r.wins < SIM_CLINCH;
+  const pairs = simFecha === 0 ? simPotPairs() : simSwissPairs(simStageRunners().filter(alive));
   const record = r => `${r.wins}-${r.history.length - r.wins}`;
   simLastRaces = pairs.map(([a, b]) => {
     const recA = record(a), recB = record(b);
@@ -4697,9 +4699,11 @@ function simBestAvg2(r) {
   return top2.reduce((sum, t) => sum + t, 0) / top2.length;
 }
 
-// Orden: victorias y, si empatan, promedio de las 2 mejores carreras. Clasifican los 8 primeros.
+// Orden: victorias, menos derrotas (el 3-0 queda arriba del 3-1) y promedio de las 2 mejores
+// carreras. Clasifican los 8 primeros.
 function simRankStage(members) {
-  return [...members].sort((a, b) => b.wins - a.wins || simBestAvg2(a) - simBestAvg2(b));
+  const losses = r => r.history.length - r.wins;
+  return [...members].sort((a, b) => b.wins - a.wins || losses(a) - losses(b) || simBestAvg2(a) - simBestAvg2(b));
 }
 function simStageRunners() { return simRunners.filter(r => !r.isTop8Seed); } // los 24 que juegan la fase suiza
 function simDirectSeeds() { return simRunners.filter(r => r.isTop8Seed).sort((a, b) => a.pbSeconds - b.pbSeconds); } // top 8 por PB, directo a Octavos
