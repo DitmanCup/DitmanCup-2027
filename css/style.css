@@ -12,10 +12,17 @@
   font-weight: 400;
   font-display: swap;
 }
+/* Las fuentes del juego traen vacias las letras con tilde: estas copias las tienen dibujadas (misma letra + la marca) */
+@font-face {
+  font-family: 'Biohazard Accents';
+  src: url('../assets/fonts/REBiohazard-acentos.ttf') format('truetype');
+  unicode-range: U+00C0-00C4, U+00C7-00CF, U+00D1-00D6, U+00D9-00DC, U+00E0-00E4, U+00E7-00EF, U+00F1-00F6, U+00F9-00FC;
+  font-display: swap;
+}
 @font-face {
   font-family: 'RE4 Remake';
-  src: url('../assets/fonts/RE4Remake.ttf') format('truetype');
-  unicode-range: U+0021-005D,U+005F-007E,U+00A3-00A9,U+00AB-00B1,U+00B4,U+00B6-00B8,U+00BB,U+00D7,U+00F7,U+0131,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+2044,U+20AC, U+0020;
+  src: url('../assets/fonts/RE4Remake-acentos.ttf') format('truetype');
+  unicode-range: U+0021-005D,U+005F-007E,U+00A1, U+00A3-00A9,U+00AB-00B1,U+00B4,U+00B6-00B8, U+00BF, U+00C0-00D6, U+00D9-00F6, U+00F9-00FC,U+00BB,U+00D7,U+00F7,U+0131,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+2044,U+20AC, U+0020;
   font-weight: 400;
   font-display: swap;
 }
@@ -42,7 +49,7 @@
 
   /* Biohazard: títulos grandes con textura. RE4 Remake: todo lo demás (legible).
      Virgula: acentos sueltos. Las 3 son de fan / gratis. */
-  --font-display: 'Biohazard Game Font', 'Virgula Vulgaris', 'RE4 Remake', 'Times New Roman', serif;
+  --font-display: 'Biohazard Game Font', 'Biohazard Accents', 'Virgula Vulgaris', 'RE4 Remake', 'Times New Roman', serif;
   --font-title: 'RE4 Remake', 'Virgula Vulgaris', 'Segoe UI', system-ui, sans-serif;
   --font-grunge: 'Virgula Vulgaris', 'RE4 Remake', cursive;
   --font-body: 'RE4 Remake', 'Virgula Vulgaris', 'Segoe UI', system-ui, sans-serif;
@@ -1758,7 +1765,7 @@ body[data-tab="simulations"] main { max-width: min(1880px, 100%); }
 
 /* Japones: las fuentes del sitio no tienen kana/kanji; se usa una fuente japonesa del sistema */
 :root[lang="ja"] {
-  --font-display: 'Biohazard Game Font', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-display: 'Biohazard Game Font', 'Biohazard Accents', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --font-title: 'RE4 Remake', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --font-grunge: 'Virgula Vulgaris', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --font-body: 'RE4 Remake', 'Yu Gothic UI', 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
@@ -2091,81 +2098,6 @@ html[lang="pt"] .pred-when, html[lang="pt"] .sched-day-date { text-transform: no
 html[lang="pt"] .sched-day-date { display: inline-block; }
 html[lang="pt"] .pred-when::first-letter, html[lang="pt"] .sched-day-date::first-letter { text-transform: uppercase; }
 
-/* Portugues: las fuentes del juego (RE4 Remake / Biohazard) dibujan todo en mayusculas, y las letras con tilde
-   (ç, ã, õ, í...) salian en minuscula de otra fuente y se veian raras. Esos textos pasan a mayusculas de verdad (Ç, Ã, Õ, Í)
-   y esas letras se toman de una fuente comun del sistema, que si tiene mayusculas con tilde. */
-@font-face {
-  font-family: 'Accent Safe';
-  src: local('Segoe UI'), local('Helvetica Neue'), local('Roboto'), local('Arial');
-  unicode-range: U+00A1, U+00BF, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0152-0153;
-  size-adjust: 86%;   /* para que la letra con tilde tenga el mismo tamaño que las de las fuentes del juego */
-}
-html[lang="pt"] {
-  --font-display: 'Accent Safe', 'Biohazard Game Font', 'Virgula Vulgaris', 'RE4 Remake', 'Times New Roman', serif;
-  --font-title: 'Accent Safe', 'RE4 Remake', 'Virgula Vulgaris', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Accent Safe', 'RE4 Remake', 'Virgula Vulgaris', 'Segoe UI', system-ui, sans-serif;
-}
-html[lang="pt"] h1,
-html[lang="pt"] h2,
-html[lang="pt"] h3,
-html[lang="pt"] .brand-name,
-html[lang="pt"] .lang-btn,
-html[lang="pt"] .tab-btn,
-html[lang="pt"] .hero-links a,
-html[lang="pt"] .cd-num,
-html[lang="pt"] .cd-sep,
-html[lang="pt"] .fact-number,
-html[lang="pt"] .intro-text p,
-html[lang="pt"] .block-badge,
-html[lang="pt"] .round-title,
-html[lang="pt"] .standings-wrapper th,
-html[lang="pt"] .standings-wrapper td.num,
-html[lang="pt"] .donate-btn,
-html[lang="pt"] .org-tier,
-html[lang="pt"] .team-name,
-html[lang="pt"] .social-links a,
-html[lang="pt"] .edition-year,
-html[lang="pt"] .podium-name,
-html[lang="pt"] .podium-name .tbd,
-html[lang="pt"] .prize-label,
-html[lang="pt"] .prize-amount,
-html[lang="pt"] .edition-vod,
-html[lang="pt"] .edition-data-btn,
-html[lang="pt"] .clips-section-title,
-html[lang="pt"] .live-meta a,
-html[lang="pt"] .live-badge,
-html[lang="pt"] .live-name,
-html[lang="pt"] #test-banner,
-html[lang="pt"] .sim-rule-label,
-html[lang="pt"] .sched-day-n,
-html[lang="pt"] .donors-title,
-html[lang="pt"] .donors-table th,
-html[lang="pt"] .donors-thanks strong,
-html[lang="pt"] .donors-thanks span,
-html[lang="pt"] .donors-donate,
-html[lang="pt"] .donors-src,
-html[lang="pt"] .donors-table td.donor-amt,
-html[lang="pt"] .intro-card strong,
-html[lang="pt"] .dl-amt,
-html[lang="pt"] .trailer-title,
-html[lang="pt"] .trailer-yt,
-html[lang="pt"] .live-meta a.live-watch,
-html[lang="pt"] .live-tt,
-html[lang="pt"] .pred-btn,
-html[lang="pt"] .pred-sub,
-html[lang="pt"] .pred-round > summary,
-html[lang="pt"] .pred-side,
-html[lang="pt"] .pred-pts,
-html[lang="pt"] .pred-board th,
-html[lang="pt"] .pred-player,
-html[lang="pt"] .live-card.is-tiktok .live-play-tt,
-html[lang="pt"] .wg-cur,
-html[lang="pt"] .wg-item-kind,
-html[lang="pt"] .wg-h,
-html[lang="pt"] .wg-hud-c,
-html[lang="pt"] .user-avatar,
-html[lang="pt"] .user-menu-btn,
-html[lang="pt"] .user-login { text-transform: uppercase; }
 
 /* Lista desplegable propia del panel "Try yourself" (misma fuente que el resto de la pagina) */
 .sim-swap select.dd-native { display: none; }

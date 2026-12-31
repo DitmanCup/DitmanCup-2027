@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231f">
+<link rel="stylesheet" href="css/style.css?v=20261231h">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -123,11 +123,6 @@
         </a>
       </div>
 
-      <div class="join-cta">
-        <h2 class="join-title" data-i18n="join.title">Willing to participate?</h2>
-        <p data-i18n="join.body">Fill out this form to sign up. Then play the qualifiers to try to make it into the tournament.</p>
-        <a class="donate-btn" href="https://forms.gle/fCxAgJ7MiwwNLEex7" target="_blank" rel="noopener" data-i18n="join.btn">Fill out the form</a>
-      </div>
     </div>
 
     <div class="trailer-block">
@@ -166,36 +161,6 @@
       <p class="donors-src" id="donors-src" hidden></p>
     </aside>
 
-    <div class="intro-text">
-      <h2 class="intro-title" data-i18n="intro.title">Welcome to the Ditman Cup 2027</h2>
-      <p class="intro-lead" data-i18n="intro.lead">Everything you need to follow the tournament, in one place.</p>
-      <ul class="intro-links">
-        <li><button type="button" class="intro-card" data-go="qualifiers"><strong data-i18n="nav.qualifiers">Qualifiers</strong><span data-i18n="intro.dq">Live leaderboard and sheet</span></button></li>
-        <li><button type="button" class="intro-card" data-go="live"><strong data-i18n="nav.live">Live</strong><span data-i18n="intro.dl">Watch the runners play</span></button></li>
-        <li><button type="button" class="intro-card" data-go="simulations"><strong data-i18n="nav.simulations">Simulations</strong><span data-i18n="intro.d4">Play through the format yourself</span></button></li>
-        <li><button type="button" class="intro-card intro-card-play" data-go="predictions"><strong data-i18n="intro.t5">Play</strong><span data-i18n="intro.d5">Predict matches and bet PTAS</span></button></li>
-      </ul>
-    </div>
-
-      <div class="countdown" id="countdown" aria-live="polite">
-        <p class="countdown-label" data-i18n="countdown.label">Until the qualifiers open</p>
-        <div class="countdown-clock" id="countdown-clock">
-          <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl" data-i18n="countdown.days">days</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl" data-i18n="countdown.hours">hours</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl" data-i18n="countdown.mins">min</span></div>
-          <div class="cd-sep">:</div>
-          <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl" data-i18n="countdown.secs">sec</span></div>
-        </div>
-        <p class="countdown-date" id="countdown-date"></p>
-      </div>
-
-      <div class="hero-facts">
-        <div class="fact"><span class="fact-number" id="fact-runners">32</span><span class="fact-label" data-i18n="facts.runners">runners</span></div>
-        <div class="fact"><span class="fact-number" id="fact-groups">3</span><span class="fact-label" data-i18n="facts.groups">groups</span></div>
-        <div class="fact"><span class="fact-number" id="fact-qualify">8</span><span class="fact-label" data-i18n="facts.qualify">qualify directly</span></div>
-      </div>
   </section>
 
   <section id="sorteo" class="tab-panel" tabindex="-1">
@@ -234,7 +199,7 @@
       <button type="button" class="qual-view" data-qv="sheet" aria-pressed="false" data-i18n="qual.view.sheet">Sheet</button>
     </div>
     <div data-qp="table" hidden>
-      <div id="qual-container"><p class="loading-msg" data-i18n="qual.loading">Loading the table…</p></div>
+      <div id="qual-container"><p class="loading-msg" data-i18n="qual.loading">Loading the leaderboard…</p></div>
     </div>
     <div data-qp="sheet" hidden>
       <p class="qual-sheet-link"><a class="qual-video" href="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/edit?gid=1240403995" target="_blank" rel="noopener" data-i18n="qual.sheetOpen">Open in Google Sheets</a></p>
@@ -261,19 +226,9 @@
   </section>
 
   <section id="simulations" class="tab-panel sim-panel" tabindex="-1">
-    <h2 data-i18n="sim.title">Simulator — Nations League–style format</h2>
-    <div class="sim-intro">
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r1.l">Direct</span><span class="sim-rule-text" data-i18n="sim.r1.t">The Top 8 from qualifiers skip the groups and go straight to the Round of 16.</span></div>
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r2.l">Groups</span><span class="sim-rule-text" data-i18n="sim.r2.t">The other 24 play 3 groups of 8 over 4 rounds. One BO1 per round, inside your group.</span></div>
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r3.l">Movement</span><span class="sim-rule-text" data-i18n="sim.r3.t">Win and you move up a group. Lose and you move down.</span></div>
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r4.l">Points</span><span class="sim-rule-text" data-i18n="sim.r4.t">Win: 2 pts in Group 1, 1 pt in Groups 2 and 3. Lose by under 30s: bonus of +1 (Group 1) or +0.5 (Groups 2 and 3).</span></div>
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r5.l">Qualify</span><span class="sim-rule-text" data-i18n="sim.r5.t">After round 4 the 8 best by points join the Round of 16. Tiebreak: average of your 2 best races.</span></div>
-      <div class="sim-rule"><span class="sim-rule-label" data-i18n="sim.r6.l">Matchups</span><span class="sim-rule-text" data-i18n="sim.r6.t">The 4 runners who drop together cannot face each other in the next round, and the same goes for those who climb into Group 2 or 3. In Group 1 the rule is lifted for climbers, so the winners who stay can meet each other. You never get the same opponent twice.</span></div>
-      <p class="sim-proposal" data-i18n="sim.proposal">Format proposal — not final yet.</p>
-    </div>
-
+    <h2 data-i18n="sim.title">Simulator</h2>
     <div class="sim-bracket-panel sim-direct-panel" id="sim-direct-panel">
-      <h3 data-i18n="sim.directTitle">Top 8 — direct qualifiers to the Round of 16</h3>
+      <h3 data-i18n="sim.directTitle">Top 8</h3>
       <p class="section-note" data-i18n="sim.directNote">The 8 fastest qualifier times skip the group stage entirely: they're seeded straight into the Round of 16.</p>
       <div id="sim-direct-list"></div>
     </div>
@@ -309,7 +264,7 @@
 
     <div class="sim-bracket-panel sim-ranking-panel" id="sim-ranking-panel">
       <h3 data-i18n="sim.rankingTitle">Overall ranking — sorted by points only</h3>
-      <p class="section-note" data-i18n="sim.rankingNote">All 32 runners in a single table, sorted highest to lowest points (no group tiebreaks, no separate tables). The top 16 are the qualifiers.</p>
+      <p class="section-note" data-i18n="sim.rankingNote">All 32 runners in a single leaderboard, sorted highest to lowest points (no group tiebreaks, no separate leaderboards). The top 16 are the qualifiers.</p>
       <div id="sim-ranking-table"></div>
     </div>
     <div class="groups-grid sim-groups" id="sim-groups"></div>
@@ -333,7 +288,6 @@
     </div>
 
 
-    <p class="section-note sim-footnote" data-i18n="sim.footer">Simulation with placeholder data — meant to explain the format, not to predict real results.</p>
   </section>
 
   <section id="predictions" class="tab-panel" tabindex="-1">
@@ -547,7 +501,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231f"></script>
+<script src="js/script.js?v=20261231h"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>
