@@ -2359,3 +2359,5 @@ body[data-tab="qualifiers"] {
 .sh-line { font-size: 1.15rem; line-height: 1.7; }
 .sh-rival { color: var(--text-dim); }
 .sim-history li.sh-none { border-left-color: var(--surface-alt); color: var(--text-dim); }
+/* nombres largos en las tablas del simulador: en celular se cortan con puntos */
+@media (max-width: 620px) { .sim-rank-cols .sim-who { display: inline-block; max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; } }

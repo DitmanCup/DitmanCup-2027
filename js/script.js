@@ -40,7 +40,7 @@ const SHEET_URLS = {
 // Clave: nombre del corredor en minúsculas. / Key: runner name, lowercased.
 const RUNNER_FLAGS = {
   mike: 'US', 'bang gori': 'ID', vynzz: 'CL', libee: 'ID', fiveskill: 'IT', itzciro: 'MX', ryzont: 'AR', ezequiel: 'AR', chacoide: 'AR', chanwi: 'CO', neuroticc_: 'AR', vitor_g0m: 'BR', danny: 'CO', skywolf: 'EC', manzoo: 'IN', mohmmad: 'JO', sonaholic: 'US',
-  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'm4tiuss_': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US', 'bigbloo': 'US', 'infa': 'CO', 'ydemon': 'PT', 'alan': 'AR', 'gabriel': 'BO',
+  'joker': 'UY', 'pocho': 'AR', 'otaku': 'BR', 'matt': 'AR', 'mateo': 'AR', '_val_': 'ID', 'aiden': 'MX', 'luis': 'FR', 'cacio': 'IT', 'pixie': 'CL', 'nobu': 'PE', 'novi': 'AR', 'matiusss': 'EC', 'm4tiuss_': 'EC', 'abdou': 'DZ', 'dolph': 'JP', 'gui19_': 'BR', 'nanon': 'AR', 'franco': 'AR', 'alvinnn': 'ID', 'fedo': 'ID', 'shula': 'US', 'bigbloo': 'US', 'infa': 'CO', 'ydemon': 'PT', 'alan': 'AR', alantecnologiaymas: 'AR', 'gabriel': 'BO',
   jokeruy: 'UY',
   sawken: 'AR',
   pochoide: 'AR',
@@ -259,6 +259,8 @@ const QUAL_CHANNELS = {
   ezequiel: ['ezequiel_kazama'], frit: ['fritrrs'], champt: ['mrchampppt'], luis: ['luis_sera'], shula: ['shularune'], chanwi: ['chanwii'],
 };
 // Si la hoja todavia no cargo, se muestra a todos como antes
+// Nombre de la hoja -> nombre que se muestra en la leaderboard (en el simulador va en SIM_SHEET_ALIAS)
+const RUNNER_RENAME = { mike: 'MikeWavRR', alan: 'alantecnologiaymas' };
 function qualRunnerFilter() {
   if (!lastStandingsRows || !lastStandingsRows.length) return () => true;
   const set = new Set(['ditmancup']);
@@ -3515,6 +3517,7 @@ function renderQualifiers() {
   const list = lastStandingsRows
     .map(r => ({ r, name: pickVal(r, ['Runner', 'Corredor']), time: pickVal(r, ['Qualifiers PB']) }))
     .filter(x => x.name && parseRaceTime(x.time) != null)
+    .map(x => ({ ...x, name: RUNNER_RENAME[x.name.toLowerCase()] || x.name }))
     .sort((x, y) => (parseRaceTime(x.time) ?? Infinity) - (parseRaceTime(y.time) ?? Infinity));
   const count = list.length;
   const trs = [];   // { out: fila de eliminados, zone: encabezado de zona, html }
@@ -4628,9 +4631,9 @@ const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabez
 
 const SIM_RUNNER_NAMES = [
   'JokerUY', 'Sawken', 'Pochoide', 'Missing', '4rcadan', 'OtakuXD', 'MattGael', 'MateoUsh27',
-  'savitrue', 'aiden', 'VAL', 'M4tiuss_', 'Mike', 'caciottafresca', 'Pixiesaki', 'Razie',
+  'savitrue', 'aiden', 'VAL', 'M4tiuss_', 'MikeWavRR', 'caciottafresca', 'Pixiesaki', 'Razie',
   'Gui19', 'novi_fan', 'abdou_mz', 'alvinnn', 'HannNrY', 'Vechman', 'Nanon', 'franco',
-  'Ryllmen', 'InfamousLoL8', 'Bang Gori', 'gabriel', 'ydemon', 'bigbloo', 'alan', 'Vynzz',
+  'Ryllmen', 'InfamousLoL8', 'Bang Gori', 'gabriel', 'ydemon', 'bigbloo', 'alantecnologiaymas', 'Vynzz',
 ];
 // Plantel = Top 32 de las clasificatorias al 31/12/2026. PBs (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
 // Planilla del organizador, actualizada el 31/12/2026 (speedrun.com y hoja de clasificatorias). Si el PB ya estaba cargado con el mismo segundo se conservan sus centesimas
@@ -4762,7 +4765,7 @@ function simRosterDefault() { return (simLiveRoster || SIM_RUNNER_NAMES.map((nam
 // Nombre en la hoja -> nombre en el simulador, cuando no son iguales
 const SIM_SHEET_ALIAS = {
   joker: 'JokerUY', pocho: 'Pochoide', otaku: 'OtakuXD', matt: 'MattGael', mateo: 'MateoUsh27', _val_: 'VAL', luis: 'luis_sera',
-  cacio: 'caciottafresca', matiusss: 'M4tiuss_', gui19_: 'Gui19', pixie: 'Pixiesaki', novi: 'novi_fan', abdou: 'abdou_mz', infa: 'InfamousLoL8',
+  cacio: 'caciottafresca', matiusss: 'M4tiuss_', gui19_: 'Gui19', pixie: 'Pixiesaki', novi: 'novi_fan', abdou: 'abdou_mz', infa: 'InfamousLoL8', mike: 'MikeWavRR', alan: 'alantecnologiaymas',
 };
 
 function simApplyQualifiers(rows) {
