@@ -744,9 +744,9 @@ const I18N = {
     'sim.standings': 'Posiciones',
     'sim.grpRankingTitle': 'Ranking de grupos',
     'sim.fmtSwiss': 'Fase suiza',
-    'sim.fmtNew': 'nuevo',
+    'sim.fmtTest': 'Test',
     'sim.fmtGroups': '3 grupos con ascensos',
-    'sim.fmtOld': 'anterior',
+    'sim.fmtCurrent': 'Actual',
     'sim.fmtSwissRules': 'La ronda 1 se sortea entre dos bombos; despues jugas contra alguien con las mismas victorias, sin repetir rival. Con 3 victorias clasificas y con 3 derrotas quedas afuera. Pasan 8 (desempate: promedio de tus 2 mejores carreras).',
     'sim.fmtGroupsRules': '3 grupos de 8. El que gana sube de grupo y el que pierde baja. Ganar vale 2 pts en el Grupo 1 y 1 pt en los Grupos 2 y 3; perder por menos de 30 s suma 1 pt en el Grupo 1 y 0.5 en los otros. Pasan los 8 con mas puntos.',
     'sim.cmpNote': 'Los dos formatos corren a la vez con los mismos corredores, y en cada ronda cada uno hace el mismo tiempo en los dos: lo que cambia es solo por el formato.',
@@ -1251,9 +1251,9 @@ const I18N = {
     'sim.standings': 'Standings',
     'sim.grpRankingTitle': 'Group stage ranking',
     'sim.fmtSwiss': 'Swiss stage',
-    'sim.fmtNew': 'new',
+    'sim.fmtTest': 'Test',
     'sim.fmtGroups': '3 groups with promotion',
-    'sim.fmtOld': 'previous',
+    'sim.fmtCurrent': 'Current',
     'sim.fmtSwissRules': 'Round 1 is drawn between two pots; after that you face someone with the same number of wins, never the same rival twice. 3 wins puts you through and 3 losses puts you out. 8 advance (tiebreak: average of your best 2 races).',
     'sim.fmtGroupsRules': '3 groups of 8. Win and you move up a group, lose and you move down. A win is worth 2 pts in Group 1 and 1 pt in Groups 2 and 3; losing by less than 30 s earns 1 pt in Group 1 and 0.5 in the others. The 8 with most points advance.',
     'sim.cmpNote': 'Both formats run at once with the same runners, and in each round every runner posts the same time in both: any difference comes from the format alone.',
@@ -1636,9 +1636,9 @@ const I18N = {
     'sim.standings': 'Klasemen',
     'sim.grpRankingTitle': 'Peringkat fase grup',
     'sim.fmtSwiss': 'Fase Swiss',
-    'sim.fmtNew': 'baru',
+    'sim.fmtTest': 'Tes',
     'sim.fmtGroups': '3 grup dengan promosi',
-    'sim.fmtOld': 'sebelumnya',
+    'sim.fmtCurrent': 'Saat ini',
     'sim.fmtSwissRules': 'Ronde 1 diundi antara dua pot; setelah itu kamu melawan runner dengan jumlah kemenangan yang sama, tanpa lawan yang sama dua kali. 3 kemenangan berarti lolos, 3 kekalahan berarti tersingkir. 8 runner lolos (penentu: rata-rata 2 race terbaik).',
     'sim.fmtGroupsRules': '3 grup berisi 8. Menang naik grup, kalah turun grup. Kemenangan bernilai 2 poin di Grup 1 dan 1 poin di Grup 2 dan 3; kalah dengan selisih kurang dari 30 detik mendapat 1 poin di Grup 1 dan 0.5 di grup lain. 8 runner dengan poin terbanyak lolos.',
     'sim.cmpNote': 'Kedua format berjalan bersamaan dengan runner yang sama, dan di setiap ronde tiap runner mencatat waktu yang sama di keduanya: perbedaannya hanya berasal dari format.',
@@ -2144,9 +2144,9 @@ const I18N = {
     'sim.standings': '順位表',
     'sim.grpRankingTitle': 'グループステージ総合順位',
     'sim.fmtSwiss': 'スイスステージ',
-    'sim.fmtNew': '新案',
+    'sim.fmtTest': 'テスト',
     'sim.fmtGroups': '昇降格ありの3グループ',
-    'sim.fmtOld': '旧案',
+    'sim.fmtCurrent': '現行',
     'sim.fmtSwissRules': '第1ラウンドは2つのポットから抽選し、その後は同じ勝利数の相手と対戦します（同じ相手との再戦なし）。3勝で通過、3敗で敗退。8人が通過します（同成績は上位2レースの平均タイム）。',
     'sim.fmtGroupsRules': '8人ずつの3グループ。勝てば昇格、負ければ降格。勝利はグループ1で2点、グループ2と3で1点。30秒未満の差で負けた場合はグループ1で1点、それ以外は0.5点。ポイント上位8人が通過します。',
     'sim.cmpNote': '2つの形式は同じ走者で同時に進み、各ラウンドで走者は両方とも同じタイムを出します。違いは形式だけによるものです。',
@@ -2761,9 +2761,9 @@ const I18N = {
     'sim.standings': 'Classificação',
     'sim.grpRankingTitle': 'Ranking dos grupos',
     'sim.fmtSwiss': 'Fase suíça',
-    'sim.fmtNew': 'novo',
+    'sim.fmtTest': 'Teste',
     'sim.fmtGroups': '3 grupos com acesso',
-    'sim.fmtOld': 'anterior',
+    'sim.fmtCurrent': 'Atual',
     'sim.fmtSwissRules': 'A rodada 1 é sorteada entre dois potes; depois você enfrenta alguém com o mesmo número de vitórias, sem repetir adversário. Com 3 vitórias você se classifica e com 3 derrotas está fora. Passam 8 (desempate: média das suas 2 melhores corridas).',
     'sim.fmtGroupsRules': '3 grupos de 8. Quem vence sobe de grupo e quem perde desce. Vencer vale 2 pts no Grupo 1 e 1 pt nos Grupos 2 e 3; perder por menos de 30 s vale 1 pt no Grupo 1 e 0.5 nos outros. Passam os 8 com mais pontos.',
     'sim.cmpNote': 'Os dois formatos rodam ao mesmo tempo com os mesmos corredores, e em cada rodada cada um faz o mesmo tempo nos dois: a diferença vem só do formato.',
@@ -4549,11 +4549,11 @@ async function fetchCSV(url) {
 // victorias o 3 derrotas ya esta definido y no se juega mas (3-0 y 0-3 no juegan la cuarta).
 // Usa nombres y PBs reales de la comunidad, pero los resultados son al azar —
 // sirve para entender el formato, no predice nada real.
-// Al lado corre el formato anterior (3 grupos con ascensos) con los mismos corredores y los mismos
+// Al lado corre el formato actual del torneo (3 grupos con ascensos; la suiza es la prueba) con los mismos corredores y los mismos
 // tiempos por ronda, para poder comparar. El cuadro de Octavos sale de la fase suiza.
 const SIM_MAX_FECHAS = 4;
 const SIM_CLINCH = 3; // con 3 victorias estas adentro y con 3 derrotas afuera: no se juega mas
-const SIM_GRP_SIZE = 8, SIM_GRP_COUNT = 3, SIM_GRP_CLOSE = 30; // formato anterior; derrota ajustada = por menos de 30 s
+const SIM_GRP_SIZE = 8, SIM_GRP_COUNT = 3, SIM_GRP_CLOSE = 30; // formato de 3 grupos; derrota ajustada = por menos de 30 s
 const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabezas de serie
 
 const SIM_RUNNER_NAMES = [
@@ -4737,7 +4737,7 @@ function simInitRunners() {
   simLastRaces = [];
   simBracketReady = false;
   simWB = null;
-  // Los mismos 24 en el formato anterior (comparten "luck"): 9-16 al Grupo 1, 17-24 al 2 y 25-32 al 3
+  // Los mismos 24 en el formato de 3 grupos (comparten "luck"): 9-16 al Grupo 1, 17-24 al 2 y 25-32 al 3
   simGrpRunners = simRunners.slice(8).map((r, i) => ({
     ...r, opponents: [], history: [], raceTimes: [], wins: 0, points: 0, group: Math.floor(i / SIM_GRP_SIZE) + 1,
     bestTime: Infinity, lastTime: Infinity, lastMove: null, cohort: null,
@@ -4841,7 +4841,7 @@ function simDirectSeeds() { return simRunners.filter(r => r.isTop8Seed).sort((a,
 function simStageQualifiers() { return simRankStage(simStageRunners()).slice(0, 8); } // los 8 mejores de la fase suiza
 function simQualifiers() { return [...simDirectSeeds(), ...simStageQualifiers()]; } // 16 en total
 
-// ---- Formato anterior: 3 grupos de 8; el que gana sube de grupo y el que pierde baja ----
+// ---- Formato actual: 3 grupos de 8; el que gana sube de grupo y el que pierde baja ----
 // Ganar vale 2 pts en el Grupo 1 y 1 pt en el 2 y el 3. Perder por menos de 30 s suma 1 pt en el 1 y 0.5 en el 2 y el 3.
 // Clasifican los 8 con mas puntos (desempate: promedio de las 2 mejores carreras).
 function simGrpMatch(list, ok) {
@@ -5146,7 +5146,7 @@ function simLogTable(races, tagKey, tag, extraKey, extra) {
     <tbody>${rows}</tbody></table></div>`;
 }
 
-// Formato anterior: las 3 tarjetas de grupo, la tabla unica por puntos y los resultados de la ronda
+// Formato de 3 grupos: las 3 tarjetas de grupo, la tabla unica por puntos y los resultados de la ronda
 function simRenderGroups() {
   const cards = document.getElementById('sim-grp-cards');
   if (!cards) return;
