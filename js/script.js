@@ -245,8 +245,29 @@ const RE4_LIVE_CHANNELS = [
   'gabrielsinmarr', 'redshines', 'MrMuba', 'Ninazerotwo', 'Gallardd', 'iiLanceLM', 'nobu_22',
   'Neuroticc_', 'derekt21288', 'yuushi_1234', 'ezequiel_kazama', 'yisuseldragon', 'otakuterere',
   'luis_sera', 'joydurnyup', 'M4tiuss_', 'orchlon', 'droprecks', 'spicee', 'thecarpenter', 'androschka02', 'vynzsaki', 'yayostrife', 'nanonsbz', 'alantecnologiaymas', 'savitrue',
-  'bazooka_ttv', 'guidezenove', 'itzcirooo', 'enzorzt_', 'ydemon40', 'spartanfinix117',
+  'bazooka_ttv', 'guidezenove', 'itzcirooo', 'enzorzt_', 'ydemon40', 'spartanfinix117', 'bigbloo77', 'matius2005q',
 ];
+
+// Vivos con vista previa: solo quienes estan en la leaderboard de clasificatorias (y el canal del torneo).
+// Nombre en la hoja (minusculas) -> sus canales, cuando no se llaman igual que en la hoja.
+const QUAL_CHANNELS = {
+  joker: ['jokeruy'], sawken: ['sawkenn'], pocho: ['pochiel_'], otaku: ['otakuterere'], mateo: ['mateoush27'], matt: ['mattgael'],
+  aiden: ['aidenfear'], matiusss: ['m4tiuss_', 'matius2005q'], pixie: ['pixieesaki'], razie: ['raziecr'], gui19_: ['guidezenove'],
+  novi: ['novi_fan'], mike: ['mikewavrr'], _val_: ['val'], nanon: ['nanonsbz'], infa: ['infamouslol8'], abdou: ['abdou_mz'],
+  gabriel: ['gabrielsinmarr'], ydemon: ['ydemon40'], alan: ['alantecnologiaymas'], bigbloo: ['bigbloo77'], franco: ['francobv17'],
+  vynzz: ['vynzsaki'], nobu: ['nobu_22'], dolph: ['doradori_dolph'], fedo: ['fedo_ras'], itzciro: ['itzcirooo'], ryzont: ['enzorzt_'],
+  ezequiel: ['ezequiel_kazama'], frit: ['fritrrs'], champt: ['mrchampppt'], luis: ['luis_sera'], shula: ['shularune'], chanwi: ['chanwii'],
+};
+// Si la hoja todavia no cargo, se muestra a todos como antes
+function qualRunnerFilter() {
+  if (!lastStandingsRows || !lastStandingsRows.length) return () => true;
+  const set = new Set(['ditmancup']);
+  lastStandingsRows.forEach(r => {
+    const n = String(pickVal(r, ['Runner', 'Corredor']) || '').trim().toLowerCase();
+    if (n) [n, ...(QUAL_CHANNELS[n] || [])].forEach(k => set.add(k));
+  });
+  return name => set.has(String(name || '').toLowerCase());
+}
 
 // Runners que streamean en YouTube. No hay forma sin API key de saber si están
 // en vivo, así que el card lleva a youtube.com/.../live (YouTube redirige al
@@ -4173,14 +4194,16 @@ async function renderLive() {
 
   // Arriba (en vivo) solo los de Twitch que estan jugando Resident Evil 4; el resto va abajo con el roster
   const isRE4 = r => r.live && /resident\s*evil\s*4/i.test((r.stream.game && r.stream.game.name) || '');
-  const offRows = rows.filter(r => !isRE4(r));
+  const isRunner = qualRunnerFilter();
+  const isTop = r => isRE4(r) && isRunner(r.ch);
+  const offRows = rows.filter(r => !isTop(r));
 
   // Los canales de YouTube que estan en vivo ahora (el link del vivo cambia, viene del chequeo automatico)
   // Si ese runner esta en vivo en Twitch (RE4), su YouTube no va como tarjeta aparte: es un boton de la de Twitch
-  const re4Ch = new Set(rows.filter(isRE4).map(r => r.ch.toLowerCase()));
+  const re4Ch = new Set(rows.filter(isTop).map(r => r.ch.toLowerCase()));
   const ytOf = ch => yt.find(c => c.twitch && c.twitch.toLowerCase() === ch.toLowerCase());
   const ytHref = c => c.url || (c.id ? `https://www.youtube.com/channel/${c.id}/live` : '');
-  const ytLive = yt.filter(c => ytStatus[c.name] && ytStatus[c.name].live && !(c.twitch && re4Ch.has(c.twitch.toLowerCase())))
+  const ytLive = yt.filter(c => ytStatus[c.name] && ytStatus[c.name].live && isRunner(c.name) && !(c.twitch && re4Ch.has(c.twitch.toLowerCase())))
     .map(c => ({ kind: 'yt', name: c.name, tiktok: c.tiktok, ...ytStatus[c.name] }));
 
   // Kick: igual que en Twitch, arriba solo los que juegan Resident Evil 4
@@ -4188,11 +4211,11 @@ async function renderLive() {
     const k = extra.kick[slug.toLowerCase()] || {};
     return { kind: 'kick', slug, name: k.name || slug, live: !!k.live, game: k.game || '', viewers: k.viewers || 0, thumb: k.thumb || '', followers: k.followers || 0 };
   });
-  const kickTop = kickRows.filter(r => r.live && /resident\s*evil\s*4/i.test(r.game));
+  const kickTop = kickRows.filter(r => r.live && /resident\s*evil\s*4/i.test(r.game) && isRunner(r.slug));
   const kickOther = kickRows.filter(r => !kickTop.includes(r));
 
   // Todos los vivos juntos, de mas a menos espectadores
-  const liveRows = rows.filter(isRE4)
+  const liveRows = rows.filter(isTop)
     .map(r => ({ kind: 'tw', ch: r.ch, name: r.name, tiktok: TWITCH_TIKTOK[r.ch.toLowerCase()], alt: ytOf(r.ch), viewers: (r.stream && r.stream.viewersCount) || 0 }))
     .concat(ytLive.map(r => ({ ...r, viewers: r.viewers || 0 })))
     .concat(kickTop)
@@ -4201,7 +4224,7 @@ async function renderLive() {
   // por otra plataforma, su TikTok es un boton de esa tarjeta
   const ttNames = ttHandles();
   const ttShown = new Set(liveRows.map(r => r.tiktok && r.tiktok.toLowerCase()).filter(Boolean));
-  ttState.rows.filter(r => ttNames.has(r.handle) && !ttShown.has(r.handle))
+  ttState.rows.filter(r => ttNames.has(r.handle) && !ttShown.has(r.handle) && isRunner(ttNames.get(r.handle)))
     .forEach(r => liveRows.push({ kind: 'tt', handle: r.handle, name: ttNames.get(r.handle), viewers: 0 }));
 
   // Cantidad de vivos de Resident Evil 4 junto a la pestaña Live del menu
@@ -4272,7 +4295,7 @@ async function renderLive() {
 
   const offCards = offRows.map(r => {
     const href = `https://twitch.tv/${encodeURIComponent(r.ch)}`;
-    const status = esc(t(r.live ? 'live.otherGame' : 'live.off'));
+    const status = esc(t(isRE4(r) ? 'live.on' : r.live ? 'live.otherGame' : 'live.off'));
     const tt = TWITCH_TIKTOK[r.ch.toLowerCase()];
     const y = ytOf(r.ch);
     if (tt || y) return `<div class="live-card is-off">
@@ -4286,20 +4309,22 @@ async function renderLive() {
 
   // Los de YouTube que estan en vivo ya salieron arriba; el resto queda en el listado
   // (los que tienen Twitch en la lista ya llevan su boton de YouTube en la tarjeta de Twitch)
-  const ytCards = yt.filter(c => !(ytStatus[c.name] && ytStatus[c.name].live) && !(c.twitch && tw.some(x => x.toLowerCase() === c.twitch.toLowerCase()))).map(c => {
+  const ytCards = yt.filter(c => !ytLive.some(x => x.name === c.name) && !(c.twitch && tw.some(x => x.toLowerCase() === c.twitch.toLowerCase()))).map(c => {
+    const on = ytStatus[c.name] && ytStatus[c.name].live;
     const href = c.url || (c.id ? `https://www.youtube.com/channel/${c.id}/live` : `https://www.youtube.com/results?search_query=${encodeURIComponent(c.name)}`);
+    const label = on ? `YouTube · ${esc(t('live.on'))}` : 'YouTube';
     if (c.tiktok) return `<div class="live-card is-off is-yt">
-       <a class="live-name" href="${esc(href)}" target="_blank" rel="noopener">${ytIcon}${esc(c.name)}</a><span class="live-status">YouTube</span>
+       <a class="live-name" href="${esc(href)}" target="_blank" rel="noopener">${ytIcon}${esc(c.name)}</a><span class="live-status">${label}</span>
        <a class="live-tt" href="${esc(ttUrl(c.tiktok))}" target="_blank" rel="noopener">${ttIcon}TikTok</a>
      </div>`;
     return `<a class="live-card is-off is-yt" href="${esc(href)}" target="_blank" rel="noopener">
-       <span class="live-name">${ytIcon}${esc(c.name)}</span><span class="live-status">YouTube</span>
+       <span class="live-name">${ytIcon}${esc(c.name)}</span><span class="live-status">${label}</span>
      </a>`;
   });
 
   const kickCards = kickOther.map(r =>
     `<a class="live-card is-off is-kick" href="https://kick.com/${encodeURIComponent(r.slug)}" target="_blank" rel="noopener">
-       <span class="live-name">${kickIcon}${esc(r.name)}</span><span class="live-status">${esc(t(r.live ? 'live.otherGame' : 'live.off'))}</span>
+       <span class="live-name">${kickIcon}${esc(r.name)}</span><span class="live-status">${esc(t(r.live ? (/resident\s*evil\s*4/i.test(r.game) ? 'live.on' : 'live.otherGame') : 'live.off'))}</span>
      </a>`);
 
   const tiktokCards = (TIKTOK_LIVE_CHANNELS || []).filter(Boolean).map(ttEntry).map(e =>
