@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:04:23.051Z",
+  "updatedAt": "2026-12-31T10:45:13.734Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,7 +17,7 @@
       "live": true,
       "videoId": "c5tYNzmKsEU",
       "title": "Hamba butuh tantangan",
-      "viewers": 3,
+      "viewers": 0,
       "embed": true
     },
     "NETJU": {
@@ -36,7 +36,7 @@
       "live": true,
       "videoId": "mnc9kni8FXk",
       "title": "Lanjut Challenge Tiktok Catur Jaya Property",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "VAL": {
@@ -59,11 +59,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "xH4EZEe0u8A",
-      "title": "Challenge 850 kill",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
       "live": false,
