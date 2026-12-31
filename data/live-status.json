@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T05:01:04.782Z",
+  "updatedAt": "2026-12-31T06:01:43.205Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -30,8 +30,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+      "live": true,
+      "videoId": "mnc9kni8FXk",
+      "title": "Lanjut Challenge Tiktok Catur Jaya Property",
+      "viewers": 0,
+      "embed": true
     },
     "VAL": {
       "live": false,
@@ -50,8 +53,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "xH4EZEe0u8A",
+      "title": "Challenge 850 kill",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
