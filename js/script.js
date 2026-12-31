@@ -3364,22 +3364,6 @@ function qualZoneLabel(z) {
   if (g) return t('qual.zone.group', { n: g[1] });
   return /^auto/i.test(z) ? t('qual.zone.auto') : /^elim/i.test(z) ? t('qual.zone.out') : z;
 }
-// Parte las filas en dos tablas lado a lado; si la segunda arranca a mitad de una zona, repite su encabezado
-function qualColumns(rows) {
-  if (!rows.length) return '';
-  const half = Math.ceil(rows.filter(x => !x.zone).length / 2);
-  let n = 0, cut = rows.length, zone = null;
-  for (let i = 0; i < rows.length; i++) {
-    if (rows[i].zone) zone = rows[i];
-    if (n === half) { cut = i; break; }
-    if (!rows[i].zone) n++;
-  }
-  const second = rows.slice(cut);
-  if (second.length && !second[0].zone && zone) second.unshift(zone);
-  const head = `<thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th><th></th></tr></thead>`;
-  return `<div class="qual-cols wide">${[rows.slice(0, cut), second].filter(c => c.length).map(c => `<div class="qual-scroll"><table class="qual-table">${head}<tbody>${c.map(x => x.html).join('')}</tbody></table></div>`).join('')}</div>`;
-}
-
 function renderQualifiers() {
   const host = document.getElementById('qual-container');
   if (!host || !lastStandingsRows) return;
@@ -3393,23 +3377,24 @@ function renderQualifiers() {
     .sort((x, y) => (parseRaceTime(x.time) ?? Infinity) - (parseRaceTime(y.time) ?? Infinity));
   const count = list.length;
   const trs = [];   // { out: fila de eliminados, zone: encabezado de zona, html }
+  const zoneClass = z => { const g = /^group\s*(\d+)/i.exec(z || ''); return g ? 'qz-g' + g[1] : /^auto/i.test(z || '') ? 'qz-auto' : /^elim/i.test(z || '') ? 'qz-out' : ''; };
   list.forEach(({ r, name, time }, i) => {
     const z = zones[i];
     const out = /^elim/i.test(z || '');
     if (z && z !== shown) {
       shown = z;
-      trs.push({ out, zone: true, html: `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="6">${esc(qualZoneLabel(z))}</th></tr>` });
+      trs.push({ out, zone: true, html: `<tr class="qual-zone ${zoneClass(z)} ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="6">${esc(qualZoneLabel(z))}</th></tr>` });
     }
     const url = qualLinks[name.toLowerCase()];
     const video = url ? `<a class="qual-video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('qual.video'))}</a>` : '';
     const rank = i < 3 ? `<svg class="qual-cup" viewBox="0 0 24 24" role="img" aria-label="${i + 1}"><path d="M6 2h12v2h4v3c0 3-2 5-4.6 5.3A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1a6 6 0 0 1-4.400-3.600C4 12 2 10 2 7V4h4V2Zm0 4H4v1c0 1.500.8 2.800 2 3.400V6Zm12 0v4.400c1.200-.6 2-1.900 2-3.400V6h-2Z"/></svg>` : String(i + 1);
-    trs.push({ out, html: `<tr class="${i < 3 ? 'qual-top' + (i + 1) : ''}"><td class="qual-rank">${rank}</td><td class="qual-name">${flagSpan(flagFor(name))} <span class="qual-nm">${esc(name)}</span></td>` +
+    trs.push({ out, html: `<tr class="${zoneClass(z)} ${i < 3 ? 'qual-top' + (i + 1) : ''}"><td class="qual-rank">${rank}</td><td class="qual-name">${flagSpan(flagFor(name))} <span class="qual-nm">${esc(name)}</span></td>` +
       `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td><td class="qual-vod">${video}</td></tr>` });
   });
   if (!count) { host.innerHTML = `<p class="loading-msg">${esc(t('qual.empty'))}</p>`; return; }
   const when = qualCheckedAt ? qualCheckedAt.toLocaleTimeString(document.documentElement.lang || 'en', { hour: '2-digit', minute: '2-digit' }) : '';
   host.innerHTML = `<p class="qual-meta"><span>${esc(t('qual.count', { n: count }))}</span>${when ? `<span>${esc(t('qual.updated', { time: when }))}</span>` : ''}</p>
-    ${qualColumns(trs.filter(x => !x.out))}${qualColumns(trs.filter(x => x.out))}`;
+    <div class="qual-scroll"><table class="qual-table"><thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th><th></th></tr></thead><tbody>${trs.map(x => x.html).join('')}</tbody></table></div>`;
 }
 document.addEventListener('DOMContentLoaded', () => {
   setInterval(() => { if (!document.hidden && !isMock()) loadStandings(); }, QUAL_REFRESH_MS);

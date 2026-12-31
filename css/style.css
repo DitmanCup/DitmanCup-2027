@@ -2247,13 +2247,6 @@ body[data-tab="qualifiers"] {
 
 /* Vista compacta: bloques mas anchos que la pagina y en columnas, para scrollear menos */
 .wide { width: min(96vw, 1700px); margin-left: calc(50% - min(48vw, 850px)); }
-.qual-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-bottom: 1rem; }
-.qual-cols .qual-scroll { max-width: none; width: 100%; }
-.qual-cols .qual-table { font-size: 1.2rem; }
-.qual-cols .qual-table th, .qual-cols .qual-table td { padding: .32rem .5rem; }
-.qual-cols .qual-nm { font-size: 1.5rem; }
-.qual-cols .qual-time { font-size: 1.4rem; }
-.qual-cols .qual-video { font-size: 1.05rem; padding: .05rem .5rem; }
 .groups-grid.sim-groups.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .sim-groups.wide .group-card { padding: .8rem .7rem 1rem; }
 .sim-groups.wide .group-tag { margin-bottom: .4rem; }
@@ -2271,12 +2264,9 @@ body[data-tab="qualifiers"] {
   .groups-grid.sim-groups.wide, .sim-rank-cols { grid-template-columns: minmax(0, 1fr); }
   .sim-direct-panel.wide tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
 }
-@media (max-width: 1100px) { .qual-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) {
   .sim-direct-panel.wide tbody { display: table-row-group; }
   .sim-direct-panel.wide tr { display: table-row; }
-  .qual-cols .qual-table { font-size: 1.05rem; }
-  .qual-cols .qual-nm { font-size: 1.3rem; }
 }
 /* que las tablas entren enteras en su columna, sin barra de costado */
 .sim-groups.wide .group-card { padding: .7rem .45rem .8rem; }
@@ -2292,3 +2282,13 @@ body[data-tab="qualifiers"] {
 .sim-direct-panel.wide .sim-groups table { font-size: clamp(.85rem, 1.1vw, 1.1rem); }
 .sim-direct-panel.wide .sim-groups td, .sim-direct-panel.wide .sim-groups td.sim-pb { padding: .25rem .2rem; font-size: inherit; }
 .sim-direct-panel.wide tr { gap: .2rem; margin-right: .8rem; }
+
+/* Leaderboard con los colores de la planilla; el podio conserva el oro, la plata y el bronce */
+.qz-auto { --zone: #57bb8a; } .qz-g1 { --zone: #3d85c6; } .qz-g2 { --zone: #6d9eeb; } .qz-g3 { --zone: #a4c2f4; } .qz-out { --zone: #e06666; }
+.qual-table tr[class*="qz-"]:not(.qual-zone) td { background: color-mix(in srgb, var(--zone) 24%, transparent); border-bottom-color: color-mix(in srgb, var(--zone) 40%, transparent); }
+.qual-table tr[class*="qz-"]:not([class*="qual-top"]) td:first-child { box-shadow: inset 5px 0 0 var(--zone); }
+.qual-table .qual-zone[class*="qz-"] th { background: color-mix(in srgb, var(--zone) 62%, #14110e); border-left-color: var(--zone); color: #fff; }
+.qual-table tr[class*="qz-"] .qual-rank, .qual-table tr[class*="qz-"] .qual-pb, .qual-table tr[class*="qz-"] .qual-date { color: var(--text); }
+.qual-table tr[class*="qual-top"] .qual-rank { color: var(--medal); box-shadow: inset 5px 0 0 var(--medal); }
+.qual-table tr[class*="qual-top"] td { background: linear-gradient(0deg, color-mix(in srgb, var(--medal) 20%, transparent), color-mix(in srgb, var(--medal) 20%, transparent)); }
+.qual-table tr[class*="qual-top"] .qual-nm { background: linear-gradient(180deg, var(--medal-hi), var(--medal) 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
