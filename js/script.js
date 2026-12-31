@@ -710,19 +710,15 @@ const I18N = {
     'sim.btnNext': 'Simular siguiente ronda',
     'sim.btnNext5': 'Simular hasta el final',
     'sim.btnReset': 'Reiniciar',
-    'sim.legendQualified': 'Clasificado a Octavos (Top 8 de la fase de grupos)',
+    'sim.legendQualified': 'Clasificado a Octavos (Top 8 de la fase suiza)',
     'sim.legendEliminated': 'Eliminado',
     'sim.directTag': 'clasificado directo',
     'sim.directTitle': 'Top 8',
-    'sim.directNote': 'Los 8 mejores tiempos de las clasificatorias no juegan la fase de grupos: quedan sembrados directo en Octavos de Final.',
-    'sim.logColGroup': 'Grupo',
+    'sim.directNote': 'Los 8 mejores tiempos de las clasificatorias no juegan la fase suiza: quedan sembrados directo en Octavos de Final.',
+    'sim.logColRecord': 'Cruce',
     'sim.logColWinner': 'Gana',
     'sim.logColLoser': 'Pierde',
     'sim.logColMargin': 'Diferencia',
-    'sim.logColMove': 'Movimiento',
-    'sim.stays': 'se queda en Grupo {g}',
-    'sim.movesUp': 'sube a Grupo {g}',
-    'sim.movesDown': 'baja a Grupo {g}',
     'sim.swapTitle': 'Probate vos: cambia a un corredor por una reserva',
     'sim.swapNote': 'Si no estas entre los 32 del simulador y queres ver como te iria, elegi a quien reemplazar y entra vos (o cualquiera de las reservas: PB menor a 1:30:00 y run del ultimo año). Tambien podes escribir un nombre y un PB a mano. Se reordena por PB y el simulador se reinicia.',
     'sim.swapOut': 'Reemplazar a',
@@ -737,17 +733,14 @@ const I18N = {
     'sim.swapDup': 'Ese nombre ya esta en el simulador.',
     'sim.swapDone': '{name} entra al simulador en lugar de {out}. Se reordeno por PB y se reinicio.',
     'sim.swapRestored': 'Plantel original restaurado.',
-    'sim.group1': 'Grupo 1',
-    'sim.group2': 'Grupo 2',
-    'sim.group3': 'Grupo 3',
-    'sim.runnersCount': '{n} corredores',
+    'sim.potA': 'Bombo A',
+    'sim.potB': 'Bombo B',
     'sim.thRunner': 'Corredor',
     'sim.thPB': 'PB',
-    'sim.thPts': 'Pts',
-    'sim.thBest': 'Mejor tiempo',
+    'sim.thRecord': 'V-D',
     'sim.thBestAvg': 'Mejor promedio',
     'sim.thHistory': 'Historial',
-    'sim.rankingTitle': 'Ranking de grupos',
+    'sim.rankingTitle': 'Fase suiza',
     'sim.logTitleEmpty': 'Todavia no se corrio ninguna ronda',
     'sim.logTitle': 'Resultados de la ronda {n}',
     'sim.logTitleFinal': 'Resultados de la ronda {n} (final)',
@@ -762,7 +755,7 @@ const I18N = {
     'sim.btnWbReset': 'Reiniciar resultados',
     'sim.wbChamp': 'Campeon del cuadro de ganadores — directo a la Gran Final',
     'sim.bracketLocked': 'Termina las 4 rondas para desbloquear el sorteo de octavos.',
-    'sim.bracketExplainer': 'El Top 8 directo queda fijo con el sembrado clasico (no se cruzan entre ellos hasta semis). Sortealos contra los 8 clasificados de la fase de grupos para completar los cruces.',
+    'sim.bracketExplainer': 'El Top 8 directo queda fijo con el sembrado clasico (no se cruzan entre ellos hasta semis). Sortealos contra los 8 clasificados de la fase suiza para completar los cruces.',
     'sim.btnDrawNext': 'Sortear siguiente',
     'sim.btnDrawAll': 'Sortear todos',
     'sim.btnDrawReset': 'Reiniciar sorteo',
@@ -1202,19 +1195,15 @@ const I18N = {
     'sim.btnNext': 'Simulate next round',
     'sim.btnNext5': 'Simulate to the end',
     'sim.btnReset': 'Reset',
-    'sim.legendQualified': 'Qualified to Round of 16 (Top 8 from groups)',
+    'sim.legendQualified': 'Qualified to Round of 16 (Top 8 of the Swiss stage)',
     'sim.legendEliminated': 'Eliminated',
     'sim.directTag': 'direct qualifier',
     'sim.directTitle': 'Top 8',
-    'sim.directNote': "The 8 fastest qualifier times skip the group stage entirely: they're seeded straight into the Round of 16.",
-    'sim.logColGroup': 'Group',
+    'sim.directNote': 'The 8 fastest qualifier times skip the Swiss stage entirely: they\'re seeded straight into the Round of 16.',
+    'sim.logColRecord': 'Record',
     'sim.logColWinner': 'Winner',
     'sim.logColLoser': 'Loser',
     'sim.logColMargin': 'Margin',
-    'sim.logColMove': 'Movement',
-    'sim.stays': 'stays in Group {g}',
-    'sim.movesUp': 'moves up to Group {g}',
-    'sim.movesDown': 'moves down to Group {g}',
     'sim.swapTitle': 'Try yourself: swap a runner for a reserve',
     'sim.swapNote': 'If you are not among the 32 in the simulator and want to see how you would do, pick who to replace and jump in (or any of the reserves: PB under 1:30:00 and a run in the last year). You can also type a name and a PB by hand. The roster is re-sorted by PB and the simulator restarts.',
     'sim.swapOut': 'Replace',
@@ -1229,17 +1218,14 @@ const I18N = {
     'sim.swapDup': 'That name is already in the simulator.',
     'sim.swapDone': '{name} joins the simulator in place of {out}. Re-sorted by PB and restarted.',
     'sim.swapRestored': 'Original roster restored.',
-    'sim.group1': 'Group 1',
-    'sim.group2': 'Group 2',
-    'sim.group3': 'Group 3',
-    'sim.runnersCount': '{n} runners',
+    'sim.potA': 'Pot A',
+    'sim.potB': 'Pot B',
     'sim.thRunner': 'Runner',
     'sim.thPB': 'PB',
-    'sim.thPts': 'Pts',
-    'sim.thBest': 'Best time',
+    'sim.thRecord': 'W-L',
     'sim.thBestAvg': 'Best Average Time',
     'sim.thHistory': 'History',
-    'sim.rankingTitle': 'Group stage ranking',
+    'sim.rankingTitle': 'Swiss stage',
     'sim.logTitleEmpty': 'No round played yet',
     'sim.logTitle': 'Round {n} results',
     'sim.logTitleFinal': 'Round {n} results (final)',
@@ -1254,7 +1240,7 @@ const I18N = {
     'sim.btnWbReset': 'Reset results',
     'sim.wbChamp': 'Winners Bracket champion — straight to the Grand Final',
     'sim.bracketLocked': 'Finish all 4 rounds to unlock the Round of 16 draw.',
-    'sim.bracketExplainer': "The direct Top 8 keep the classic seeding (they can't meet each other before the semis). Draw them against the 8 group-stage qualifiers to complete the bracket.",
+    'sim.bracketExplainer': 'The direct Top 8 keep the classic seeding (they can\'t meet each other before the semis). Draw them against the 8 Swiss-stage qualifiers to complete the bracket.',
     'sim.btnDrawNext': 'Draw next',
     'sim.btnDrawAll': 'Draw all',
     'sim.btnDrawReset': 'Reset draw',
@@ -1572,19 +1558,15 @@ const I18N = {
     'sim.btnNext': 'Simulasikan ronde berikutnya',
     'sim.btnNext5': 'Simulasikan sampai akhir',
     'sim.btnReset': 'Atur ulang',
-    'sim.legendQualified': 'Lolos ke Babak 16 Besar (Top 8 dari grup)',
+    'sim.legendQualified': 'Lolos ke Babak 16 Besar (Top 8 dari fase Swiss)',
     'sim.legendEliminated': 'Tersingkir',
     'sim.directTag': 'lolos langsung',
     'sim.directTitle': 'Top 8',
-    'sim.directNote': '8 waktu tercepat dari kualifikasi melewati fase grup sepenuhnya: mereka langsung ditempatkan di Babak 16 Besar.',
-    'sim.logColGroup': 'Grup',
+    'sim.directNote': '8 waktu tercepat dari kualifikasi melewati fase Swiss sepenuhnya: mereka langsung ditempatkan di Babak 16 Besar.',
+    'sim.logColRecord': 'Rekor',
     'sim.logColWinner': 'Menang',
     'sim.logColLoser': 'Kalah',
     'sim.logColMargin': 'Selisih',
-    'sim.logColMove': 'Perpindahan',
-    'sim.stays': 'tetap di Grup {g}',
-    'sim.movesUp': 'naik ke Grup {g}',
-    'sim.movesDown': 'turun ke Grup {g}',
     'sim.swapTitle': 'Coba sendiri: tukar seorang runner dengan cadangan',
     'sim.swapNote': 'Kalau kamu tidak termasuk 32 runner di simulator dan ingin tahu bagaimana hasilmu, pilih siapa yang digantikan lalu masuklah (atau pilih salah satu cadangan: PB di bawah 1:30:00 dan punya run dalam setahun terakhir). Kamu juga bisa mengetik nama dan PB secara manual. Daftar diurutkan ulang berdasarkan PB dan simulator dimulai dari awal.',
     'sim.swapOut': 'Ganti',
@@ -1599,17 +1581,14 @@ const I18N = {
     'sim.swapDup': 'Nama itu sudah ada di simulator.',
     'sim.swapDone': '{name} masuk ke simulator menggantikan {out}. Diurutkan ulang berdasarkan PB dan dimulai dari awal.',
     'sim.swapRestored': 'Daftar asli dikembalikan.',
-    'sim.group1': 'Grup 1',
-    'sim.group2': 'Grup 2',
-    'sim.group3': 'Grup 3',
-    'sim.runnersCount': '{n} runner',
+    'sim.potA': 'Pot A',
+    'sim.potB': 'Pot B',
     'sim.thRunner': 'Runner',
     'sim.thPB': 'PB',
-    'sim.thPts': 'Poin',
-    'sim.thBest': 'Waktu terbaik',
+    'sim.thRecord': 'M-K',
     'sim.thBestAvg': 'Rata-rata waktu terbaik',
     'sim.thHistory': 'Riwayat',
-    'sim.rankingTitle': 'Peringkat fase grup',
+    'sim.rankingTitle': 'Fase Swiss',
     'sim.logTitleEmpty': 'Belum ada ronde yang dimainkan',
     'sim.logTitle': 'Hasil Ronde {n}',
     'sim.logTitleFinal': 'Hasil Ronde {n} (final)',
@@ -1624,7 +1603,7 @@ const I18N = {
     'sim.btnWbReset': 'Reset hasil',
     'sim.wbChamp': 'Juara Bagan Pemenang — langsung ke Grand Final',
     'sim.bracketLocked': 'Selesaikan semua 4 ronde untuk membuka undian Babak 16 Besar.',
-    'sim.bracketExplainer': 'Top 8 langsung mempertahankan seeding klasik (mereka tidak bisa saling bertemu sebelum semifinal). Undi mereka melawan 8 peserta lolos dari fase grup untuk melengkapi bagan.',
+    'sim.bracketExplainer': 'Top 8 langsung mempertahankan seeding klasik (mereka tidak bisa saling bertemu sebelum semifinal). Undi mereka melawan 8 peserta lolos dari fase Swiss untuk melengkapi bagan.',
     'sim.btnDrawNext': 'Undi berikutnya',
     'sim.btnDrawAll': 'Undi semua',
     'sim.btnDrawReset': 'Reset undian',
@@ -2065,19 +2044,15 @@ const I18N = {
     'sim.btnNext': '次のラウンドをシミュレート',
     'sim.btnNext5': '最後までシミュレート',
     'sim.btnReset': 'リセット',
-    'sim.legendQualified': 'ベスト16進出（グループステージ全体の上位8人）',
+    'sim.legendQualified': 'ベスト16進出（スイスステージの上位8人）',
     'sim.legendEliminated': '敗退',
     'sim.directTag': 'ベスト16へ直行',
     'sim.directTitle': '上位8人',
-    'sim.directNote': '予選タイム上位8人はグループステージを完全にスキップし、ベスト16に直接シードされます。',
-    'sim.logColGroup': 'グループ',
+    'sim.directNote': '予選タイム上位8人はスイスステージを完全にスキップし、ベスト16に直接シードされます。',
+    'sim.logColRecord': '成績',
     'sim.logColWinner': '勝者',
     'sim.logColLoser': '敗者',
     'sim.logColMargin': 'タイム差',
-    'sim.logColMove': '移動',
-    'sim.stays': 'グループ{g}に残留',
-    'sim.movesUp': 'グループ{g}に昇格',
-    'sim.movesDown': 'グループ{g}に降格',
     'sim.swapTitle': '自分でも試す：走者を入れ替える',
     'sim.swapNote': 'シミュレーターの32人に入っていないけれど、自分ならどうなるか見てみたい場合は、入れ替える相手を選んで参加してみましょう（控えのいずれかでもOK：PBが1:30:00未満で、直近1年以内に走った人）。名前とPBを手入力することもできます。出場者一覧はPB順に並べ直され、シミュレーターは最初からやり直しになります。',
     'sim.swapOut': '入れ替え対象の走者',
@@ -2092,17 +2067,14 @@ const I18N = {
     'sim.swapDup': 'その名前はすでにシミュレーターに入っています。',
     'sim.swapDone': '{name}が{out}に代わってシミュレーターに参加しました。PB順に並べ直して、最初からやり直します。',
     'sim.swapRestored': '元の出場者一覧に戻しました。',
-    'sim.group1': 'グループ1',
-    'sim.group2': 'グループ2',
-    'sim.group3': 'グループ3',
-    'sim.runnersCount': '走者{n}人',
+    'sim.potA': 'ポットA',
+    'sim.potB': 'ポットB',
     'sim.thRunner': '走者',
     'sim.thPB': '自己ベスト（PB）',
-    'sim.thPts': 'ポイント',
-    'sim.thBest': 'ベストタイム',
+    'sim.thRecord': '勝敗',
     'sim.thBestAvg': '上位2レースの平均タイム',
     'sim.thHistory': '対戦成績',
-    'sim.rankingTitle': 'グループステージ総合順位',
+    'sim.rankingTitle': 'スイスステージ',
     'sim.logTitleEmpty': 'まだラウンドが行われていません',
     'sim.logTitle': 'ラウンド{n} 結果',
     'sim.logTitleFinal': 'ラウンド{n} 結果（最終）',
@@ -2117,7 +2089,7 @@ const I18N = {
     'sim.btnWbReset': '結果をリセット',
     'sim.wbChamp': '勝者側トーナメント優勝 — そのままグランドファイナルへ',
     'sim.bracketLocked': '4ラウンドをすべて終えると、ベスト16の抽選が解放されます。',
-    'sim.bracketExplainer': '直行の上位8人は従来のシード配置を維持します（準決勝より前にお互いが当たることはありません）。グループステージを勝ち上がった8人と抽選で組み合わせ、対戦表を完成させましょう。',
+    'sim.bracketExplainer': '直行の上位8人は従来のシード配置を維持します（準決勝より前にお互いが当たることはありません）。スイスステージを勝ち上がった8人と抽選で組み合わせ、対戦表を完成させましょう。',
     'sim.btnDrawNext': '次を抽選',
     'sim.btnDrawAll': 'すべて抽選',
     'sim.btnDrawReset': '抽選をリセット',
@@ -2667,19 +2639,15 @@ const I18N = {
     'sim.btnNext': 'Simular próxima rodada',
     'sim.btnNext5': 'Simular até o fim',
     'sim.btnReset': 'Reiniciar',
-    'sim.legendQualified': 'Classificado para as oitavas (Top 8 da fase de grupos)',
+    'sim.legendQualified': 'Classificado para as oitavas (Top 8 da fase suíça)',
     'sim.legendEliminated': 'Eliminado',
     'sim.directTag': 'classificado direto',
     'sim.directTitle': 'Top 8',
-    'sim.directNote': 'Os 8 melhores tempos das classificatórias não jogam a fase de grupos: ficam posicionados direto nas oitavas de final.',
-    'sim.logColGroup': 'Grupo',
+    'sim.directNote': 'Os 8 melhores tempos das classificatórias não jogam a fase suíça: ficam posicionados direto nas oitavas de final.',
+    'sim.logColRecord': 'Confronto',
     'sim.logColWinner': 'Vence',
     'sim.logColLoser': 'Perde',
     'sim.logColMargin': 'Diferença',
-    'sim.logColMove': 'Movimentação',
-    'sim.stays': 'fica no Grupo {g}',
-    'sim.movesUp': 'sobe para o Grupo {g}',
-    'sim.movesDown': 'desce para o Grupo {g}',
     'sim.swapTitle': 'Teste você mesmo: troque um corredor por um reserva',
     'sim.swapNote': 'Se você não está entre os 32 do simulador e quer ver como se sairia, escolha quem substituir e entre no lugar (ou qualquer um dos reservas: PB abaixo de 1:30:00 e run no último ano). Você também pode digitar um nome e um PB à mão. A ordem é refeita por PB e o simulador reinicia.',
     'sim.swapOut': 'Substituir',
@@ -2694,17 +2662,14 @@ const I18N = {
     'sim.swapDup': 'Esse nome já está no simulador.',
     'sim.swapDone': '{name} entra no simulador no lugar de {out}. A ordem foi refeita por PB e o simulador reiniciou.',
     'sim.swapRestored': 'Elenco original restaurado.',
-    'sim.group1': 'Grupo 1',
-    'sim.group2': 'Grupo 2',
-    'sim.group3': 'Grupo 3',
-    'sim.runnersCount': '{n} corredores',
+    'sim.potA': 'Pote A',
+    'sim.potB': 'Pote B',
     'sim.thRunner': 'Corredor',
     'sim.thPB': 'PB',
-    'sim.thPts': 'Pts',
-    'sim.thBest': 'Melhor tempo',
+    'sim.thRecord': 'V-D',
     'sim.thBestAvg': 'Melhor média',
     'sim.thHistory': 'Histórico',
-    'sim.rankingTitle': 'Ranking dos grupos',
+    'sim.rankingTitle': 'Fase suíça',
     'sim.logTitleEmpty': 'Nenhuma rodada foi disputada ainda',
     'sim.logTitle': 'Resultados da rodada {n}',
     'sim.logTitleFinal': 'Resultados da rodada {n} (final)',
@@ -2719,7 +2684,7 @@ const I18N = {
     'sim.btnWbReset': 'Reiniciar resultados',
     'sim.wbChamp': 'Campeão da chave dos vencedores — direto para a grande final',
     'sim.bracketLocked': 'Termine as 4 rodadas para liberar o sorteio das oitavas.',
-    'sim.bracketExplainer': 'O Top 8 direto fica fixo com o seeding clássico (eles não se enfrentam até as semifinais). Sorteie-os contra os 8 classificados da fase de grupos para completar os confrontos.',
+    'sim.bracketExplainer': 'O Top 8 direto fica fixo com o seeding clássico (eles não se enfrentam até as semifinais). Sorteie-os contra os 8 classificados da fase suíça para completar os confrontos.',
     'sim.btnDrawNext': 'Sortear o próximo',
     'sim.btnDrawAll': 'Sortear todos',
     'sim.btnDrawReset': 'Reiniciar sorteio',
@@ -4464,29 +4429,17 @@ async function fetchCSV(url) {
 }
 
 // ======= SIMULADOR DE FORMATO / FORMAT SIMULATOR =======
-// Pestaña "Simulations": simula una propuesta de formato tipo Nations League.
-// El Top 8 de las clasificatorias (por PB real) va directo a Octavos de Final
-// y NO juega la fase de grupos. Los otros 24 corredores juegan 3 grupos de 8,
-// con ascensos/descensos, 4 fechas, y clasifican los 8 mejores por puntaje —
-// esos 8 completan el cuadro de Octavos junto al Top 8 directo (16 en total).
+// Pestaña "Simulations": simula una propuesta de formato con fase suiza.
+// El Top 8 de las clasificatorias va directo a Octavos de Final y NO juega esta
+// fase. Los otros 24 juegan 4 fechas: la primera por sorteo entre dos bombos
+// (puestos 9-20 contra 21-32) y despues siempre entre los que van con las mismas
+// victorias, sin repetir rival. Clasifican los 8 con mas victorias (desempate:
+// promedio de las 2 mejores carreras) y completan el cuadro junto al Top 8 directo.
+// Con 24 corredores y 4 fechas nunca hay mas de 8 con 3 victorias: llegar a 3 es clasificar.
 // Usa nombres y PBs reales de la comunidad, pero los resultados son al azar —
 // sirve para entender el formato, no predice nada real.
-const SIM_GROUP_SIZE = 8;
-const SIM_NUM_GROUPS = 3;
 const SIM_MAX_FECHAS = 4;
-const SIM_MOVE_COUNT = 4; // cuantos suben/bajan por frontera
-// Puntos por victoria segun el grupo donde se consiguio: ganarle a los
-// mejores (Grupo 1) vale mas que ganarle a los mas lentos (Grupo 3)
-// (Grupo 1 = 2 pts, Grupo 2 = 1 pt, Grupo 3 = 1 pt).
-function simWinPoints(group) { return [2, 1, 1][group - 1]; }
-// Bonus por derrota ajustada: si perdiste tu carrera por menos de 30s
-// (estuvo pareja), sumas algo igual aunque hayas perdido — Grupo 1 = +1 pt,
-// Grupo 2 = +0.5 pt, Grupo 3 = +0.5 pt.
-const SIM_CLOSE_MARGIN = 30;
-function simLossBonus(group, margin) {
-  if (margin >= SIM_CLOSE_MARGIN) return 0;
-  return [1, 0.5, 0.5][group - 1];
-}
+const SIM_CLINCH = 3; // con 3 victorias ya estas adentro; con 3 derrotas ya no llegas
 const SIM_SEED_ORDER = [1, 8, 4, 5, 2, 7, 3, 6]; // sembrado clásico de 8 cabezas de serie
 
 const SIM_RUNNER_NAMES = [
@@ -4608,7 +4561,6 @@ function simShuffle(arr) {
 let simRunners = [];
 let simFecha = 0;
 let simLastRaces = [];
-let simLastMoves = [];
 let simBracketReady = false;
 let simBracketSeeds = [];
 let simBracketPool = [];
@@ -4655,33 +4607,21 @@ function simApplyQualifiers(rows) {
 function simInitRunners() {
   if (!simRoster || !simRosterCustom) simRoster = simRosterDefault();
   simRunners = simRoster.map(({ name, pb }, i) => ({
-    id: i + 1,
+    id: i + 1, // puesto en las clasificatorias
     name,
     pbSeconds: simParseTime(pb),
     pbLabel: pb,
-    // top 8 por PB real: clasifican directo a Octavos, no juegan la fase de
-    // grupos (group=0). El resto (24) forma 3 grupos de 8.
-    group: i < 8 ? 0 : Math.floor((i - 8) / SIM_GROUP_SIZE) + 1,
-    isTop8Seed: i < 8,
-    lastResult: null,
-    lastMove: null,
-    cohort: null,    // con quienes se movio la ultima vez (misma frontera y sentido)
-    opponents: [],   // ids de los rivales que ya enfrento
+    isTop8Seed: i < 8, // top 8: directo a Octavos, no juega la fase suiza
+    opponents: [],     // ids de los rivales que ya enfrento
     history: [],
     wins: 0,
-    points: 0,
-    bestTimeEver: Infinity,
-    raceTimes: [], // tiempo de cada carrera jugada, para el desempate de las 2 mejores
+    raceTimes: [],     // tiempo de cada carrera jugada, para el desempate de las 2 mejores
   }));
   simFecha = 0;
   simLastRaces = [];
-  simLastMoves = [];
   simBracketReady = false;
   simWB = null;
 }
-
-function simGetGroup(g) { return simRunners.filter(r => r.group === g); }
-function simTimeOf(r) { return r.lastResult ? r.lastResult.time : Infinity; }
 
 // Simula una carrera BO1: cada uno corre cerca de su PB, con variación —
 // nadie corre su mejor marca siempre. Devuelve el tiempo de cada uno para
@@ -4695,98 +4635,57 @@ function simRace(a, b) {
   return { winner, loser, margin, timeA, timeB };
 }
 
-// Cruces de un grupo. Dos reglas duras:
-//  1) no repetir un rival ya enfrentado en una fecha anterior;
-//  2) los que se movieron juntos (misma frontera y mismo sentido: los 4 que bajan
-//     o los 4 que suben al Grupo 2 o 3) no se enfrentan entre si en la fecha siguiente.
-//     Los que suben al Grupo 1 no tienen esta restriccion.
-// Si con ambas no hay ningun cruce posible, se relajan en ese orden.
-let simPairRelaxed = 0;
-function simMatch(list, ok) {
-  if (!list.length) return [];
-  const [a, ...rest] = list;
-  for (let i = 0; i < rest.length; i++) {
-    const b = rest[i];
-    if (!ok(a, b)) continue;
-    const sub = simMatch(rest.filter((_, j) => j !== i), ok);
-    if (sub) return [[a, b], ...sub];
-  }
-  return null;
+// Fecha 1: sorteo entre el Bombo A (puestos 9 a 20) y el Bombo B (21 a 32)
+function simPots() { const r = simStageRunners(); return [r.slice(0, 12), r.slice(12)]; }
+function simPotPairs() {
+  const [a, b] = simPots();
+  const draw = simShuffle(b);
+  return a.map((r, i) => [r, draw[i]]);
 }
-function simPairGroup(members) {
-  const fresh = (a, b) => !a.opponents.includes(b.id);
-  const apart = (a, b) => !(a.cohort && a.cohort === b.cohort);
-  const rules = [(a, b) => fresh(a, b) && apart(a, b), fresh, apart, () => true];
-  for (let k = 0; k < rules.length; k++) {
-    const pairs = simMatch(simShuffle(members), rules[k]);
-    if (pairs) { if (k) simPairRelaxed++; return pairs; }
+
+// Fechas 2 a 4: contra alguien con las mismas victorias y sin repetir rival. Si un escalon
+// queda impar, uno de ellos cruza con el escalon de abajo (solo pasa en la fecha 4).
+function simSwissPairs(runners) {
+  const list = simShuffle(runners).sort((a, b) => b.wins - a.wins);
+  // Diferencia de victorias que hay que aceptar si o si: 1 por cada corte con cantidad impar arriba
+  let min = 0;
+  for (let w = 1; w <= SIM_MAX_FECHAS; w++) min += list.filter(r => r.wins >= w).length % 2;
+  const match = (rest, budget) => {
+    if (!rest.length) return [];
+    const [a, ...others] = rest;
+    for (let i = 0; i < others.length; i++) {
+      const b = others[i], diff = a.wins - b.wins;
+      if (diff > budget) break; // la lista va de mas a menos victorias: los que siguen estan mas lejos
+      if (a.opponents.includes(b.id)) continue;
+      const sub = match(others.filter((_, j) => j !== i), budget - diff);
+      if (sub) return [[a, b], ...sub];
+    }
+    return null;
+  };
+  for (let budget = min; budget < min + 6; budget++) {
+    const pairs = match(list, budget);
+    if (pairs) return pairs;
   }
   return [];
 }
 
 function simAdvanceFecha() {
   if (simFecha >= SIM_MAX_FECHAS) return;
-  simFecha++;
-  simLastRaces = [];
-  simRunners.forEach(r => { r.lastMove = null; });
-
-  for (let g = 1; g <= SIM_NUM_GROUPS; g++) {
-    for (const [a, b] of simPairGroup(simGetGroup(g))) {
-      a.opponents.push(b.id); b.opponents.push(a.id);
-      const { winner, margin, timeA, timeB } = simRace(a, b);
-      a.lastResult = { opponent: b.name, won: a === winner, margin, time: timeA };
-      b.lastResult = { opponent: a.name, won: b === winner, margin, time: timeB };
-      if (a === winner) { a.wins++; a.points += simWinPoints(a.group); b.points += simLossBonus(b.group, margin); }
-      else { b.wins++; b.points += simWinPoints(b.group); a.points += simLossBonus(a.group, margin); }
-      a.history.push(a.lastResult.won ? 'W' : 'L');
-      b.history.push(b.lastResult.won ? 'W' : 'L');
-      a.bestTimeEver = Math.min(a.bestTimeEver, timeA);
-      b.bestTimeEver = Math.min(b.bestTimeEver, timeB);
-      a.raceTimes.push(timeA);
-      b.raceTimes.push(timeB);
-      simLastRaces.push({ group: g, a: a.name, b: b.name, winner: winner.name, margin, timeA, timeB });
-    }
-  }
-
-  // En cada frontera (1-2, 2-3, 3-4): bajan los SIM_MOVE_COUNT peores tiempos
-  // ENTRE QUIENES PERDIERON su carrera en el grupo de arriba, suben los
-  // SIM_MOVE_COUNT mejores tiempos ENTRE QUIENES GANARON en el grupo de abajo.
-  // Ganar tu carrera es condicion necesaria para subir; perderla lo es para bajar.
-  simLastMoves = [];
-  const relegate = {}, promote = {};
-  for (let g = 1; g < SIM_NUM_GROUPS; g++) {
-    const upperLosers = simGetGroup(g).filter(r => r.lastResult && !r.lastResult.won).sort((a, b) => b.lastResult.time - a.lastResult.time).slice(0, SIM_MOVE_COUNT);
-    const lowerWinners = simGetGroup(g + 1).filter(r => r.lastResult && r.lastResult.won).sort((a, b) => a.lastResult.time - b.lastResult.time).slice(0, SIM_MOVE_COUNT);
-    upperLosers.forEach(r => { relegate[r.id] = g + 1; });
-    lowerWinners.forEach(r => { promote[r.id] = g; });
-    for (let i = 0; i < SIM_MOVE_COUNT; i++) {
-      simLastMoves.push({
-        up: lowerWinners[i], down: upperLosers[i],
-        timeUp: lowerWinners[i].lastResult.time, timeDown: upperLosers[i].lastResult.time,
-        fromGroup: g + 1, toGroup: g, boundary: `${g}-${g + 1}`,
-      });
-    }
-  }
-  simRunners.forEach(r => {
-    r.cohort = null;
-    // Los que suben al Grupo 1 (vienen del 2) quedan libres: asi los que se quedan en el 1 pueden cruzarse entre si
-    if (promote[r.id] !== undefined) { r.cohort = r.group === 2 ? null : 'up' + r.group; r.group = promote[r.id]; r.lastMove = 'up'; }
-    else if (relegate[r.id] !== undefined) { r.cohort = 'down' + r.group; r.group = relegate[r.id]; r.lastMove = 'down'; }
+  const pairs = simFecha === 0 ? simPotPairs() : simSwissPairs(simStageRunners());
+  const record = r => `${r.wins}-${r.history.length - r.wins}`;
+  simLastRaces = pairs.map(([a, b]) => {
+    const recA = record(a), recB = record(b);
+    a.opponents.push(b.id); b.opponents.push(a.id);
+    const { winner, margin, timeA, timeB } = simRace(a, b);
+    [[a, timeA], [b, timeB]].forEach(([r, time]) => {
+      if (r === winner) r.wins++;
+      r.history.push(r === winner ? 'W' : 'L');
+      r.raceTimes.push(time);
+    });
+    return { record: recA === recB ? recA : `${recA} vs ${recB}`, a: a.name, b: b.name, winner: winner.name, margin, timeA, timeB };
   });
-
+  simFecha++;
   renderSimulator();
-}
-
-// Orden de una tabla de grupo por mejor tiempo absoluto: los que bajan entran
-// arriba de todo (vienen a reforzar), los que suben entran abajo (todavía no
-// demostraron nada acá), los que se quedan van en el medio por su tiempo.
-function simSortGroup(members) {
-  const byTime = (a, b) => simTimeOf(a) - simTimeOf(b);
-  const stayers = members.filter(r => !r.lastMove).sort(byTime);
-  const promotedIn = members.filter(r => r.lastMove === 'up').sort(byTime);
-  const relegatedIn = members.filter(r => r.lastMove === 'down').sort(byTime);
-  if (!stayers.length) return [...relegatedIn, ...promotedIn].sort(byTime);
-  return [...relegatedIn, ...stayers, ...promotedIn];
 }
 
 // Promedio de las 2 mejores carreras (de las 4 jugadas) — se usa como
@@ -4798,34 +4697,30 @@ function simBestAvg2(r) {
   return top2.reduce((sum, t) => sum + t, 0) / top2.length;
 }
 
-// Orden: primero puntos acumulados (ponderados segun el grupo de cada
-// victoria — ganar en Grupo 1 vale mas que ganar en Grupo 3), desempate
-// por el promedio de las 2 mejores carreras. Se usa para clasificar a los
-// 8 mejores de la fase de grupos (no importa en que grupo termines) y
-// para sembrar su parte del bracket.
-function simRankByPoints(members) {
-  return [...members].sort((a, b) => b.points - a.points || simBestAvg2(a) - simBestAvg2(b));
+// Orden: victorias y, si empatan, promedio de las 2 mejores carreras. Clasifican los 8 primeros.
+function simRankStage(members) {
+  return [...members].sort((a, b) => b.wins - a.wins || simBestAvg2(a) - simBestAvg2(b));
 }
-function simGroupRunners() { return simRunners.filter(r => !r.isTop8Seed); } // los 24 que juegan grupos
+function simStageRunners() { return simRunners.filter(r => !r.isTop8Seed); } // los 24 que juegan la fase suiza
 function simDirectSeeds() { return simRunners.filter(r => r.isTop8Seed).sort((a, b) => a.pbSeconds - b.pbSeconds); } // top 8 por PB, directo a Octavos
-function simGroupQualifiers() { return simRankByPoints(simGroupRunners()).slice(0, 8); } // los 8 mejores de la fase de grupos
-function simQualifiers() { return [...simDirectSeeds(), ...simGroupQualifiers()]; } // 16 en total (8 directos + 8 de grupos)
-
-function simFormatPoints(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+function simStageQualifiers() { return simRankStage(simStageRunners()).slice(0, 8); } // los 8 mejores de la fase suiza
+function simQualifiers() { return [...simDirectSeeds(), ...simStageQualifiers()]; } // 16 en total
 
 function simRenderHistory(r) {
   if (!r.history.length) return '—';
   return [...r.history].reverse().map(res => `<span class="${res === 'W' ? 'sim-res-w' : 'sim-res-l'}">${res}</span>`).join('');
 }
 
+// Verde o rojo solo cuando ya es definitivo (3 victorias o 3 derrotas); al terminar, todos
 function simStatusClass(r, qualifiedIds) {
-  if (simFecha === 0) return '';
-  return qualifiedIds.has(r.id) ? 'sim-row-q' : 'sim-row-e';
+  if (simFecha === SIM_MAX_FECHAS) return qualifiedIds.has(r.id) ? 'sim-row-q' : 'sim-row-e';
+  if (r.wins >= SIM_CLINCH) return 'sim-row-q';
+  return r.history.length - r.wins >= SIM_CLINCH ? 'sim-row-e' : '';
 }
 
 function simInitBracket() {
   const seeded = simDirectSeeds(); // top 8 por PB real, sembrado clasico
-  const pool = simGroupQualifiers(); // 8 mejores de la fase de grupos, por sorteo
+  const pool = simStageQualifiers(); // 8 mejores de la fase suiza, por sorteo
   simBracketSeeds = SIM_SEED_ORDER.map(seedNum => ({ runner: seeded[seedNum - 1], seedNum }));
   simBracketPool = simShuffle(pool);
   simBracketAssignments = new Array(8).fill(null);
@@ -4845,7 +4740,7 @@ function simDrawAll() {
 }
 function simResetDraw() {
   if (!simBracketReady) return;
-  simBracketPool = simShuffle(simGroupQualifiers());
+  simBracketPool = simShuffle(simStageQualifiers());
   simBracketAssignments = new Array(8).fill(null);
   simBracketDrawIndex = 0;
   simRenderBracket();
@@ -5036,42 +4931,14 @@ function simRenderWB() {
 }
 
 function renderSimulator() {
-  const panel = document.getElementById('sim-groups');
-  if (!panel) return; // la sección todavía no existe en el DOM
+  if (!document.getElementById('sim-ranking-table')) return; // la sección todavía no existe en el DOM
 
   const isFinal = simFecha === SIM_MAX_FECHAS;
   setText('sim-fecha-counter', simFecha);
   const legend = document.getElementById('sim-legend');
   if (legend) legend.hidden = simFecha < 1;
 
-  const top16 = simQualifiers();
-  const qualifiedIds = new Set(top16.map(r => r.id));
-  const labels = { 1: t('sim.group1'), 2: t('sim.group2'), 3: t('sim.group3') };
-
-  panel.innerHTML = '';
-  for (let g = 1; g <= SIM_NUM_GROUPS; g++) {
-    const members = simSortGroup(simGetGroup(g));
-    const card = document.createElement('div');
-    card.className = 'group-card';
-    card.innerHTML = `
-      <h3>${esc(labels[g])}</h3>
-      <span class="group-tag">${esc(t('sim.runnersCount', { n: members.length }))}</span>
-      <div class="table-scroll"><table>
-        <thead><tr><th></th><th>${esc(t('sim.thRunner'))}</th><th>${esc(t('sim.thPB'))}</th><th>${esc(t('sim.thPts'))}</th><th>${esc(t('sim.thBest'))}</th><th>${esc(t('sim.thHistory'))}</th></tr></thead>
-        <tbody>
-          ${members.map((r, i) => `
-            <tr class="${simStatusClass(r, qualifiedIds)}">
-              <td class="sim-rank">${i + 1}</td>
-              <td>${nameWithFlag(r.name)}${r.lastMove === 'up' ? ' <span class="sim-move-up">▲</span>' : ''}${r.lastMove === 'down' ? ' <span class="sim-move-down">▼</span>' : ''}</td>
-              <td class="sim-pb">${esc(r.pbLabel)}</td>
-              <td class="sim-pts">${simFormatPoints(r.points)}</td>
-              <td class="sim-best">${Number.isFinite(r.bestTimeEver) ? esc(simFormatRaceTime(r.bestTimeEver)) : '—'}</td>
-              <td class="sim-hist">${simRenderHistory(r)}</td>
-            </tr>`).join('')}
-        </tbody>
-      </table></div>`;
-    panel.appendChild(card);
-  }
+  const qualifiedIds = new Set(simQualifiers().map(r => r.id));
 
   setText('sim-log-title', simFecha === 0 ? t('sim.logTitleEmpty') : t(isFinal ? 'sim.logTitleFinal' : 'sim.logTitle', { n: simFecha }));
 
@@ -5079,30 +4946,22 @@ function renderSimulator() {
   if (racesEl) {
     if (!simLastRaces.length) { racesEl.innerHTML = ''; }
     else {
-      // Una fila por carrera: ganador vs perdedor y a que grupo va cada uno
-      const where = (name, g, won) => {
-        if (won) return g === 1
-          ? `<b>${esc(name)}</b> ${t('sim.stays', { g })}`
-          : `<span class="sim-move-up">▲</span> <b>${esc(name)}</b> ${t('sim.movesUp', { g: g - 1 })}`;
-        return g === SIM_NUM_GROUPS
-          ? `<b>${esc(name)}</b> ${t('sim.stays', { g })}`
-          : `<span class="sim-move-down">▼</span> <b>${esc(name)}</b> ${t('sim.movesDown', { g: g + 1 })}`;
-      };
+      // Una fila por carrera, con el record con el que llegaban los dos
       const rows = simLastRaces.map((r, i) => {
         const aWon = r.winner === r.a;
         const wName = aWon ? r.a : r.b, lName = aWon ? r.b : r.a;
         const wTime = aWon ? r.timeA : r.timeB, lTime = aWon ? r.timeB : r.timeA;
-        return `<tr class="sim-log-g${r.group}">
+        const next = simLastRaces[i + 1];
+        return `<tr${next && next.record !== r.record ? ' class="sim-log-sep"' : ''}>
           <td class="sl-n">${i + 1}</td>
-          <td class="sl-g">G${r.group}</td>
+          <td class="sl-g">${r.record}</td>
           <td class="sl-w"><b>${esc(wName)}</b> <span class="sl-time">${simFormatRaceTime(wTime)}</span></td>
           <td class="sl-l"><b>${esc(lName)}</b> <span class="sl-time">${simFormatRaceTime(lTime)}</span></td>
           <td class="sl-d">${simFormatMargin(r.margin)}</td>
-          <td class="sl-m">${where(wName, r.group, true)}<span class="sl-sep"> · </span>${where(lName, r.group, false)}</td>
         </tr>`;
       }).join('');
       racesEl.innerHTML = `<div class="table-scroll"><table class="sim-log-table">
-        <thead><tr><th>#</th><th>${esc(t('sim.logColGroup'))}</th><th>${esc(t('sim.logColWinner'))}</th><th>${esc(t('sim.logColLoser'))}</th><th>${esc(t('sim.logColMargin'))}</th><th>${esc(t('sim.logColMove'))}</th></tr></thead>
+        <thead><tr><th>#</th><th>${esc(t('sim.logColRecord'))}</th><th>${esc(t('sim.logColWinner'))}</th><th>${esc(t('sim.logColLoser'))}</th><th>${esc(t('sim.logColMargin'))}</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
     }
   }
@@ -5140,25 +4999,29 @@ function simRenderDirect() {
     </div></div>`;
 }
 
-// Tabla unica con los 24 corredores de la fase de grupos ordenados solo por
-// puntaje (sin las 3 tablas por grupo ni sus criterios de orden por
-// tiempo/historial) — para ver de un vistazo, claro, quien clasifica y quien no.
+// Posiciones de la fase suiza, en 3 columnas: la primera son los 8 que clasifican.
+// Antes de la fecha 1 muestra los dos bombos del sorteo.
 function simRenderRanking(qualifiedIds) {
   const el = document.getElementById('sim-ranking-table');
   if (!el) return;
-  const ranked = simRankByPoints(simGroupRunners());
-  const rows = ranked.map((r, i) => `
+  const th = key => `<th>${esc(t(key))}</th>`;
+  const table = (head, rows) => `<div class="table-scroll"><table><thead><tr><th></th>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  if (simFecha === 0) {
+    el.innerHTML = `<div class="sim-rank-cols sim-pots">${simPots().map((pot, p) => `<div><h4>${esc(t(p ? 'sim.potB' : 'sim.potA'))}</h4>${table(th('sim.thRunner') + th('sim.thPB'), pot.map(r => `
+          <tr><td class="sim-rank">${r.id}</td><td>${nameWithFlag(r.name)}</td><td class="sim-pb">${esc(r.pbLabel)}</td></tr>`))}</div>`).join('')}</div>`;
+    return;
+  }
+  const rows = simRankStage(simStageRunners()).map((r, i) => `
           <tr class="${simStatusClass(r, qualifiedIds)}">
             <td class="sim-rank">${i + 1}</td>
             <td>${nameWithFlag(r.name)}</td>
             <td class="sim-pb">${esc(r.pbLabel)}</td>
-            <td class="sim-pts">${simFormatPoints(r.points)}</td>
-            <td class="sim-best">${Number.isFinite(simBestAvg2(r)) ? esc(simFormatRaceTime(simBestAvg2(r))) : '—'}</td>
+            <td class="sim-pts">${r.wins}-${r.history.length - r.wins}</td>
+            <td class="sim-best">${esc(simFormatRaceTime(simBestAvg2(r)))}</td>
             <td class="sim-hist">${simRenderHistory(r)}</td>
           </tr>`);
-  const head = `<thead><tr><th></th><th>${esc(t('sim.thRunner'))}</th><th>${esc(t('sim.thPB'))}</th><th>${esc(t('sim.thPts'))}</th><th>${esc(t('sim.thBestAvg'))}</th><th>${esc(t('sim.thHistory'))}</th></tr></thead>`;
-  const size = Math.ceil(rows.length / 3);
-  el.innerHTML = `<div class="sim-rank-cols">${[0, 1, 2].map(c => `<div class="table-scroll"><table>${head}<tbody>${rows.slice(c * size, (c + 1) * size).join('')}</tbody></table></div>`).join('')}</div>`;
+  const head = th('sim.thRunner') + th('sim.thPB') + th('sim.thRecord') + th('sim.thBestAvg') + th('sim.thHistory');
+  el.innerHTML = `<div class="sim-rank-cols">${[0, 1, 2].map(c => table(head, rows.slice(c * 8, (c + 1) * 8))).join('')}</div>`;
 }
 
 // Lista desplegable propia en lugar del <select> nativo: la lista abierta del nativo la dibuja el sistema con su
@@ -5266,7 +5129,7 @@ function initSimSwap() {
 }
 
 function initSimulator() {
-  if (!document.getElementById('sim-groups')) return;
+  if (!document.getElementById('sim-ranking-table')) return;
   simInitRunners();
   initSimSwap();
 
