@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231d">
+<link rel="stylesheet" href="css/style.css?v=20261231e">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -215,7 +215,19 @@
 
   <section id="qualifiers" class="tab-panel" tabindex="-1">
     <h2 data-i18n="qual.title">Qualifiers</h2>
-    <p class="section-note" data-i18n="qual.intro">From December 26 to January 15.</p>
+    <div class="countdown qual-countdown" id="qual-countdown">
+      <p class="countdown-label" id="qcd-label">Qualifiers close in</p>
+      <div class="countdown-clock">
+        <div class="cd-unit"><span class="cd-num" id="qcd-days">--</span><span class="cd-lbl" data-i18n="countdown.days">days</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" id="qcd-hours">--</span><span class="cd-lbl" data-i18n="countdown.hours">hours</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" id="qcd-mins">--</span><span class="cd-lbl" data-i18n="countdown.mins">min</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" id="qcd-secs">--</span><span class="cd-lbl" data-i18n="countdown.secs">sec</span></div>
+      </div>
+      <p class="countdown-date" id="qcd-date"></p>
+    </div>
     <div class="qual-views">
       <button type="button" class="qual-view active" data-qv="live" aria-pressed="true"><span data-i18n="nav.live">Live</span> <span class="live-count" id="live-count" hidden></span></button>
       <button type="button" class="qual-view" data-qv="table" aria-pressed="false" data-i18n="qual.view.table">Leaderboard</button>
@@ -229,8 +241,6 @@
       <iframe class="qual-sheet" title="Qualifiers sheet" data-src="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/htmlview/sheet?headers=false&amp;gid=1240403995"></iframe>
     </div>
     <div data-qp="live" id="live">
-    <h3 class="qual-subtitle" data-i18n="live.title">RE4 runners live</h3>
-    <p class="section-note" data-i18n="live.intro">Community channels running Resident Evil 4 right now.</p>
     <div id="live-grid" class="live-grid"></div>
     <div id="live-tt-box" class="live-ttbox"></div>
     </div>
@@ -537,7 +547,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231d"></script>
+<script src="js/script.js?v=20261231e"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>

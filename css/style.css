@@ -2304,3 +2304,11 @@ body[data-tab="qualifiers"] {
   .qual-video { font-size: .95rem; padding: .1rem .35rem; }
   #qualifiers .section-note, #qualifiers .loading-msg { font-size: 1.25rem; }
 }
+
+/* Contador de cierre en Qualifiers */
+.qual-countdown { margin: 0 auto 1.4rem; text-align: center; }
+.qual-countdown .countdown-clock { justify-content: center; }
+.qual-countdown .countdown-label { font-size: 1.8rem; }
+.qual-countdown .cd-num { font-size: clamp(2.4rem, 8vw, 4rem); }
+.qual-countdown .cd-lbl { font-size: 1.3rem; }
+.qual-countdown .countdown-date { font-size: 1.25rem; }

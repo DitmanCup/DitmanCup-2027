@@ -12,7 +12,7 @@ const TOURNAMENT_CONFIG = {
   // Apertura de las clasificatorias ("qualys"). Formato ISO con offset.
   // Qualifier window opens. ISO format with UTC offset.
   qualysOpen: '2026-12-26T00:00:00-03:00',      // abren: 26 dic 2026, 00:00 hora Argentina (UTC-3)
-  qualysClose: '',                              // cierre: sin definir (si se deja vacio, no se muestra)
+  qualysClose: '2027-01-15T23:59:59-03:00',  // cierre: 15 ene 2027, fin del dia hora Argentina (UTC-3)
   qualysTimeZone: 'America/Argentina/Buenos_Aires', // solo para mostrar la fecha siempre igual
 
   // Modo prueba: usa datos falsos en Grupos / Clasificatorias / Brackets.
@@ -331,13 +331,14 @@ const I18N = {
     'intro.t1': 'Calendario',
     'nav.grupos': 'Grupos',
     'nav.qualifiers': 'Clasificatorias',
+    'qual.closesIn': 'Las qualys cierran en',
+    'qual.closed': 'Las qualys ya cerraron',
     'qual.view.table': 'Clasificación',
     'qual.view.sheet': 'Planilla',
     'qual.sheetOpen': 'Abrir en Google Sheets',
     'intro.dq': 'Tabla en vivo y planilla',
     'intro.dl': 'Mira jugar a los runners',
     'qual.title': 'Clasificatorias',
-    'qual.intro': 'Del 26 de diciembre al 15 de enero. La tabla se actualiza sola a medida que se cargan los tiempos.',
     'qual.loading': 'Cargando la tabla…',
     'qual.empty': 'Todavía no hay tiempos cargados.',
     'qual.runner': 'Corredor',
@@ -510,8 +511,6 @@ const I18N = {
     'clips.intro': 'Momentos destacados de ediciones y torneos anteriores.',
     'clips.empty': 'Todavia no hay clips cargados. ¿Tenes uno? Pasalo por Discord.',
 
-    'live.title': 'Corredores de RE4 en vivo',
-    'live.intro': 'Canales de la comunidad que estan corriendo o haciendo glitch hunting en Resident Evil 4 ahora mismo.',
     'live.on': 'EN VIVO',
     'live.off': 'Desconectado',
     'live.none': 'Ningun canal de la lista esta jugando Resident Evil 4 en este momento.',
@@ -839,13 +838,14 @@ const I18N = {
     'intro.t1': 'Schedule',
     'nav.grupos': 'Groups',
     'nav.qualifiers': 'Qualifiers',
+    'qual.closesIn': 'Qualifiers close in',
+    'qual.closed': 'Qualifiers are closed',
     'qual.view.table': 'Leaderboard',
     'qual.view.sheet': 'Sheet',
     'qual.sheetOpen': 'Open in Google Sheets',
     'intro.dq': 'Live leaderboard and sheet',
     'intro.dl': 'Watch the runners play',
     'qual.title': 'Qualifiers',
-    'qual.intro': 'From December 26 to January 15. The table updates by itself as times are submitted.',
     'qual.loading': 'Loading the table…',
     'qual.empty': 'No times submitted yet.',
     'qual.runner': 'Runner',
@@ -1018,8 +1018,6 @@ const I18N = {
     'clips.intro': 'Highlights from past editions and other tournaments.',
     'clips.empty': "No clips added yet. Got one? Drop it in the Discord.",
 
-    'live.title': 'RE4 runners live',
-    'live.intro': 'Community channels running or glitch hunting Resident Evil 4 right now.',
     'live.on': 'LIVE',
     'live.off': 'Offline',
     'live.none': 'No channel from the list is streaming Resident Evil 4 right now.',
@@ -1346,13 +1344,14 @@ const I18N = {
     'intro.t1': 'Jadwal',
     'nav.grupos': 'Grup',
     'nav.qualifiers': 'Kualifikasi',
+    'qual.closesIn': 'Kualifikasi ditutup dalam',
+    'qual.closed': 'Kualifikasi sudah ditutup',
     'qual.view.table': 'Klasemen',
     'qual.view.sheet': 'Sheet',
     'qual.sheetOpen': 'Buka di Google Sheets',
     'intro.dq': 'Klasemen langsung dan sheet',
     'intro.dl': 'Tonton para runner bermain',
     'qual.title': 'Kualifikasi',
-    'qual.intro': 'Dari 26 Desember sampai 15 Januari. Tabel diperbarui otomatis saat waktu dikirim.',
     'qual.loading': 'Memuat tabel…',
     'qual.empty': 'Belum ada waktu yang dikirim.',
     'qual.runner': 'Runner',
@@ -1525,8 +1524,6 @@ const I18N = {
     'clips.intro': 'Momen terbaik dari edisi sebelumnya dan turnamen lainnya.',
     'clips.empty': 'Belum ada klip. Punya klip bagus? Kirim ke Discord.',
 
-    'live.title': 'Runner RE4 yang sedang live',
-    'live.intro': 'Channel komunitas yang sedang menjalankan atau glitch hunting Resident Evil 4 sekarang.',
     'live.on': 'LIVE',
     'live.off': 'Offline',
     'live.none': 'Tidak ada channel dari daftar yang sedang streaming Resident Evil 4 saat ini.',
@@ -1855,13 +1852,14 @@ const I18N = {
     'intro.t1': 'スケジュール',
     'nav.grupos': 'グループ',
     'nav.qualifiers': '予選',
+    'qual.closesIn': '予選終了まで',
+    'qual.closed': '予選は終了しました',
     'qual.view.table': '順位表',
     'qual.view.sheet': 'シート',
     'qual.sheetOpen': 'Google スプレッドシートで開く',
     'intro.dq': 'ライブ順位表とシート',
     'intro.dl': '走者のプレイを観る',
     'qual.title': '予選',
-    'qual.intro': '12月26日から1月15日まで。タイムが提出されると表は自動で更新されます。',
     'qual.loading': '読み込み中…',
     'qual.empty': 'まだタイムがありません。',
     'qual.runner': '走者',
@@ -2034,8 +2032,6 @@ const I18N = {
     'clips.intro': '過去のDitman Cupや、その他の大会のハイライト。',
     'clips.empty': 'まだクリップが追加されていません。持っている方はDiscordで共有してください。',
 
-    'live.title': 'RE4走者のライブ配信',
-    'live.intro': 'バイオハザード4のタイムアタックやバグ・グリッチ探しを配信している、コミュニティメンバーのチャンネルです。',
     'live.on': '配信中',
     'live.off': 'オフライン',
     'live.none': 'リストのチャンネルで、いまバイオハザード4を配信している人はいません。',
@@ -2367,13 +2363,14 @@ const I18N = {
     'intro.t1': 'Calendário',
     'nav.grupos': 'Grupos',
     'nav.qualifiers': 'Classificatórias',
+    'qual.closesIn': 'As classificatórias fecham em',
+    'qual.closed': 'As classificatórias já fecharam',
     'qual.view.table': 'Classificação',
     'qual.view.sheet': 'Planilha',
     'qual.sheetOpen': 'Abrir no Google Sheets',
     'intro.dq': 'Tabela ao vivo e planilha',
     'intro.dl': 'Assista os runners jogando',
     'qual.title': 'Classificatórias',
-    'qual.intro': 'De 26 de dezembro a 15 de janeiro. A tabela se atualiza sozinha conforme os tempos são enviados.',
     'qual.loading': 'Carregando a tabela…',
     'qual.empty': 'Ainda não há tempos enviados.',
     'qual.runner': 'Corredor',
@@ -2532,8 +2529,6 @@ const I18N = {
     'clips.title': 'Melhores clipes',
     'clips.intro': 'Momentos marcantes de edições e torneios anteriores.',
     'clips.empty': 'Ainda não há clipes carregados. Tem algum? Mande pelo Discord.',
-    'live.title': 'Corredores de RE4 ao vivo',
-    'live.intro': 'Canais da comunidade que estão fazendo speedrun ou caçando glitches em Resident Evil 4 agora mesmo.',
     'live.on': 'AO VIVO',
     'live.off': 'Offline',
     'live.none': 'Nenhum canal da lista está jogando Resident Evil 4 neste momento.',
@@ -3099,7 +3094,26 @@ function initCountdown() {
   if (_countdownTarget) setInterval(renderCountdown, 1000);
 }
 
+// Contador de la pestaña Qualifiers: cuanto falta para que cierren
+function renderQualCountdown() {
+  const box = document.getElementById('qual-countdown');
+  const close = new Date(TOURNAMENT_CONFIG.qualysClose);
+  if (!box || isNaN(close.getTime())) return;
+  let diff = Math.max(0, close.getTime() - Date.now());
+  box.classList.toggle('is-open', !diff);   // cerradas: queda solo el cartel
+  setText('qcd-label', t(diff ? 'qual.closesIn' : 'qual.closed'));
+  const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+  const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+  const m = Math.floor(diff / 60000); diff -= m * 60000;
+  setText('qcd-days', String(d));
+  [['qcd-hours', h], ['qcd-mins', m], ['qcd-secs', Math.floor(diff / 1000)]].forEach(([id, n]) => setText(id, String(n).padStart(2, '0')));
+  const ja = currentLang === 'ja';
+  const date = close.toLocaleDateString(currentLang === 'es' ? 'es-ES' : LOCALES[currentLang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: TOURNAMENT_CONFIG.qualysTimeZone });
+  setText('qcd-date', t('countdown.closePrefix') + (ja ? '' : ' ') + date + (ja ? ' 23:59（UTC−3）' : ', 23:59 (UTC-3)'));
+}
+
 function renderCountdown() {
+  renderQualCountdown();
   const box = document.getElementById('countdown');
   if (!box || !_countdownTarget) return;
 
