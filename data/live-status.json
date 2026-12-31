@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:26:55.705Z",
+  "updatedAt": "2026-12-31T01:18:10.169Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,8 +50,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "QsEvauiAZ3Q",
+      "title": "Challenge 850 kill",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
