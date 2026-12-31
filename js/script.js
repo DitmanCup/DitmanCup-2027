@@ -260,7 +260,7 @@ const QUAL_CHANNELS = {
 };
 // Si la hoja todavia no cargo, se muestra a todos como antes
 // Nombre de la hoja -> nombre que se muestra en la leaderboard (en el simulador va en SIM_SHEET_ALIAS)
-const RUNNER_RENAME = { mike: 'MikeWavRR', alan: 'alantecnologiaymas' };
+const RUNNER_RENAME = { mike: 'MikeWavRR', alan: 'alantecnologiaymas', vynzz: 'vynzsaki', infa: 'InfamousLoL8' };
 function qualRunnerFilter() {
   if (!lastStandingsRows || !lastStandingsRows.length) return () => true;
   const set = new Set(['ditmancup']);
@@ -2947,9 +2947,11 @@ function flagSpan(code) {
   return code ? `<span class="fi fi-${code}" title="${esc(code.toUpperCase())}"></span>` : '';
 }
 
+// Correcciones que mandan sobre cualquier bandera vieja que venga de las hojas
+const FLAG_FIXES = { vynzz: 'CL', vynzsaki: 'CL' };
 function flagFor(name) {
   const k = String(name || '').toLowerCase().trim();
-  return flagCode(_sheetFlags[k]) || flagCode(RUNNER_FLAGS[k]) || '';
+  return flagCode(FLAG_FIXES[k]) || flagCode(_sheetFlags[k]) || flagCode(RUNNER_FLAGS[k]) || '';
 }
 
 // Devuelve HTML: "<bandera> Nombre" (nombre escapado)
@@ -4633,7 +4635,7 @@ const SIM_RUNNER_NAMES = [
   'JokerUY', 'Sawken', 'Pochoide', 'Missing', '4rcadan', 'OtakuXD', 'MattGael', 'MateoUsh27',
   'savitrue', 'aiden', 'VAL', 'M4tiuss_', 'MikeWavRR', 'caciottafresca', 'Pixiesaki', 'Razie',
   'Gui19', 'novi_fan', 'abdou_mz', 'alvinnn', 'HannNrY', 'Vechman', 'Nanon', 'franco',
-  'Ryllmen', 'InfamousLoL8', 'Bang Gori', 'gabriel', 'ydemon', 'bigbloo', 'alantecnologiaymas', 'Vynzz',
+  'Ryllmen', 'InfamousLoL8', 'Bang Gori', 'gabriel', 'ydemon', 'bigbloo', 'alantecnologiaymas', 'vynzsaki',
 ];
 // Plantel = Top 32 de las clasificatorias al 31/12/2026. PBs (New Game, Professional, Single Segment, 60 FPS), mismo orden que SIM_RUNNER_NAMES (de menor a mayor: los primeros 8 son el Top 8 directo).
 // Planilla del organizador, actualizada el 31/12/2026 (speedrun.com y hoja de clasificatorias). Si el PB ya estaba cargado con el mismo segundo se conservan sus centesimas
@@ -4765,7 +4767,7 @@ function simRosterDefault() { return (simLiveRoster || SIM_RUNNER_NAMES.map((nam
 // Nombre en la hoja -> nombre en el simulador, cuando no son iguales
 const SIM_SHEET_ALIAS = {
   joker: 'JokerUY', pocho: 'Pochoide', otaku: 'OtakuXD', matt: 'MattGael', mateo: 'MateoUsh27', _val_: 'VAL', luis: 'luis_sera',
-  cacio: 'caciottafresca', matiusss: 'M4tiuss_', gui19_: 'Gui19', pixie: 'Pixiesaki', novi: 'novi_fan', abdou: 'abdou_mz', infa: 'InfamousLoL8', mike: 'MikeWavRR', alan: 'alantecnologiaymas',
+  cacio: 'caciottafresca', matiusss: 'M4tiuss_', gui19_: 'Gui19', pixie: 'Pixiesaki', novi: 'novi_fan', abdou: 'abdou_mz', infa: 'InfamousLoL8', mike: 'MikeWavRR', alan: 'alantecnologiaymas', vynzz: 'vynzsaki',
 };
 
 function simApplyQualifiers(rows) {
