@@ -252,7 +252,7 @@ const RE4_LIVE_CHANNELS = [
 // Nombre en la hoja (minusculas) -> sus canales, cuando no se llaman igual que en la hoja.
 const QUAL_CHANNELS = {
   joker: ['jokeruy'], sawken: ['sawkenn'], pocho: ['pochiel_'], otaku: ['otakuterere'], mateo: ['mateoush27'], matt: ['mattgael'],
-  aiden: ['aidenfear'], matiusss: ['m4tiuss_', 'matius2005q'], pixie: ['pixieesaki'], razie: ['raziecr'], gui19_: ['Gui19v'],
+  aiden: ['aidenfear'], matiusss: ['m4tiuss_', 'matius2005q'], pixie: ['pixieesaki'], razie: ['raziecr'], gui19_: ['gui19v'],
   novi: ['novi_fan'], mike: ['mikewavrr'], _val_: ['val'], nanon: ['nanonsbz'], infa: ['infamouslol8'], abdou: ['abdou_mz'],
   gabriel: ['gabrielsinmarr'], ydemon: ['ydemon40'], alan: ['alantecnologiaymas'], bigbloo: ['bigbloo77'], franco: ['francobv17'],
   vynzz: ['vynzsaki'], nobu: ['nobu_22'], dolph: ['doradori_dolph'], fedo: ['fedo_ras'], itzciro: ['itzcirooo'], ryzont: ['enzorzt_'],
