@@ -245,14 +245,14 @@ const RE4_LIVE_CHANNELS = [
   'gabrielsinmarr', 'redshines', 'MrMuba', 'Ninazerotwo', 'Gallardd', 'iiLanceLM', 'nobu_22',
   'Neuroticc_', 'derekt21288', 'yuushi_1234', 'ezequiel_kazama', 'yisuseldragon', 'otakuterere',
   'luis_sera', 'joydurnyup', 'M4tiuss_', 'orchlon', 'droprecks', 'spicee', 'thecarpenter', 'androschka02', 'vynzsaki', 'yayostrife', 'nanonsbz', 'alantecnologiaymas', 'savitrue',
-  'bazooka_ttv', 'guidezenove', 'itzcirooo', 'enzorzt_', 'ydemon40', 'spartanfinix117', 'bigbloo77', 'matius2005q',
+  'bazooka_ttv', 'Gui19v', 'itzcirooo', 'enzorzt_', 'ydemon40', 'spartanfinix117', 'bigbloo77', 'matius2005q',
 ];
 
 // Vivos con vista previa: solo quienes estan en la leaderboard de clasificatorias (y el canal del torneo).
 // Nombre en la hoja (minusculas) -> sus canales, cuando no se llaman igual que en la hoja.
 const QUAL_CHANNELS = {
   joker: ['jokeruy'], sawken: ['sawkenn'], pocho: ['pochiel_'], otaku: ['otakuterere'], mateo: ['mateoush27'], matt: ['mattgael'],
-  aiden: ['aidenfear'], matiusss: ['m4tiuss_', 'matius2005q'], pixie: ['pixieesaki'], razie: ['raziecr'], gui19_: ['guidezenove'],
+  aiden: ['aidenfear'], matiusss: ['m4tiuss_', 'matius2005q'], pixie: ['pixieesaki'], razie: ['raziecr'], gui19_: ['Gui19v'],
   novi: ['novi_fan'], mike: ['mikewavrr'], _val_: ['val'], nanon: ['nanonsbz'], infa: ['infamouslol8'], abdou: ['abdou_mz'],
   gabriel: ['gabrielsinmarr'], ydemon: ['ydemon40'], alan: ['alantecnologiaymas'], bigbloo: ['bigbloo77'], franco: ['francobv17'],
   vynzz: ['vynzsaki'], nobu: ['nobu_22'], dolph: ['doradori_dolph'], fedo: ['fedo_ras'], itzciro: ['itzcirooo'], ryzont: ['enzorzt_'],
