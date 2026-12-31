@@ -747,8 +747,7 @@ const I18N = {
     'sim.thBest': 'Mejor tiempo',
     'sim.thBestAvg': 'Mejor promedio',
     'sim.thHistory': 'Historial',
-    'sim.rankingTitle': 'Ranking de grupos — ordenado solo por puntaje',
-    'sim.rankingNote': 'Los 24 corredores de la fase de grupos en una sola tabla, ordenados de mayor a menor puntaje (sin desempates de grupo ni tabla por tabla). Los primeros 8 clasifican a Octavos junto al Top 8 directo.',
+    'sim.rankingTitle': 'Ranking de grupos',
     'sim.logTitleEmpty': 'Todavia no se corrio ninguna ronda',
     'sim.logTitle': 'Resultados de la ronda {n}',
     'sim.logTitleFinal': 'Resultados de la ronda {n} (final)',
@@ -1240,8 +1239,7 @@ const I18N = {
     'sim.thBest': 'Best time',
     'sim.thBestAvg': 'Best Average Time',
     'sim.thHistory': 'History',
-    'sim.rankingTitle': 'Group stage ranking — sorted by points only',
-    'sim.rankingNote': 'The 24 group-stage runners in a single leaderboard, sorted highest to lowest points (no group tiebreaks, no separate leaderboards). The top 8 qualify to the Round of 16 alongside the direct Top 8.',
+    'sim.rankingTitle': 'Group stage ranking',
     'sim.logTitleEmpty': 'No round played yet',
     'sim.logTitle': 'Round {n} results',
     'sim.logTitleFinal': 'Round {n} results (final)',
@@ -1611,8 +1609,7 @@ const I18N = {
     'sim.thBest': 'Waktu terbaik',
     'sim.thBestAvg': 'Rata-rata waktu terbaik',
     'sim.thHistory': 'Riwayat',
-    'sim.rankingTitle': 'Peringkat fase grup — diurutkan hanya berdasarkan poin',
-    'sim.rankingNote': '24 runner fase grup dalam satu tabel, diurutkan dari poin tertinggi ke terendah (tanpa tiebreak grup, tanpa tabel terpisah). 8 teratas lolos ke Babak 16 Besar bersama Top 8 langsung.',
+    'sim.rankingTitle': 'Peringkat fase grup',
     'sim.logTitleEmpty': 'Belum ada ronde yang dimainkan',
     'sim.logTitle': 'Hasil Ronde {n}',
     'sim.logTitleFinal': 'Hasil Ronde {n} (final)',
@@ -2105,8 +2102,7 @@ const I18N = {
     'sim.thBest': 'ベストタイム',
     'sim.thBestAvg': '上位2レースの平均タイム',
     'sim.thHistory': '対戦成績',
-    'sim.rankingTitle': 'グループステージ総合順位 — ポイント順',
-    'sim.rankingNote': 'グループステージの24人を1つの表にまとめ、ポイントの高い順に並べています（グループ内の同点処理や個別の表はありません）。上位8人が、直行の上位8人とともにベスト16に進みます。',
+    'sim.rankingTitle': 'グループステージ総合順位',
     'sim.logTitleEmpty': 'まだラウンドが行われていません',
     'sim.logTitle': 'ラウンド{n} 結果',
     'sim.logTitleFinal': 'ラウンド{n} 結果（最終）',
@@ -2708,8 +2704,7 @@ const I18N = {
     'sim.thBest': 'Melhor tempo',
     'sim.thBestAvg': 'Melhor média',
     'sim.thHistory': 'Histórico',
-    'sim.rankingTitle': 'Ranking dos grupos — ordenado só por pontuação',
-    'sim.rankingNote': 'Os 24 corredores da fase de grupos em uma única tabela, ordenados da maior para a menor pontuação (sem desempates de grupo nem tabela por tabela). Os 8 primeiros classificam para as oitavas junto com o Top 8 direto.',
+    'sim.rankingTitle': 'Ranking dos grupos',
     'sim.logTitleEmpty': 'Nenhuma rodada foi disputada ainda',
     'sim.logTitle': 'Resultados da rodada {n}',
     'sim.logTitleFinal': 'Resultados da rodada {n} (final)',
@@ -3369,6 +3364,22 @@ function qualZoneLabel(z) {
   if (g) return t('qual.zone.group', { n: g[1] });
   return /^auto/i.test(z) ? t('qual.zone.auto') : /^elim/i.test(z) ? t('qual.zone.out') : z;
 }
+// Parte las filas en dos tablas lado a lado; si la segunda arranca a mitad de una zona, repite su encabezado
+function qualColumns(rows) {
+  if (!rows.length) return '';
+  const half = Math.ceil(rows.filter(x => !x.zone).length / 2);
+  let n = 0, cut = rows.length, zone = null;
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].zone) zone = rows[i];
+    if (n === half) { cut = i; break; }
+    if (!rows[i].zone) n++;
+  }
+  const second = rows.slice(cut);
+  if (second.length && !second[0].zone && zone) second.unshift(zone);
+  const head = `<thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th><th></th></tr></thead>`;
+  return `<div class="qual-cols wide">${[rows.slice(0, cut), second].filter(c => c.length).map(c => `<div class="qual-scroll"><table class="qual-table">${head}<tbody>${c.map(x => x.html).join('')}</tbody></table></div>`).join('')}</div>`;
+}
+
 function renderQualifiers() {
   const host = document.getElementById('qual-container');
   if (!host || !lastStandingsRows) return;
@@ -3381,23 +3392,24 @@ function renderQualifiers() {
     .filter(x => x.name && x.time)
     .sort((x, y) => (parseRaceTime(x.time) ?? Infinity) - (parseRaceTime(y.time) ?? Infinity));
   const count = list.length;
-  let body = '';
+  const trs = [];   // { out: fila de eliminados, zone: encabezado de zona, html }
   list.forEach(({ r, name, time }, i) => {
     const z = zones[i];
+    const out = /^elim/i.test(z || '');
     if (z && z !== shown) {
       shown = z;
-      body += `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="6">${esc(qualZoneLabel(z))}</th></tr>`;
+      trs.push({ out, zone: true, html: `<tr class="qual-zone ${/^elim/i.test(z) ? 'is-out' : /^auto/i.test(z) ? 'is-auto' : ''}"><th colspan="6">${esc(qualZoneLabel(z))}</th></tr>` });
     }
     const url = qualLinks[name.toLowerCase()];
     const video = url ? `<a class="qual-video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('qual.video'))}</a>` : '';
     const rank = i < 3 ? `<svg class="qual-cup" viewBox="0 0 24 24" role="img" aria-label="${i + 1}"><path d="M6 2h12v2h4v3c0 3-2 5-4.6 5.3A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1a6 6 0 0 1-4.400-3.600C4 12 2 10 2 7V4h4V2Zm0 4H4v1c0 1.500.8 2.800 2 3.400V6Zm12 0v4.400c1.200-.6 2-1.900 2-3.400V6h-2Z"/></svg>` : String(i + 1);
-    body += `<tr class="${i < 3 ? 'qual-top' + (i + 1) : ''}"><td class="qual-rank">${rank}</td><td class="qual-name">${flagSpan(flagFor(name))} <span class="qual-nm">${esc(name)}</span></td>` +
-      `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td><td class="qual-vod">${video}</td></tr>`;
+    trs.push({ out, html: `<tr class="${i < 3 ? 'qual-top' + (i + 1) : ''}"><td class="qual-rank">${rank}</td><td class="qual-name">${flagSpan(flagFor(name))} <span class="qual-nm">${esc(name)}</span></td>` +
+      `<td class="qual-time">${esc(time)}</td><td class="qual-pb">${esc(pickVal(r, ['Overall PB']))}</td><td class="qual-date">${esc(pickVal(r, ['Date']))}</td><td class="qual-vod">${video}</td></tr>` });
   });
   if (!count) { host.innerHTML = `<p class="loading-msg">${esc(t('qual.empty'))}</p>`; return; }
   const when = qualCheckedAt ? qualCheckedAt.toLocaleTimeString(document.documentElement.lang || 'en', { hour: '2-digit', minute: '2-digit' }) : '';
   host.innerHTML = `<p class="qual-meta"><span>${esc(t('qual.count', { n: count }))}</span>${when ? `<span>${esc(t('qual.updated', { time: when }))}</span>` : ''}</p>
-    <div class="qual-scroll"><table class="qual-table"><thead><tr><th>#</th><th>${esc(t('qual.runner'))}</th><th>${esc(t('qual.time'))}</th><th class="qual-pb">${esc(t('qual.pb'))}</th><th class="qual-date">${esc(t('qual.date'))}</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
+    ${qualColumns(trs.filter(x => !x.out))}${qualColumns(trs.filter(x => x.out))}`;
 }
 document.addEventListener('DOMContentLoaded', () => {
   setInterval(() => { if (!document.hidden && !isMock()) loadStandings(); }, QUAL_REFRESH_MS);
@@ -5150,11 +5162,7 @@ function simRenderRanking(qualifiedIds) {
   const el = document.getElementById('sim-ranking-table');
   if (!el) return;
   const ranked = simRankByPoints(simGroupRunners());
-  el.innerHTML = `
-    <div class="table-scroll"><table>
-      <thead><tr><th></th><th>${esc(t('sim.thRunner'))}</th><th>${esc(t('sim.thPB'))}</th><th>${esc(t('sim.thPts'))}</th><th>${esc(t('sim.thBestAvg'))}</th><th>${esc(t('sim.thHistory'))}</th></tr></thead>
-      <tbody>
-        ${ranked.map((r, i) => `
+  const rows = ranked.map((r, i) => `
           <tr class="${simStatusClass(r, qualifiedIds)}">
             <td class="sim-rank">${i + 1}</td>
             <td>${nameWithFlag(r.name)}</td>
@@ -5162,9 +5170,10 @@ function simRenderRanking(qualifiedIds) {
             <td class="sim-pts">${simFormatPoints(r.points)}</td>
             <td class="sim-best">${Number.isFinite(simBestAvg2(r)) ? esc(simFormatRaceTime(simBestAvg2(r))) : '—'}</td>
             <td class="sim-hist">${simRenderHistory(r)}</td>
-          </tr>`).join('')}
-      </tbody>
-    </table></div>`;
+          </tr>`);
+  const head = `<thead><tr><th></th><th>${esc(t('sim.thRunner'))}</th><th>${esc(t('sim.thPB'))}</th><th>${esc(t('sim.thPts'))}</th><th>${esc(t('sim.thBestAvg'))}</th><th>${esc(t('sim.thHistory'))}</th></tr></thead>`;
+  const size = Math.ceil(rows.length / 3);
+  el.innerHTML = `<div class="sim-rank-cols">${[0, 1, 2].map(c => `<div class="table-scroll"><table>${head}<tbody>${rows.slice(c * size, (c + 1) * size).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
 // Lista desplegable propia en lugar del <select> nativo: la lista abierta del nativo la dibuja el sistema con su

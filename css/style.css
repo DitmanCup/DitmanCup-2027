@@ -2244,3 +2244,51 @@ body[data-tab="qualifiers"] {
 .qual-countdown .cd-num { font-size: clamp(2.4rem, 8vw, 4rem); }
 .qual-countdown .cd-lbl { font-size: 1.3rem; }
 .qual-countdown .countdown-date { font-size: 1.25rem; }
+
+/* Vista compacta: bloques mas anchos que la pagina y en columnas, para scrollear menos */
+.wide { width: min(96vw, 1700px); margin-left: calc(50% - min(48vw, 850px)); }
+.qual-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.qual-cols .qual-scroll { max-width: none; width: 100%; }
+.qual-cols .qual-table { font-size: 1.2rem; }
+.qual-cols .qual-table th, .qual-cols .qual-table td { padding: .32rem .5rem; }
+.qual-cols .qual-nm { font-size: 1.5rem; }
+.qual-cols .qual-time { font-size: 1.4rem; }
+.qual-cols .qual-video { font-size: 1.05rem; padding: .05rem .5rem; }
+.groups-grid.sim-groups.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.sim-groups.wide .group-card { padding: .8rem .7rem 1rem; }
+.sim-groups.wide .group-tag { margin-bottom: .4rem; }
+.sim-rank-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+.sim-groups.wide th, .sim-groups.wide td, .sim-rank-cols th, #sim-ranking-table .sim-rank-cols td { padding: .3rem .3rem; }
+.sim-groups.wide table, #sim-ranking-table .sim-rank-cols table { font-size: 1rem; }
+.sim-groups.wide td.sim-pb, .sim-groups.wide td.sim-best, #sim-ranking-table .sim-rank-cols td.sim-pb, #sim-ranking-table .sim-rank-cols td.sim-best { font-size: .92rem; }
+.sim-groups.wide td.sim-hist, #sim-ranking-table .sim-rank-cols td.sim-hist { font-size: 1rem; letter-spacing: .04em; }
+/* Top 8: en columnas */
+.sim-direct-panel.wide tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
+.sim-direct-panel.wide thead { display: none; }
+.sim-direct-panel.wide tr { display: flex; align-items: center; gap: .4rem; }
+.sim-direct-panel.wide td.sim-pb { margin-left: auto; }
+@media (max-width: 1250px) {
+  .groups-grid.sim-groups.wide, .sim-rank-cols { grid-template-columns: minmax(0, 1fr); }
+  .sim-direct-panel.wide tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
+}
+@media (max-width: 1100px) { .qual-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .sim-direct-panel.wide tbody { display: table-row-group; }
+  .sim-direct-panel.wide tr { display: table-row; }
+  .qual-cols .qual-table { font-size: 1.05rem; }
+  .qual-cols .qual-nm { font-size: 1.3rem; }
+}
+/* que las tablas entren enteras en su columna, sin barra de costado */
+.sim-groups.wide .group-card { padding: .7rem .45rem .8rem; }
+.groups-grid.sim-groups.wide table, #sim-ranking-table .sim-rank-cols table { font-size: clamp(.72rem, .95vw - .05rem, .95rem); }
+.groups-grid.sim-groups.wide th, .groups-grid.sim-groups.wide td, #sim-ranking-table .sim-rank-cols th, #sim-ranking-table .sim-rank-cols td { padding: .3rem .18rem; font-size: inherit; letter-spacing: 0; }
+.groups-grid.sim-groups.wide th, #sim-ranking-table .sim-rank-cols th { white-space: normal; line-height: 1.15; }
+.sim-direct-panel.wide .sim-groups td { padding: .3rem .35rem; border-bottom: 0; }
+.sim-direct-panel.wide .sim-groups td.sim-pb { font-size: .95rem; }
+/* en columnas no entra todo: los grupos ocultan "mejor tiempo" y el ranking oculta el PB (ya figura en los grupos) */
+@media (min-width: 1251px) {
+  .groups-grid.sim-groups.wide tr > :nth-child(5), #sim-ranking-table .sim-rank-cols tr > :nth-child(3) { display: none; }
+}
+.sim-direct-panel.wide .sim-groups table { font-size: clamp(.85rem, 1.1vw, 1.1rem); }
+.sim-direct-panel.wide .sim-groups td, .sim-direct-panel.wide .sim-groups td.sim-pb { padding: .25rem .2rem; font-size: inherit; }
+.sim-direct-panel.wide tr { gap: .2rem; margin-right: .8rem; }

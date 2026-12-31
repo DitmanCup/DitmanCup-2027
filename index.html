@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231i">
+<link rel="stylesheet" href="css/style.css?v=20261231m">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -227,7 +227,7 @@
 
   <section id="simulations" class="tab-panel sim-panel" tabindex="-1">
     <h2 data-i18n="sim.title">Simulator</h2>
-    <div class="sim-bracket-panel sim-direct-panel" id="sim-direct-panel">
+    <div class="sim-bracket-panel sim-direct-panel wide" id="sim-direct-panel">
       <h3 data-i18n="sim.directTitle">Top 8</h3>
       <p class="section-note" data-i18n="sim.directNote">The 8 fastest qualifier times skip the group stage entirely: they're seeded straight into the Round of 16.</p>
       <div id="sim-direct-list"></div>
@@ -262,12 +262,11 @@
       <span class="sim-legend-wl" data-i18n="sim.legendWL">W = win, L = loss</span>
     </div>
 
-    <div class="sim-bracket-panel sim-ranking-panel" id="sim-ranking-panel">
-      <h3 data-i18n="sim.rankingTitle">Overall ranking — sorted by points only</h3>
-      <p class="section-note" data-i18n="sim.rankingNote">All 32 runners in a single leaderboard, sorted highest to lowest points (no group tiebreaks, no separate leaderboards). The top 16 are the qualifiers.</p>
+    <div class="sim-bracket-panel sim-ranking-panel wide" id="sim-ranking-panel">
+      <h3 data-i18n="sim.rankingTitle">Overall ranking</h3>
       <div id="sim-ranking-table"></div>
     </div>
-    <div class="groups-grid sim-groups" id="sim-groups"></div>
+    <div class="groups-grid sim-groups wide" id="sim-groups"></div>
 
     <div class="sim-log-panel">
       <h3 id="sim-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
@@ -501,7 +500,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231i"></script>
+<script src="js/script.js?v=20261231m"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>
