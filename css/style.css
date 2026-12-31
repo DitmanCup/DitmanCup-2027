@@ -2262,3 +2262,12 @@ body[data-tab="qualifiers"] {
 .qual-video { display: inline-block; padding: .15rem .7rem; border: 1px solid var(--text-muted); color: var(--text); text-decoration: none; font-size: 1rem; }
 .qual-video:hover, .qual-video:focus-visible { border-color: #f2c14e; color: #f2c14e; }
 @media (max-width: 620px) { .qual-nm { font-size: 1.3rem; } .qual-video { padding: .1rem .4rem; font-size: .9rem; } }
+
+/* Qualifiers: tabla / planilla / en vivo */
+.qual-views { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 auto 1rem; }
+.qual-view { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1.4rem; background: rgba(14, 12, 10, .9); border: 1px solid var(--surface-alt); color: var(--text-dim); font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.qual-view:hover, .qual-view:focus-visible { color: var(--text); border-color: var(--text-muted); }
+.qual-view.active { color: #fff; border-color: #ff5a3c; background: rgba(181, 39, 28, .45); }
+.qual-sheet-link { text-align: center; margin: 0 0 .8rem; }
+.qual-sheet { display: block; width: 100%; max-width: 1200px; height: 75vh; margin: 0 auto; border: 1px solid var(--surface-alt); background: #fff; }
+.qual-subtitle { text-align: center; font-family: var(--font-title); font-weight: 400; font-size: 1.6rem; }

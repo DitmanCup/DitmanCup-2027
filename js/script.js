@@ -331,6 +331,11 @@ const I18N = {
     'intro.t1': 'Calendario',
     'nav.grupos': 'Grupos',
     'nav.qualifiers': 'Clasificatorias',
+    'qual.view.table': 'Tabla',
+    'qual.view.sheet': 'Planilla',
+    'qual.sheetOpen': 'Abrir en Google Sheets',
+    'intro.dq': 'Tabla en vivo y planilla',
+    'intro.dl': 'Mira jugar a los runners',
     'qual.title': 'Clasificatorias',
     'qual.intro': 'Del 26 de diciembre al 15 de enero. La tabla se actualiza sola a medida que se cargan los tiempos.',
     'qual.loading': 'Cargando la tabla…',
@@ -834,6 +839,11 @@ const I18N = {
     'intro.t1': 'Schedule',
     'nav.grupos': 'Groups',
     'nav.qualifiers': 'Qualifiers',
+    'qual.view.table': 'Table',
+    'qual.view.sheet': 'Sheet',
+    'qual.sheetOpen': 'Open in Google Sheets',
+    'intro.dq': 'Live leaderboard and sheet',
+    'intro.dl': 'Watch the runners play',
     'qual.title': 'Qualifiers',
     'qual.intro': 'From December 26 to January 15. The table updates by itself as times are submitted.',
     'qual.loading': 'Loading the table…',
@@ -1336,6 +1346,11 @@ const I18N = {
     'intro.t1': 'Jadwal',
     'nav.grupos': 'Grup',
     'nav.qualifiers': 'Kualifikasi',
+    'qual.view.table': 'Tabel',
+    'qual.view.sheet': 'Sheet',
+    'qual.sheetOpen': 'Buka di Google Sheets',
+    'intro.dq': 'Klasemen langsung dan sheet',
+    'intro.dl': 'Tonton para runner bermain',
     'qual.title': 'Kualifikasi',
     'qual.intro': 'Dari 26 Desember sampai 15 Januari. Tabel diperbarui otomatis saat waktu dikirim.',
     'qual.loading': 'Memuat tabel…',
@@ -1840,6 +1855,11 @@ const I18N = {
     'intro.t1': 'スケジュール',
     'nav.grupos': 'グループ',
     'nav.qualifiers': '予選',
+    'qual.view.table': '順位表',
+    'qual.view.sheet': 'シート',
+    'qual.sheetOpen': 'Google スプレッドシートで開く',
+    'intro.dq': 'ライブ順位表とシート',
+    'intro.dl': '走者のプレイを観る',
     'qual.title': '予選',
     'qual.intro': '12月26日から1月15日まで。タイムが提出されると表は自動で更新されます。',
     'qual.loading': '読み込み中…',
@@ -2347,6 +2367,11 @@ const I18N = {
     'intro.t1': 'Calendário',
     'nav.grupos': 'Grupos',
     'nav.qualifiers': 'Classificatórias',
+    'qual.view.table': 'Tabela',
+    'qual.view.sheet': 'Planilha',
+    'qual.sheetOpen': 'Abrir no Google Sheets',
+    'intro.dq': 'Tabela ao vivo e planilha',
+    'intro.dl': 'Assista os runners jogando',
     'qual.title': 'Classificatórias',
     'qual.intro': 'De 26 de dezembro a 15 de janeiro. A tabela se atualiza sozinha conforme os tempos são enviados.',
     'qual.loading': 'Carregando a tabela…',
@@ -5475,7 +5500,7 @@ async function predInitBackend() {
     });
     let back = null;
     try { back = sessionStorage.getItem('dc-after-login'); sessionStorage.removeItem('dc-after-login'); } catch (e) {}
-    if (back && predState.user) { const b = document.querySelector(`.tab-btn[data-tab="${back}"]`); if (b) b.click(); }
+    if (back && predState.user) goTab(back);
   } catch (e) {
     console.error('Predicciones: no se pudo conectar con Supabase:', e);
     predState.sb = null;
@@ -6525,6 +6550,24 @@ function wgUpdateWin(card) {
   el.textContent = win ? t('wg.win', { n: wgFmt(win) }) : t('wg.pickFirst');
 }
 
+// Vistas dentro de Qualifiers: tabla, planilla (se carga recien al abrirla) y vivos
+function showQualView(view) {
+  document.querySelectorAll('.qual-view').forEach(b => { const on = b.dataset.qv === view; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  document.querySelectorAll('[data-qp]').forEach(p => { p.hidden = p.dataset.qp !== view; });
+  const frame = view === 'sheet' && document.querySelector('.qual-sheet:not([src])');
+  if (frame) frame.src = frame.dataset.src;
+}
+
+// Abre una pestaña por nombre; 'live' vive dentro de Qualifiers. Las ocultas no se abren.
+function goTab(name) {
+  const isLive = name === 'live';
+  const tab = Array.from(document.querySelectorAll('.tab-btn[data-tab]')).find(b => b.dataset.tab === (isLive ? 'qualifiers' : name) && !b.hidden);
+  if (!tab) return false;
+  tab.click();
+  if (tab.dataset.tab === 'qualifiers') showQualView(isLive ? 'live' : 'table');
+  return true;
+}
+
 // Tarjetas de la bienvenida del Home: llevan directo a cada pestaña
 document.addEventListener('DOMContentLoaded', () => {
   // Logo de arriba: vuelve al Home
@@ -6536,12 +6579,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('[data-go]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const tab = document.querySelector(`.tab-btn[data-tab="${btn.dataset.go}"]`);
-      if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      if (goTab(btn.dataset.go)) window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
   // Link directo a una pestaña: ?tab=saves (lo usa la dirección corta /savefiles/)
   const wanted = new URLSearchParams(location.search).get('tab');
-  const direct = Array.from(document.querySelectorAll('.tab-btn[data-tab]')).find(b => b.dataset.tab === wanted && !b.hidden);
-  if (direct) { direct.click(); window.scrollTo(0, 0); }
+  document.querySelectorAll('.qual-view').forEach(b => b.addEventListener('click', () => showQualView(b.dataset.qv)));
+  if (wanted && goTab(wanted)) window.scrollTo(0, 0);
 });
