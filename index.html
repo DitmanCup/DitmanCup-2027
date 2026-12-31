@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231c">
+<link rel="stylesheet" href="css/style.css?v=20261231d">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -217,18 +217,18 @@
     <h2 data-i18n="qual.title">Qualifiers</h2>
     <p class="section-note" data-i18n="qual.intro">From December 26 to January 15.</p>
     <div class="qual-views">
-      <button type="button" class="qual-view active" data-qv="table" aria-pressed="true" data-i18n="qual.view.table">Table</button>
+      <button type="button" class="qual-view active" data-qv="live" aria-pressed="true"><span data-i18n="nav.live">Live</span> <span class="live-count" id="live-count" hidden></span></button>
+      <button type="button" class="qual-view" data-qv="table" aria-pressed="false" data-i18n="qual.view.table">Leaderboard</button>
       <button type="button" class="qual-view" data-qv="sheet" aria-pressed="false" data-i18n="qual.view.sheet">Sheet</button>
-      <button type="button" class="qual-view" data-qv="live" aria-pressed="false"><span data-i18n="nav.live">Live</span> <span class="live-count" id="live-count" hidden></span></button>
     </div>
-    <div data-qp="table">
+    <div data-qp="table" hidden>
       <div id="qual-container"><p class="loading-msg" data-i18n="qual.loading">Loading the table…</p></div>
     </div>
     <div data-qp="sheet" hidden>
       <p class="qual-sheet-link"><a class="qual-video" href="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/edit?gid=1240403995" target="_blank" rel="noopener" data-i18n="qual.sheetOpen">Open in Google Sheets</a></p>
       <iframe class="qual-sheet" title="Qualifiers sheet" data-src="https://docs.google.com/spreadsheets/d/1oBfViFUu-jujuuVkXmNCU4Ew9Lt9gCEptcTYFwPtZHw/htmlview/sheet?headers=false&amp;gid=1240403995"></iframe>
     </div>
-    <div data-qp="live" id="live" hidden>
+    <div data-qp="live" id="live">
     <h3 class="qual-subtitle" data-i18n="live.title">RE4 runners live</h3>
     <p class="section-note" data-i18n="live.intro">Community channels running Resident Evil 4 right now.</p>
     <div id="live-grid" class="live-grid"></div>
@@ -532,7 +532,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231c"></script>
+<script src="js/script.js?v=20261231d"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>
