@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:45:13.734Z",
+  "updatedAt": "2026-12-31T11:35:52.699Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,7 +17,7 @@
       "live": true,
       "videoId": "c5tYNzmKsEU",
       "title": "Hamba butuh tantangan",
-      "viewers": 0,
+      "viewers": 4,
       "embed": true
     },
     "NETJU": {
@@ -33,11 +33,8 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": true,
-      "videoId": "mnc9kni8FXk",
-      "title": "Lanjut Challenge Tiktok Catur Jaya Property",
-      "viewers": 2,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "VAL": {
       "live": true,
