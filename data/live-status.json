@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:26:31.379Z",
+  "updatedAt": "2026-12-31T12:46:49.640Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "tcQJ-Ll7ahA",
       "title": "Waspada Di Jalanan, Lagi Rame | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 63,
+      "viewers": 195,
       "embed": true
     },
     "nyr9468": {
@@ -60,11 +60,8 @@
       "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
-      "live": true,
-      "videoId": "kKXR0ORNJzg",
-      "title": "RE4OG (offmic)",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "libee": {
       "live": false,
