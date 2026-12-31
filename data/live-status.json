@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:28:59.001Z",
+  "updatedAt": "2026-12-31T03:19:33.559Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -30,8 +30,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+      "live": true,
+      "videoId": "w4BLFWXbc80",
+      "title": "RE4 OG",
+      "viewers": 0,
+      "embed": true
     },
     "VAL": {
       "live": false,
