@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T07:02:22.344Z",
+  "updatedAt": "2026-12-31T09:44:07.111Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,7 +17,7 @@
       "live": true,
       "videoId": "c5tYNzmKsEU",
       "title": "Hamba butuh tantangan",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "NETJU": {
@@ -40,8 +40,11 @@
       "embed": true
     },
     "VAL": {
-      "live": false,
-      "why": "canon:/channel/UCEN17doQWDBt5gl4xDkc9fQ"
+      "live": true,
+      "videoId": "RqfWh3NekB0",
+      "title": "CHALENGE MODE PRO 850++KILL",
+      "viewers": 0,
+      "embed": true
     },
     "HannNrY": {
       "live": false,
@@ -63,8 +66,11 @@
       "embed": true
     },
     "Muh01": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+      "live": true,
+      "videoId": "8S5KIi517EU",
+      "title": "RE4OG (offmic)",
+      "viewers": 0,
+      "embed": true
     },
     "libee": {
       "live": false,
