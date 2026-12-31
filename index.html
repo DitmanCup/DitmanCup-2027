@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261231q">
+<link rel="stylesheet" href="css/style.css?v=20261231r">
 </head>
 <body data-tab="inicio">
 <div class="wg-bg" aria-hidden="true">
@@ -249,6 +249,7 @@
       <p class="section-note" id="sim-swap-msg" hidden></p>
     </details>
 
+    <p class="section-note" data-i18n="sim.cmpNote">Both formats run at once with the same runners, and in each round every runner posts the same time in both: any difference comes from the format alone.</p>
     <div class="sim-controls">
       <span class="sim-badge"><span data-i18n="sim.dateBadge">Round</span> <span id="sim-fecha-counter">0</span> / 4</span>
       <button type="button" class="btn-sim btn-sim-primary" id="sim-btn-next" data-i18n="sim.btnNext">Simulate next round</button>
@@ -262,15 +263,34 @@
       <span class="sim-legend-wl" data-i18n="sim.legendWL">W = win, L = loss</span>
     </div>
 
-    <div class="sim-bracket-panel sim-ranking-panel wide" id="sim-ranking-panel">
-      <h3 data-i18n="sim.rankingTitle">Swiss stage</h3>
-      <div id="sim-ranking-table"></div>
-    </div>
+    <div class="sim-bracket-panel wide" id="sim-compare" hidden></div>
 
-    <div class="sim-log-panel">
-      <h3 id="sim-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
-      <div class="sim-log-cols" id="sim-log-races"></div>
-    </div>
+    <details class="sim-fmt" id="sim-fmt-swiss" open>
+      <summary class="wide"><span data-i18n="sim.fmtSwiss">Swiss stage</span> <span class="sim-fmt-tag" data-i18n="sim.fmtNew">new</span></summary>
+      <p class="section-note" data-i18n="sim.fmtSwissRules">Round 1 is drawn between two pots; after that you face someone with the same number of wins, never the same rival twice. 3 wins puts you through and 3 losses puts you out. 8 advance (tiebreak: average of your best 2 races).</p>
+      <div class="sim-bracket-panel sim-ranking-panel wide" id="sim-ranking-panel">
+        <h3 data-i18n="sim.standings">Standings</h3>
+        <div id="sim-ranking-table"></div>
+      </div>
+      <div class="sim-log-panel">
+        <h3 id="sim-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
+        <div class="sim-log-cols" id="sim-log-races"></div>
+      </div>
+    </details>
+
+    <details class="sim-fmt" id="sim-fmt-groups">
+      <summary class="wide"><span data-i18n="sim.fmtGroups">3 groups with promotion</span> <span class="sim-fmt-tag" data-i18n="sim.fmtOld">previous</span></summary>
+      <p class="section-note" data-i18n="sim.fmtGroupsRules">3 groups of 8. Win and you move up a group, lose and you move down. A win is worth 2 pts in Group 1 and 1 pt in Groups 2 and 3; losing by less than 30 s earns 1 pt in Group 1 and 0.5 in the others. The 8 with most points advance.</p>
+      <div class="groups-grid sim-groups wide" id="sim-grp-cards"></div>
+      <div class="sim-bracket-panel sim-ranking-panel wide" id="sim-grp-ranking-panel" hidden>
+        <h3 data-i18n="sim.grpRankingTitle">Group stage ranking</h3>
+        <div id="sim-grp-ranking-table"></div>
+      </div>
+      <div class="sim-log-panel">
+        <h3 id="sim-grp-log-title" data-i18n="sim.logTitleEmpty">No round played yet</h3>
+        <div class="sim-log-cols" id="sim-grp-log-races"></div>
+      </div>
+    </details>
 
     <div class="sim-bracket-panel" id="sim-bracket-panel">
       <h3 data-i18n="sim.bracketTitle">Round of 16</h3>
@@ -499,7 +519,7 @@
   </div>
 </div>
 
-<script src="js/script.js?v=20261231q"></script>
+<script src="js/script.js?v=20261231r"></script>
 <script src="js/saves.js?v=20261205a"></script>
 </body>
 </html>
