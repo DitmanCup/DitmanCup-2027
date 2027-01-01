@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:32:35.952Z",
+  "updatedAt": "2027-01-01T20:33:28.145Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -50,11 +50,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "4U4UruAuUbo",
-      "title": "Challenge by catur jaya property",
-      "viewers": 2,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
       "live": false,
