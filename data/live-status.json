@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T12:56:29.879Z",
+  "updatedAt": "2027-01-01T13:06:38.860Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -9,7 +9,7 @@
       "live": true,
       "videoId": "qtN_fWgityw",
       "title": "Enjoy While It Last | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 280,
+      "viewers": 292,
       "embed": true
     },
     "nyr9468": {
@@ -56,8 +56,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
+      "live": true,
+      "videoId": "089XxyA3lrg",
+      "title": "Challenge by catur jaya property",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
