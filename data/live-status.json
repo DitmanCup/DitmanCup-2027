@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:14:20.816Z",
+  "updatedAt": "2027-01-01T11:04:58.432Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -40,11 +40,8 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "VAL": {
-      "live": true,
-      "videoId": "nSLY78tb900",
-      "title": "CHALENGE TIKTOK CATUR JAYA PROPERTY || MODE PRO 850++KILL",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCEN17doQWDBt5gl4xDkc9fQ"
     },
     "HannNrY": {
       "live": false,
