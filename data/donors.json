@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "total": 3098.0,
+  "total": 3128.0,
   "donorCount": 38,
   "sources": [
     {
@@ -8,7 +8,7 @@
       "title": "Ditman Cup 2027",
       "startAt": "2027-01-15T17:00:00Z",
       "status": "ready",
-      "raised": 530.0,
+      "raised": 560.0,
       "donorCount": 8,
       "donors": [
         {
@@ -19,6 +19,21 @@
             {
               "date": "2026-11-13T05:08:14Z",
               "amount": 200.0
+            }
+          ]
+        },
+        {
+          "name": "FaWas_13",
+          "total": 100.0,
+          "count": 2,
+          "donations": [
+            {
+              "date": "2026-11-11T02:52:51Z",
+              "amount": 70.0
+            },
+            {
+              "date": "2027-01-01T23:54:08Z",
+              "amount": 30.0
             }
           ]
         },
@@ -41,17 +56,6 @@
             {
               "date": "2026-11-03T21:52:36Z",
               "amount": 100.0
-            }
-          ]
-        },
-        {
-          "name": "FaWas_13",
-          "total": 70.0,
-          "count": 1,
-          "donations": [
-            {
-              "date": "2026-11-11T02:52:51Z",
-              "amount": 70.0
             }
           ]
         },
@@ -627,6 +631,11 @@
       "count": 2
     },
     {
+      "name": "FaWas_13",
+      "total": 100.0,
+      "count": 2
+    },
+    {
       "name": "Major_Richy",
       "total": 100.0,
       "count": 1
@@ -644,11 +653,6 @@
     {
       "name": "Waifu",
       "total": 100.0,
-      "count": 1
-    },
-    {
-      "name": "FaWas_13",
-      "total": 70.0,
       "count": 1
     },
     {
@@ -782,5 +786,5 @@
       "count": 1
     }
   ],
-  "updatedAt": "2026-12-13T20:33:13Z"
+  "updatedAt": "2027-01-01T23:56:27Z"
 }
