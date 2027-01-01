@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2027-01-01T15:59:25.564Z",
+  "updatedAt": "2027-01-01T16:29:52.925Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "hRPz0XkLrPA",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 31,
+      "viewers": 12,
       "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "qtN_fWgityw",
       "title": "Enjoy While It Last | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 384,
+      "viewers": 376,
       "embed": true
     },
     "nyr9468": {
@@ -56,11 +56,8 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "089XxyA3lrg",
-      "title": "Challenge by catur jaya property",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Muh01": {
       "live": false,
