@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:05:20.732Z",
+  "updatedAt": "2027-01-01T01:07:33.611Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -38,11 +38,8 @@
       "why": "canon:/channel/UCEN17doQWDBt5gl4xDkc9fQ"
     },
     "HannNrY": {
-      "live": true,
-      "videoId": "Jpdw_8PVjS0",
-      "title": "CHALLANGE CATUR JAYA PROPERTIES",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCpP3xUeEFum9_uoNPpz8Xog"
     },
     "Orchlon": {
       "live": false,
