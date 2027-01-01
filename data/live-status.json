@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:42:53.651Z",
+  "updatedAt": "2027-01-01T08:53:01.848Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -20,7 +20,7 @@
       "live": true,
       "videoId": "kMfeD4vXpdg",
       "title": "CHALLENGE KEDUA - CHALLENGE TIKTOK CATUR JAYA PROPERTY",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "NETJU": {
@@ -59,8 +59,11 @@
       "why": "canon:/channel/UCyPMjU0Qyegpo5CuFSx0KLA"
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "BsJanmW3fJU",
+      "title": "Challenge by catur jaya property",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
