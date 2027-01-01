@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:42:11.620Z",
+  "updatedAt": "2027-01-01T08:42:53.651Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -10,8 +10,11 @@
       "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
     },
     "nyr9468": {
-      "live": false,
-      "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
+      "live": true,
+      "videoId": "VAYDsm8JDgg",
+      "title": "Challenge Catur Jaya Properti - New Game Plus",
+      "viewers": 0,
+      "embed": true
     },
     "Fedo_Ras": {
       "live": true,
