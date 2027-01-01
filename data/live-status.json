@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T11:04:58.432Z",
+  "updatedAt": "2027-01-01T12:26:05.063Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -17,11 +17,8 @@
       "embed": true
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "kMfeD4vXpdg",
-      "title": "CHALLENGE KEDUA - CHALLENGE TIKTOK CATUR JAYA PROPERTY",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
