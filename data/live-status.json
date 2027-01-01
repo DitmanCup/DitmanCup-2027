@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2027-01-01T14:27:41.899Z",
+  "updatedAt": "2027-01-01T15:28:57.518Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "hRPz0XkLrPA",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 3,
+      "viewers": 19,
       "embed": true
     },
     "Bang Gori": {
       "live": true,
       "videoId": "qtN_fWgityw",
       "title": "Enjoy While It Last | Resident Evil 4 Speedrun Indonesia",
-      "viewers": 467,
+      "viewers": 483,
       "embed": true
     },
     "nyr9468": {
@@ -23,11 +23,8 @@
       "embed": true
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "36gg6B1bgsQ",
-      "title": "CHALLENGE KEDUA - CHALLENGE TIKTOK CATUR JAYA PROPERTY",
-      "viewers": 4,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
