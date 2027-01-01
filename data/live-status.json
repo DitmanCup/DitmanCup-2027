@@ -1,19 +1,22 @@
 {
-  "updatedAt": "2027-01-01T12:26:05.063Z",
+  "updatedAt": "2027-01-01T12:36:13.945Z",
   "youtube": {
     "seppp": {
       "live": false,
       "why": "canon:/channel/UCpSD7At_gum8TJJ7c77lsyQ"
     },
     "Bang Gori": {
-      "live": false,
-      "why": "canon:/channel/UCkIzLx7wi9TeDaGZKVD-jUQ"
+      "live": true,
+      "videoId": "qtN_fWgityw",
+      "title": "Enjoy While It Last | Resident Evil 4 Speedrun Indonesia",
+      "viewers": 110,
+      "embed": true
     },
     "nyr9468": {
       "live": true,
       "videoId": "VAYDsm8JDgg",
       "title": "Challenge Catur Jaya Properti - New Game Plus",
-      "viewers": 0,
+      "viewers": 2,
       "embed": true
     },
     "Fedo_Ras": {
