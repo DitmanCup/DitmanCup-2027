@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:30:43.754Z",
+  "updatedAt": "2027-01-02T06:51:39.380Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -33,8 +33,11 @@
       "why": "watch|LIVE_STREAM_OFFLINE|lbd=1"
     },
     "Zudinnn": {
-      "live": false,
-      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
+      "live": true,
+      "videoId": "gghXN2BH0L8",
+      "title": "Challenge by Tiktok Catur Jaya Property",
+      "viewers": 0,
+      "embed": true
     },
     "VAL": {
       "live": false,
@@ -52,15 +55,12 @@
       "live": true,
       "videoId": "o2WoMgE-e2I",
       "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS | Ahora hay chat en YOUTUBE tambien!",
-      "viewers": 42,
+      "viewers": 26,
       "embed": true
     },
     "ryllmen": {
-      "live": true,
-      "videoId": "lrA6XUCIvrw",
-      "title": "Challenge by catur jaya property",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
       "live": false,
