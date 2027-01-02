@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T04:30:03.796Z",
+  "updatedAt": "2027-01-02T05:30:43.754Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -14,8 +14,11 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": false,
-      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
+      "live": true,
+      "videoId": "7nlNqnE6s6E",
+      "title": "CHALLENGE KEDUA - CHALLENGE TIKTOK CATUR JAYA PROPERTY",
+      "viewers": 0,
+      "embed": true
     },
     "NETJU": {
       "live": false,
@@ -49,12 +52,15 @@
       "live": true,
       "videoId": "o2WoMgE-e2I",
       "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS | Ahora hay chat en YOUTUBE tambien!",
-      "viewers": 13,
+      "viewers": 42,
       "embed": true
     },
     "ryllmen": {
-      "live": false,
-      "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
+      "live": true,
+      "videoId": "lrA6XUCIvrw",
+      "title": "Challenge by catur jaya property",
+      "viewers": 0,
+      "embed": true
     },
     "Muh01": {
       "live": false,
