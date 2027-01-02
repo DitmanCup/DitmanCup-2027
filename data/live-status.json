@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-02T13:06:09.292Z",
+  "updatedAt": "2027-01-02T13:46:36.482Z",
   "youtube": {
     "seppp": {
       "live": true,
       "videoId": "uV11HN_hSqs",
       "title": "Speedrun RE4 OG | NG Pro PB Attempt",
-      "viewers": 2,
+      "viewers": 20,
       "embed": true
     },
     "Bang Gori": {
@@ -17,11 +17,8 @@
       "why": "canon:/channel/UCW49iDI43U0vs-aIu7ovtBQ"
     },
     "Fedo_Ras": {
-      "live": true,
-      "videoId": "7nlNqnE6s6E",
-      "title": "CHALLENGE KEDUA - CHALLENGE TIKTOK CATUR JAYA PROPERTY",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "canon:/channel/UCeGvq5Sww3ads0Q39UE9_6A"
     },
     "NETJU": {
       "live": false,
