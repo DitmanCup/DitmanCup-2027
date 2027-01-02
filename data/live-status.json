@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:52:19.156Z",
+  "updatedAt": "2027-01-02T08:33:20.642Z",
   "youtube": {
     "seppp": {
       "live": false,
@@ -55,7 +55,7 @@
       "live": true,
       "videoId": "o2WoMgE-e2I",
       "title": "RE4 WORLD CUP CLASIFICATORIAS | DITMAN CUP QUALIFIERS | Ahora hay chat en YOUTUBE tambien!",
-      "viewers": 28,
+      "viewers": 17,
       "embed": true
     },
     "ryllmen": {
@@ -63,11 +63,8 @@
       "why": "canon:/channel/UCk4GbLR2XbYU-DzC4q8gtdA"
     },
     "Muh01": {
-      "live": true,
-      "videoId": "dRGF7wugU04",
-      "title": "RE4OG (offmic)",
-      "viewers": 0,
-      "embed": true
+      "live": false,
+      "why": "watch|LIVE_STREAM_OFFLINE|lbd=0"
     },
     "libee": {
       "live": false,
